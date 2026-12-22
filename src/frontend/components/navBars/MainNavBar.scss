@@ -76,7 +76,12 @@ $main-navbar-large-height: 3rem;
             font-weight: 700;
             font-size: 1.2rem;
             height: 100%;
-            @include responsive(padding, 0.5rem 0.5rem 0.5rem 2.7rem, 0.5rem 0.5rem 0.5rem 2.7rem, 0.9rem 0.8rem 0.9rem 2.8rem);
+            @include responsive(
+                padding,
+                0.5rem 0.5rem 0.5rem 2.7rem,
+                0.5rem 0.5rem 0.5rem 2.7rem,
+                0.9rem 0.8rem 0.9rem 2.8rem
+            );
         }
     }
 

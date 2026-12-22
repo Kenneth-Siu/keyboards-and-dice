@@ -7,8 +7,11 @@ export default function SubNavBar({ basePath, items }) {
     return (
         <nav className="sub-nav-bar">
             <ul>
-                {items.map(item => (
-                    <li key={item.path} className={`${getCurrentPath(pathname, basePath, items) === item.path ? "is-current-page" : ""}`}>
+                {items.map((item) => (
+                    <li
+                        key={item.path}
+                        className={`${getCurrentPath(pathname, basePath, items) === item.path ? "is-current-page" : ""}`}
+                    >
                         <Link to={`/${basePath}/${item.path}`}>{item.name}</Link>
                     </li>
                 ))}

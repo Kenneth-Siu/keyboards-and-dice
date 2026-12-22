@@ -15,14 +15,7 @@ const CardImage = forwardRef(({ src, lazy, className, ...rest }, ref) => {
             />
         );
     }
-    return (
-        <img
-            className={`card-image${className ? ` ${className}` : ""}`}
-            src={src}
-            ref={ref}
-            {...rest}
-        />
-    );
+    return <img className={`card-image${className ? ` ${className}` : ""}`} src={src} ref={ref} {...rest} />;
 });
 
 export default CardImage;

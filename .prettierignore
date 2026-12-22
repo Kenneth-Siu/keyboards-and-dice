@@ -1,0 +1,8 @@
+*.md
+*.html
+.claude/
+.react-router/
+build/
+package-lock.json
+data/magic-*/
+data/*.cardconjurer

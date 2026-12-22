@@ -20,8 +20,8 @@ export async function makeFetch(url, method, body, expectJsonResponse) {
     };
     if (body) {
         options.headers = {
-            'Content-Type': 'application/json'
-        }
+            "Content-Type": "application/json",
+        };
         options.body = JSON.stringify(body);
     }
     const response = await fetch(url, options);

@@ -13,7 +13,7 @@ router.get("*", (req, res) => {
     const markup = renderToString(
         <StaticRouter context={context} location={req.url}>
             <App loggedInUser={req.user} />
-        </StaticRouter>
+        </StaticRouter>,
     );
     if (context.url) {
         res.redirect(context.url);
@@ -46,7 +46,7 @@ router.get("*", (req, res) => {
     <body>
         <div id="root">${markup}</div>
     </body>
-</html>`
+</html>`,
         );
     }
 });

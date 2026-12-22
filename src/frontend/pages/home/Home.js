@@ -27,9 +27,7 @@ export default function Home() {
                     <img className="background-image" src={stcSplash} />
                     <div className="content">
                         <div className="headings">
-                            <h1>
-                                Magic: The Gathering
-                            </h1>
+                            <h1>Magic: The Gathering</h1>
                             <h2>
                                 <Link to="/stc">Space the Convergence</Link>
                             </h2>
@@ -46,8 +44,9 @@ export default function Home() {
                                 futuristic Earth technology?
                             </p>
                             <p>
-                                <em>Space the Convergence</em> is a science-fiction <em>Magic: the Gathering</em> fan-made expansion with 273
-                                cards and four new mechanics, created especially for drafting.
+                                <em>Space the Convergence</em> is a science-fiction <em>Magic: the Gathering</em>{" "}
+                                fan-made expansion with 273 cards and four new mechanics, created especially for
+                                drafting.
                             </p>
                             <p className="link">
                                 <Link to="/stc">ᐳ Find out more</Link>
@@ -60,9 +59,7 @@ export default function Home() {
                     <img className="background-image" src={twoaSplash} />
                     <div className="content">
                         <div className="headings">
-                            <h1>
-                                Arkham Horror: The Card Game
-                            </h1>
+                            <h1>Arkham Horror: The Card Game</h1>
                             <h2>
                                 <Link to="/twoa">The Worlds of Android</Link>
                             </h2>
@@ -75,13 +72,13 @@ export default function Home() {
                         </div>
                         <div className="blurb">
                             <p>
-                                It is the future. The world changed. People did not.
-                                Something brews in cyberspace that not even the
-                                corporations suspect...
+                                It is the future. The world changed. People did not. Something brews in cyberspace that
+                                not even the corporations suspect...
                             </p>
                             <p>
-                                <em>The Worlds of Android</em> is a fan-made expansion for <em>Arkham Horror: The Card Game</em> themed
-                                around <em>Android: Netrunner</em>, featuring 11 scenarios and 12 new investigators.
+                                <em>The Worlds of Android</em> is a fan-made expansion for{" "}
+                                <em>Arkham Horror: The Card Game</em> themed around <em>Android: Netrunner</em>,
+                                featuring 11 scenarios and 12 new investigators.
                             </p>
                             <p className="link">
                                 <Link to="/twoa">ᐳ Find out more</Link>
@@ -94,9 +91,7 @@ export default function Home() {
                     <img className="background-image" src={darkhamSplash} />
                     <div className="content">
                         <div className="headings">
-                            <h1>
-                                Arkham Horror: The Card Game
-                            </h1>
+                            <h1>Arkham Horror: The Card Game</h1>
                             <h2>
                                 <Link to="/darkham">Darkham Horror</Link>
                             </h2>
@@ -109,12 +104,13 @@ export default function Home() {
                         </div>
                         <div className="blurb">
                             <p>
-                                A curious letter from a long-lost ancestor reveals a dark mystery. What cosmic horrors will
-                                you uncover in your investigation?
+                                A curious letter from a long-lost ancestor reveals a dark mystery. What cosmic horrors
+                                will you uncover in your investigation?
                             </p>
                             <p>
-                                <em>Darkham Horror</em> is a fan-made expansion for <em>Arkham Horror: The Card Game</em> themed
-                                around <em>Darkest Dungeon</em>, featuring 8 scenarios and new player cards.
+                                <em>Darkham Horror</em> is a fan-made expansion for{" "}
+                                <em>Arkham Horror: The Card Game</em> themed around <em>Darkest Dungeon</em>, featuring
+                                8 scenarios and new player cards.
                             </p>
                             <p className="link">
                                 <Link to="/darkham">ᐳ Find out more</Link>
@@ -132,14 +128,11 @@ export default function Home() {
                             </h2>
                         </div>
                         <div className="blurb">
+                            <p>Hi! Welcome to my corner of the net.</p>
+                            <p>By day, I work in tech — I'm currently looking for work as an Engineering Manager...</p>
                             <p>
-                                Hi! Welcome to my corner of the net.
-                            </p>
-                            <p>
-                                By day, I work in tech — I'm currently looking for work as an Engineering Manager...
-                            </p>
-                            <p>
-                                By night, I love games of all sorts — obviously! Why would I have made these silly little things if I didn't?
+                                By night, I love games of all sorts — obviously! Why would I have made these silly
+                                little things if I didn't?
                             </p>
                             <p className="link">
                                 <Link to="/about">ᐳ More...</Link>

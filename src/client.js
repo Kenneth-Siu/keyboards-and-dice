@@ -7,7 +7,7 @@ hydrate(
     <BrowserRouter>
         <App loggedInUser={getLoggedInUser()} />
     </BrowserRouter>,
-    document.getElementById("root")
+    document.getElementById("root"),
 );
 
 if (module.hot) {
@@ -20,8 +20,8 @@ function getLoggedInUser() {
     if (userId && userDisplayName) {
         return {
             id: userId,
-            displayName: userDisplayName
-        }
+            displayName: userDisplayName,
+        };
     }
     return null;
 }

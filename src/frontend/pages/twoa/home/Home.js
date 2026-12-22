@@ -53,14 +53,15 @@ export default function Home() {
                         </div>
 
                         <p>
-                            <em>The Worlds of Android</em> is a custom campaign for <em>Arkham Horror: The Card Game</em> for one
-                            to four players, based upon the setting of <em>Android: Netrunner</em>.
+                            <em>The Worlds of Android</em> is a custom campaign for{" "}
+                            <em>Arkham Horror: The Card Game</em> for one to four players, based upon the setting of{" "}
+                            <em>Android: Netrunner</em>.
                         </p>
                         <p>
-                            This campaign reimagines the events of the 23 Seconds as the players take the role of a group
-                            of detectives in the NAPD, tasked by Police Commissioner Dawn to uncover the truth behind the
-                            attack on the banking system. With both new encounter cards and new investigators, what mysteries
-                            of the net will you uncover?
+                            This campaign reimagines the events of the 23 Seconds as the players take the role of a
+                            group of detectives in the NAPD, tasked by Police Commissioner Dawn to uncover the truth
+                            behind the attack on the banking system. With both new encounter cards and new
+                            investigators, what mysteries of the net will you uncover?
                         </p>
                     </div>
                 </section>
@@ -69,9 +70,9 @@ export default function Home() {
                     <div className="container">
                         <h1>Campaign Expansion</h1>
                         <p>
-                            Seemingly at every turn, the corporations are inextricably involved, tracking your
-                            movements and hindering your investigation. Is one of them secretly behind the disaster? Or are
-                            they simply being short-sighted in overzealously defending their interests?
+                            Seemingly at every turn, the corporations are inextricably involved, tracking your movements
+                            and hindering your investigation. Is one of them secretly behind the disaster? Or are they
+                            simply being short-sighted in overzealously defending their interests?
                         </p>
                         <div className="canvas encounters">
                             <img src={edgeOfTheNetwork} className="card edge-of-the-network" />
@@ -81,11 +82,11 @@ export default function Home() {
                             <img src={postedBounty} className="card posted-bounty" />
                         </div>
                         <p>
-                            In your investigations, you will uncover the darkest mysteries of the Network thanks
-                            to your Brain-Machine Interface. Cyberspace is home to its own ecosystem of orphaned programs,
+                            In your investigations, you will uncover the darkest mysteries of the Network thanks to your
+                            Brain-Machine Interface. Cyberspace is home to its own ecosystem of orphaned programs,
                             deadly hunter ICE, and of course the other denizens of the Net. But something is adding its
-                            own mark on this virtual reality, leaving corrupted data in its wake. Only you can decipher what
-                            it means...
+                            own mark on this virtual reality, leaving corrupted data in its wake. Only you can decipher
+                            what it means...
                         </p>
                         <p className="link">
                             <Link to="/twoa/downloads">ᐳ Go to download</Link>
@@ -97,11 +98,11 @@ export default function Home() {
                     <div className="container">
                         <h1>Investigator Expansion</h1>
                         <p>
-                            The people of Earth, Luna, and Mars are a varied and fractious population.
-                            They come from all walks of life, vary dramatically in skill sets, goals, and available resources,
-                            and come together in all sorts of different ways, in a myriad of organizations
-                            and affiliations. These 12 new investigators will bring a taste of <em>Android: Netrunner</em> to
-                            your game of <em>Arkham Horror</em>.
+                            The people of Earth, Luna, and Mars are a varied and fractious population. They come from
+                            all walks of life, vary dramatically in skill sets, goals, and available resources, and come
+                            together in all sorts of different ways, in a myriad of organizations and affiliations.
+                            These 12 new investigators will bring a taste of <em>Android: Netrunner</em> to your game of{" "}
+                            <em>Arkham Horror</em>.
                         </p>
                         <div className="canvas player-cards">
                             <img src={gabrielSantiago} className="card landscape" />
@@ -118,18 +119,18 @@ export default function Home() {
                             <img src={zahyaSadeghi} className="card landscape" />
                         </div>
                         <p>
-                            From Gabriel Santiago to Zahya Sadeghi, runners both old and new make appearances across
-                            the full spectrum... Anarch, Criminal, Shaper, and even Sunny, along with a special guest
-                            appearance from DJ Fenris! They bring with them abilities at times inspired by
-                            their <em>Android: Netrunner</em> cards, and at times inspired by their backstory.
-                            Jack in and make a run with them!
+                            From Gabriel Santiago to Zahya Sadeghi, runners both old and new make appearances across the
+                            full spectrum... Anarch, Criminal, Shaper, and even Sunny, along with a special guest
+                            appearance from DJ Fenris! They bring with them abilities at times inspired by their{" "}
+                            <em>Android: Netrunner</em> cards, and at times inspired by their backstory. Jack in and
+                            make a run with them!
                         </p>
                         <p className="link">
                             <Link to="/twoa/investigators">ᐳ View the investigators</Link>
                         </p>
                     </div>
                 </section>
-            </main >
+            </main>
         </>
     );
 }

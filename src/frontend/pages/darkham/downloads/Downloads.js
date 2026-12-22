@@ -16,8 +16,11 @@ export default function Downloads() {
                         <h1>Play on Tabletop Simulator</h1>
                         <p>
                             You should already have installed{" "}
-                            <a href="https://www.tabletopsimulator.com/"><em>Tabletop Simulator</em></a> on Steam, and the <em>Arkham
-                                Super Complete Edition</em> mod (no longer available on <em>Steam Workshop</em>).
+                            <a href="https://www.tabletopsimulator.com/">
+                                <em>Tabletop Simulator</em>
+                            </a>{" "}
+                            on Steam, and the <em>Arkham Super Complete Edition</em> mod (no longer available on{" "}
+                            <em>Steam Workshop</em>).
                         </p>
                         <ol>
                             <li>
@@ -35,7 +38,10 @@ export default function Downloads() {
                     </section>
                     <section>
                         <h1>Print and Play</h1>
-                        <p>You can also print out the cards and play in person. These PDFs are sized for printing in A4 or Letter.</p>
+                        <p>
+                            You can also print out the cards and play in person. These PDFs are sized for printing in A4
+                            or Letter.
+                        </p>
                         <ol>
                             <li>
                                 The{" "}
@@ -103,7 +109,7 @@ export default function Downloads() {
                         </blockquote>
                     </section>
                 </div>
-            </main >
+            </main>
         </>
     );
 }

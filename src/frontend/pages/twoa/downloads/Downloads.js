@@ -14,11 +14,16 @@ export default function Downloads() {
                 <div className="content">
                     <section>
                         <h1>Play on Tabletop Simulator</h1>
-                        <p><em>The mod does not currently contain the investigators. They are coming soon!</em></p>
+                        <p>
+                            <em>The mod does not currently contain the investigators. They are coming soon!</em>
+                        </p>
                         <p>
                             You should already have installed{" "}
-                            <a href="https://www.tabletopsimulator.com/"><em>Tabletop Simulator</em></a> on Steam, and the <em>Arkham
-                                Super Complete Edition</em> mod (no longer available on <em>Steam Workshop</em>).
+                            <a href="https://www.tabletopsimulator.com/">
+                                <em>Tabletop Simulator</em>
+                            </a>{" "}
+                            on Steam, and the <em>Arkham Super Complete Edition</em> mod (no longer available on{" "}
+                            <em>Steam Workshop</em>).
                         </p>
                         <ol>
                             <li>
@@ -39,7 +44,7 @@ export default function Downloads() {
                         <p>Coming soon, once it's out of beta.</p>
                     </section>
                 </div>
-            </main >
+            </main>
         </>
     );
 }

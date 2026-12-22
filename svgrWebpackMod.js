@@ -5,7 +5,7 @@ module.exports = function (opts) {
     const config = opts.webpackConfig;
 
     config.module.rules[config.module.rules.findIndex(Helpers.makeLoaderFinder("file-loader"))].exclude.push(
-        /\.(svg)$/
+        /\.(svg)$/,
     );
 
     config.module.rules = [

@@ -41,10 +41,9 @@ export default function Downloads() {
                                 </em>
                             </li>
                         </ol>
-                        <p>
-                            Now, when you start up a game, you should be able to see all the card images and text.
-                        </p>
-                    </section><section>
+                        <p>Now, when you start up a game, you should be able to see all the card images and text.</p>
+                    </section>
+                    <section>
                         <h1>Print and Play</h1>
                         <p>You can also draft and play in person.</p>
                         <ol>

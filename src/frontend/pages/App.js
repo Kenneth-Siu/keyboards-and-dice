@@ -56,7 +56,7 @@ export default function App() {
                         <Route exact path="/twoa" component={TwoaHome} />
                         <Route component={NotFound} />
                     </Switch>
-                </Route >
+                </Route>
                 <Route path="/darkham">
                     {MainNavBar()}
                     {DarkhamNavBar()}
@@ -66,7 +66,7 @@ export default function App() {
                         <Route exact path="/darkham" component={Darkham} />
                         <Route component={NotFound} />
                     </Switch>
-                </Route >
+                </Route>
                 <Route path="/">
                     {MainNavBar()}
                     <Switch>
@@ -75,7 +75,7 @@ export default function App() {
                         <Route component={NotFound} />
                     </Switch>
                 </Route>
-            </Switch >
+            </Switch>
         </>
     );
 }

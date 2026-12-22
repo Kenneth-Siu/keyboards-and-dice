@@ -28,12 +28,13 @@ export default function StcHome() {
                         <div className="two-column">
                             <div>
                                 <p>
-                                    Apply cutting-edge technological advances to your planeswalker duels. Command armies,
-                                    discover alien secrets, and make backroom dealings in a futuristic vision of Earth.
+                                    Apply cutting-edge technological advances to your planeswalker duels. Command
+                                    armies, discover alien secrets, and make backroom dealings in a futuristic vision of
+                                    Earth.
                                 </p>
                                 <p>
-                                    <em>Space the Convergence</em> is a science-fiction <em>Magic: the Gathering</em> expansion
-                                    with 273 cards and four new mechanics, created especially for drafting.
+                                    <em>Space the Convergence</em> is a science-fiction <em>Magic: the Gathering</em>{" "}
+                                    expansion with 273 cards and four new mechanics, created especially for drafting.
                                 </p>
                             </div>
                             <div>
