@@ -14,8 +14,10 @@ This folder holds the project plan. Keep it accurate, so the code and the plan d
 
 The file and folder names show what's finished, so you can see progress by listing a folder.
 
-- When a step is finished, put `x-` in front of its name: `01-bring-in-claude-setup.md` becomes `x-01-bring-in-claude-setup.md`. If it has a folder of smaller steps, rename that folder too.
-- When a milestone is finished, do the same to its folder: `x-m01-back-online/`. Also mark it done in `README.md`, and fix any links to the old name.
+- A step is finished only when every criterion has been checked, **By hand** jobs and **After merging** criteria included. If some can only be checked once the work is on `main`, leave the step's name alone in that pull request. Check them once it's published, then rename the step in a small follow-up change. The same goes for its milestone.
+- When a step is finished, put `x-` in front of its name: `01-bring-in-claude-setup.md` becomes `x-01-bring-in-claude-setup.md`. If it has a folder of smaller steps, rename that folder too. When the last smaller step in a folder is finished, the step above it is finished as well.
+- When a milestone is finished, do the same to its folder: `x-m01-back-online/`. Also mark it done in `README.md`.
+- After any rename, search the whole repo for the old name, `.claude/` included, and fix every link to it.
 - Finished items sort to the bottom of a listing. So the current milestone is the first `m` folder, and the next step is the first file in it.
 - [changelog/](changelog/) records how the plan has changed, one file per change.
 - [backlog.md](backlog.md) lists features, known bugs and small jobs that don't belong to a milestone yet. When one is planned into a step, or fixed, remove it from the backlog.
@@ -53,6 +55,8 @@ Split a step wherever there's a clean dividing line between two things it can do
 [step-examples.md](step-examples.md) shows these in this repo's plan.
 
 A job only the owner can do, such as changing a setting on another website, goes in the step it belongs to, under the acceptance criteria, marked **By hand**. Say exactly what to do and when.
+
+Mark a criterion that can only be checked once the work is on `main`, such as one about the live site, **After merging**.
 
 ## Changelog
 

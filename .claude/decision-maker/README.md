@@ -4,7 +4,7 @@ The `review-changes` skill spawns the `decision-maker` agent (`.claude/agents/de
 
 ## This repo is public
 
-Anyone can read this folder, so what's written here is about this site and nothing else. Leave out facts about the owner as a person, and the names, code and plans of their other projects. When a call's evidence or reason includes one, write the general point without it. This goes for every file here, archive entries included.
+"This repo is public" in the root `CLAUDE.md` applies to every file here, archive entries included. When a call's evidence or reason includes something it rules out, write the general point without it.
 
 ## What's here
 
@@ -18,7 +18,9 @@ Anyone can read this folder, so what's written here is about this site and nothi
 
 ## Committing the memory
 
-Whoever changes a file here commits it on its own, with only the files it changed: `git commit -m "<what changed>" -- <files>`. That keeps the memory out of the diff of the work under review. Then push, following the git workflow in the root `CLAUDE.md`.
+Whoever changes a file here commits it on its own, with only the files it changed: `git add -- <files> && git commit -m "<what changed>" -- <files>`. That keeps the memory out of the diff of the work under review. Then follow the "Git" section of the root `CLAUDE.md`.
+
+Before any push, run the check in step 2 of the [open-pr skill](../skills/open-pr/SKILL.md) on every commit not yet pushed, wherever you're running. Run only that step: the rest of the skill is for opening a pull request. If you have to correct a memory commit, put only the memory files in the new one, because other work may be waiting in the same folder. If the check finds something you can't take out, don't push, and say so in the report.
 
 ## Facts
 
@@ -42,7 +44,7 @@ Each entry is the agent's block for that finding, as `.claude/agents/decision-ma
 
 What the fields hold:
 
-- **User's call** starts as `pending`, or `auto-accepted` when `review-changes` accepted the call without waiting. When the user replies, set it to `agreed` (or `agreed: <their note>` when they added one), or `changed: <what they decided> — <their reason>`, or `rejected: <their reason>`. Use their words for the reason where you can. When they overrule an `auto-accepted` call, write `changed (was auto-accepted): …` or `rejected (was auto-accepted): …`, so tuning can still tell it went in without asking.
+- **User's call** starts as `pending`, or `auto-accepted` when the call was accepted without waiting for the user, by `review-changes` or by `/vibe simple`. When the user replies, set it to `agreed` (or `agreed: <their note>` when they added one), or `changed: <what they decided> — <their reason>`, or `rejected: <their reason>`. Use their words for the reason where you can. When they overrule an `auto-accepted` call, write `changed (was auto-accepted): …` or `rejected (was auto-accepted): …`, so tuning can still tell it went in without asking.
 - **`not reviewed`** marks an engineering call the user left on its default answer without looking at it. It counts as agreed for the fix. It says nothing about how the user decides, and neither does `auto-accepted`, so tuning skips both.
 - **Kind** is copied from the decision-maker's output. `review-changes` uses it to decide which calls wait for the user.
 - **Learned** starts as `no`. Tuning sets it to `yes (<YYYY-MM-DD>)` once it has read the entry, whether or not it changed anything.

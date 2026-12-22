@@ -7,7 +7,7 @@ This is a solo project. The user works in two different ways, and the Claude set
 - The user works with Claude bit by bit, on their own computer, steering as they go.
 - Work goes straight to `main`, with no branch and no pull request. Claude commits without asking, and pushes only when the user says to. "Git" in the root [CLAUDE.md](../CLAUDE.md) has the rules, and "Checks" there says what to run before each push.
 - The user asks for a review when a piece of work is done, with `review-changes`.
-- So skills for this mode should help a person who is present. They leave their changes for the user to read, and don't start a review the user didn't ask for.
+- So skills for this mode should help a person who is present. `review-changes` leaves its fixes uncommitted, so the user can read them as one diff, and commits only the decision-maker's memory. Don't start a review the user didn't ask for.
 
 ## In a cloud session: hands-off
 

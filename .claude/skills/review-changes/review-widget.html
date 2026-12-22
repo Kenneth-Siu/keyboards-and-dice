@@ -147,12 +147,13 @@
       return JSON.parse(
         document.getElementById('review-data').textContent.replaceAll('&lt;', '<').replaceAll('&amp;', '&'),
       );
-    } catch {
+    } catch (error) {
+      console.error("The review widget couldn't parse the JSON in #review-data:", error);
       return null;
     }
   }
 
-  const DATA = readReviewData();
+  const review = readReviewData();
   const ANSWER = { AGREE: 'agree', DISAGREE: 'disagree', NOT_REVIEWED: 'not reviewed', OPEN: 'open' };
   const ITEM_KIND = { FINDING: 'finding', CALL: 'call' };
   const NOTE_PLACEHOLDERS = { [ANSWER.AGREE]: 'Anything to add?', [ANSWER.DISAGREE]: "What's wrong with it?" };
@@ -185,22 +186,22 @@
     }
   }
 
-  function createSourceItem(source) {
-    const item = createElement('li', '', splitIntoTextAndCode(source.text));
+  function createSourceListItem(source) {
+    const listItem = createElement('li', '', splitIntoTextAndCode(source.text));
     if (source.url && isWebLink(source.url)) {
       const link = createElement('a', '', ['link']);
       link.href = source.url;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      item.append(' (', link, ')');
+      listItem.append(' (', link, ')');
     }
-    return item;
+    return listItem;
   }
 
-  function createFileItem(file) {
-    const item = createElement('li', '', [createElement('code', '', [file.location])]);
-    if (file.description) item.append(' — ', ...splitIntoTextAndCode(file.description));
-    return item;
+  function createFileListItem(file) {
+    const listItem = createElement('li', '', [createElement('code', '', [file.location])]);
+    if (file.description) listItem.append(' — ', ...splitIntoTextAndCode(file.description));
+    return listItem;
   }
 
   function createTags(labels) {
@@ -211,7 +212,7 @@
     );
   }
 
-  function createItemHeading(item) {
+  function createItemContent(item) {
     return createElement('div', 'item-content', [
       createElement('div', 'item-title', splitIntoTextAndCode(item.id + '. ' + item.title)),
     ]);
@@ -223,13 +224,13 @@
 
   function createSourcesFold(sources) {
     return createInnerFold('Sources · ' + sources.length, [
-      createElement('ul', 'item-list', sources.map(createSourceItem)),
+      createElement('ul', 'item-list', sources.map(createSourceListItem)),
     ]);
   }
 
   function appendDetailsFold(content, item) {
     const children = [];
-    if (item.files?.length) children.push(createElement('ul', 'item-list', item.files.map(createFileItem)));
+    if (item.files?.length) children.push(createElement('ul', 'item-list', item.files.map(createFileListItem)));
     (item.details ?? []).forEach((paragraph) =>
       children.push(createElement('p', 'details-text', splitIntoTextAndCode(paragraph))),
     );
@@ -237,7 +238,7 @@
   }
 
   function createFindingContent(finding) {
-    const content = createItemHeading(finding);
+    const content = createItemContent(finding);
     if (finding.body) content.append(createElement('p', 'field', splitIntoTextAndCode(finding.body)));
     if (finding.outcome) content.append(createElement('p', 'field', splitIntoTextAndCode(finding.outcome)));
     appendDetailsFold(content, finding);
@@ -247,7 +248,7 @@
   }
 
   function createCallContent(call) {
-    const content = createItemHeading(call);
+    const content = createItemContent(call);
     content.append(
       createElement('p', 'field proposed', [
         createElement('b', '', [createElement('u', '', ['Proposed'])]),
@@ -338,8 +339,8 @@
   function paintRow(row) {
     const { agreeButton, disagreeButton, note } = row;
     const answer = answerFor(row);
-    const isAgreed = answer === ANSWER.AGREE || answer === ANSWER.NOT_REVIEWED;
-    styleAnswerButton(agreeButton, isAgreed ? answer : '');
+    const isTickHighlighted = answer === ANSWER.AGREE || answer === ANSWER.NOT_REVIEWED;
+    styleAnswerButton(agreeButton, isTickHighlighted ? answer : '');
     styleAnswerButton(disagreeButton, answer === ANSWER.DISAGREE ? answer : '');
     agreeButton.setAttribute('aria-pressed', String(answer === ANSWER.AGREE));
     agreeButton.setAttribute('aria-label', answer === ANSWER.NOT_REVIEWED ? 'Agree (default)' : 'Agree');
@@ -373,7 +374,7 @@
     paintSummary();
   }
 
-  function buildAnswersMessage() {
+  function collectAnswers() {
     const callIdsByAnswer = { [ANSWER.AGREE]: [], [ANSWER.NOT_REVIEWED]: [], [ANSWER.OPEN]: [] };
     const disagreements = [];
     const notes = [];
@@ -385,17 +386,23 @@
       else if (row.kind === ITEM_KIND.CALL) callIdsByAnswer[answer].push(id);
       if (answer === ANSWER.AGREE && note) notes.push(id + ': ' + note);
     });
+    return { callIdsByAnswer, disagreements, notes };
+  }
+
+  function formatList(title, entries) {
+    if (!entries.length) return '';
+    return '\n' + title + ':\n' + entries.map((entry) => '- ' + entry).join('\n');
+  }
+
+  function buildAnswersMessage() {
+    const { callIdsByAnswer, disagreements, notes } = collectAnswers();
     const parts = ['Review decisions'];
     if (callIdsByAnswer[ANSWER.AGREE].length) parts.push('Agreed: ' + callIdsByAnswer[ANSWER.AGREE].join(', '));
     if (callIdsByAnswer[ANSWER.NOT_REVIEWED].length)
       parts.push('Not reviewed: ' + callIdsByAnswer[ANSWER.NOT_REVIEWED].join(', '));
     if (callIdsByAnswer[ANSWER.OPEN].length)
       parts.push('Left open, discuss: ' + callIdsByAnswer[ANSWER.OPEN].join(', '));
-    let message = parts.join('. ') + '.';
-    if (disagreements.length)
-      message += '\nDisagree, discuss:\n' + disagreements.map((entry) => '- ' + entry).join('\n');
-    if (notes.length) message += '\nNotes:\n' + notes.map((entry) => '- ' + entry).join('\n');
-    return message;
+    return parts.join('. ') + '.' + formatList('Disagree, discuss', disagreements) + formatList('Notes', notes);
   }
 
   function sendAnswers() {
@@ -472,6 +479,6 @@
     paint();
   }
 
-  if (DATA) renderReview(DATA);
+  if (review) renderReview(review);
   else root.append(createElement('p', 'muted', ["The review couldn't be shown. Ask the agent for it in markdown."]));
 </script>

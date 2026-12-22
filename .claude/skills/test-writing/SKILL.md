@@ -10,7 +10,7 @@ How to write, update and review tests so that each one would fail if the code it
 **Before writing or changing any test**, read the setup rather than asking the user:
 
 - "Checks" in the root `CLAUDE.md` says how to run the tests. There's only one today, in `src/frontend/pages/App.test.js`, and it runs through Razzle. [The static site step](../../../docs/roadmap/m01-back-online/02-static-site.md) replaces Razzle and brings in the real test setup.
-- Read a few test files near the code for their naming, setup and test data. Tests use `describe` and `it`. Name the `describe` after the function or component under test, and write each `it` description as a sentence that says the behaviour, such as `it('shows only rare cards when the rare filter is on')`.
+- Read the test files near the code, if there are any, for their naming, setup and test data. Write new tests with `describe` and `it`. Name the `describe` after the function or component under test, and write each `it` description as a sentence that says the behaviour, such as `it('shows only rare cards when the rare filter is on')`.
 - A test's name says what the test is for, not what its expected value holds. Don't list the fields of the result, as in `it('groups the cards by grade, each with its name')`. When a change adds a field to what a function returns, extend the expected value, not the name. While you work in a test file, fix any name there that breaks these rules, even one your change didn't touch. Don't search other files for names to fix.
 
 ## Step 2: Write or update tests
@@ -50,14 +50,14 @@ For each case, write down the expected result before you run the code, from the 
 
 Tests are the spec, so never assert a result you know is wrong. A test that asserts it reads as a requirement, so whoever later fixes the behaviour sees it go red and takes the fix for a regression. What to do instead depends on the case:
 
-- **A real bug that predates the branch:** assert the right result and mark the test as expected to fail, the way the test runner offers (`it.failing` in Jest). It passes while the bug is there and fails once someone fixes it, which tells them to remove the marker. Add the bug to [docs/roadmap/backlog.md](../../../docs/roadmap/backlog.md) so it gets tracked, and tell the user. A bug the branch itself adds gets fixed in the branch instead.
+- **A real bug that predates the branch:** leave the case out for now. Today's version of Jest can't mark a test as expected to fail. Once [the static site step](../../../docs/roadmap/m01-back-online/02-static-site.md) brings in a test runner that can, assert the right result and mark the test that way instead: it passes while the bug is there and fails once someone fixes it, which tells them to remove the marker. Either way, add the bug to [docs/roadmap/backlog.md](../../../docs/roadmap/backlog.md) so it gets tracked, and tell the user. A bug the branch itself adds gets fixed in the branch instead.
 - **A small flaw kept on purpose,** because fixing it isn't worth the code: leave the case out, even when it's a fallback. For example, if two filters that match nothing show an empty page with no message, no test asserts the empty page.
 
 ### 2c. Choose the level for each case
 
 Place each case at the cheapest level that would actually catch the bug:
 
-- **Unit** — plain functions, such as the ones that filter cards or pick a group's images. Most cases live here: unit tests are fast, precise, and cheap to maintain, so cover every branch and edge at this level. Pass values in, check the value that comes back.
+- **Unit** — plain functions, such as the ones that filter cards or pick a group's images. Most cases live here: unit tests are fast, precise, and cheap to maintain, so cover every branch and edge at this level. Pass values in, check the value that comes back. When a change touches logic that sits inside a page component, as the card filters do today, move that logic into an exported plain function and test it there. The `no-split-for-tests` rule in [code-design](../code-design/SKILL.md) allows this, because the function does real work.
 - **Page** — render a page and check what's on it. Use it for a break a unit test can't see: a page that fails to render, or a control that isn't connected to its logic. Keep these few, and don't cover every branch again here.
 - **By eye** — how a page looks, on a phone-sized and a desktop-sized screen, and how the print pages print. Never test how something looks, such as its styles, sizes or colours. That test only repeats the code. Change the look on purpose and it fails, but break the look and it still passes.
 

@@ -76,17 +76,16 @@ fails, listed or not.
 - "a cold reader" → "someone new to it" / "with no prior context"
 - "fail-closed" / "fail-open" → say what happens when the input is missing:
   "an unanswered question counts as a fail" / "... counts as a pass"
-- "sentinel" → describe it fully: "the literal string `\"deleted\"` written
-  into the column to mark a removed record"
+- "sentinel" → describe it fully: "the text `none`, which marks a card with
+  no rarity"
 - "table stakes" → "the expected minimum" / "the baseline everyone assumes"
 - "pushback" → "disagreement" / "objections". It also frames colleagues as
   opponents; when inviting it, name the actual ask: "tell me if you'd have
   done this differently" / "point out anything you'd change"
 - "fork" — two banned senses. As a choice ("a design fork", "the plan hits a
-  fork") → "decision point" / "choice". As a verb meaning split/branch ("a
-  retry could fork the chain into two") → "split into two" / "run as a second
-  copy". Only a literal git fork or OS process fork keeps the name; a job chain
-  or workflow splitting is the verb sense, not a technical one.
+  fork") → "decision point" / "choice". As a verb meaning split/branch ("the
+  gallery could fork into two pages") → "split into two". Only a literal git
+  fork or OS process fork keeps the name.
 
 ### Invented shorthand (breaks "words the reader already knows")
 
@@ -95,13 +94,12 @@ already knows it. Widely known names are fine — DRY, off-by-one, race
 condition, N+1. A name you or the source just coined is not. Say what it
 means instead of saving words.
 
-- "the archived rule" → "archived values only count when a live or warehouse
-  value already exists"
+- "the four-player rule" → "the page prints cards for four players when the
+  address doesn't say how many"
 - "the never-overwrite rule" → "it never replaces a value that's already set"
-- "the two-source check" → "it compares the database value with the
-  warehouse value"
+- "the two-list check" → "it compares the card list with the image files"
 
-A PR description, ticket or docstring may coin a term for its own use. That
+A PR description, roadmap step or code comment may coin a term for its own use. That
 doesn't make it vocabulary the reader has — expand it when you repeat it.
 
 ### Detective-story language (breaks "claim only the certainty you have")

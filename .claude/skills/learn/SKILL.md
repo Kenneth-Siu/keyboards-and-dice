@@ -2,9 +2,7 @@
 name: learn
 description: Capture a lesson from the recent conversation (or a user-specified topic) into the right home in this repo — the root `CLAUDE.md`, a folder's `CLAUDE.md`, a path-scoped `.claude/rules/<name>.md`, a skill's `SKILL.md` when the rule is scoped to that skill, or the Plain English output style for rules about wording and banned language.
 disable-model-invocation: true
-args:
-  - name: ARG
-    description: 'Optional. What to learn. If omitted, infer the lesson from the recent conversation.'
+argument-hint: '[what to learn; empty to take it from the conversation]'
 ---
 
 # Learn
@@ -15,9 +13,9 @@ This repo is public, so leave out anything the root `CLAUDE.md`'s "This repo is 
 
 ## Step 1 — Identify the lesson
 
-If `{{ARG}}` is given, refine it into a single rule.
+The user asked to learn: "$ARGUMENTS"
 
-Otherwise scan the recent conversation for the strongest candidate:
+If there's text between those quotes, refine it into a single rule. Otherwise scan the recent conversation for the strongest candidate:
 
 - **Corrections** — "no, don't…", "stop doing X"
 - **Validated choices** — "yes exactly", silent acceptance of an unusual approach

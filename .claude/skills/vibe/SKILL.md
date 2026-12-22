@@ -1,6 +1,6 @@
 ---
 name: vibe
-description: "Cloud sessions only. Takes a roadmap step all the way to a PR, ready for review. `/vibe simple` is for steps you'd let an agent take a stab at: it plans without stopping, takes the recommended answer to each open question, and follows the decision-maker's proposals on the review's unclear calls. `/vibe tricky` is for steps you want to steer: it presents the plan for approval and brings the review's unclear calls back to you. Both build the step, mark it done, run review-changes and the checks, then hand over to open-pr for the PR. Stops with a findings report and no commit when research shows there's nothing in the code to do."
+description: "Cloud sessions only. Takes a roadmap step all the way to a PR, ready for review. `/vibe simple` is for steps you'd let an agent take a stab at: it plans without stopping, takes the recommended answer to each open question, and follows the decision-maker's proposals on the review's unclear calls. `/vibe tricky` is for steps you want to steer: it presents the plan for approval and brings the review's unclear calls back to you. Both build the step, mark it done if nothing is left to check after merging, run review-changes and the checks, then hand over to open-pr for the PR. Stops with a findings report and no commit when research shows there's nothing in the code to do."
 argument-hint: 'simple|tricky [roadmap step, e.g. m01/03 or lighter-images; empty for the next step]'
 ---
 
@@ -39,13 +39,11 @@ Otherwise, write the plan with the `write-plan` skill.
 - **Simple:** don't use plan mode, which would wait for the user to approve the plan. Where `write-plan` says to ask about open questions, including the ones under the step's "Open questions" heading, take the recommended option instead and say so in Decisions. Show the plan in chat, so the user can read it and stop you, and go straight on.
 - **Tricky:** enter plan mode. Treat the questions under the step's "Open questions" heading like any other open question: `write-plan` says when to ask the user. Then present the plan for approval, and wait for it.
 
-## Step 3: Build it and mark the step done
+## Step 3: Build it and update the step
 
-Build the plan. Then finish the step as [docs/roadmap/CLAUDE.md](../../../docs/roadmap/CLAUDE.md) says:
+Build the plan. Then update the step as [docs/roadmap/CLAUDE.md](../../../docs/roadmap/CLAUDE.md) says:
 
-- Put `x-` in front of the step's file name, and its folder of smaller steps if it has one.
-- If it was the last unfinished smaller step, do the same to the step above it. If it was the last step of its milestone, do the same to the milestone folder and mark the milestone done in `docs/roadmap/README.md`. Don't plan the next milestone in this run: say in the report that it needs planning.
-- Fix every link to a file or folder you renamed. Search the repo for the old name.
+- Mark it done if "Marking work done" there allows it. If some criteria can only be checked after merging, leave its name alone. If that finishes a milestone, don't plan the next one in this run: say in the report that it needs planning.
 - In the step, replace each open question the work answered with its answer.
 - If the plan itself changed, add an entry as a new file in `docs/roadmap/changelog/`, as the roadmap rules say. Answering an open question counts.
 
@@ -62,7 +60,7 @@ Invoke `review-changes` on the `uncommitted` scope. Tell it this skill runs the 
 
 ## Step 5: Settle the review's calls (simple only)
 
-Don't wait for the user on the review's ❓ calls. Carry out every one the way the decision-maker proposed, as `review-changes` does for calls the user agreed with.
+Don't wait for the user on the review's ❓ calls. Carry out every one the way the decision-maker proposed, as `review-changes` does for calls the user agreed with. Set each one's `User's call` in the archive to `auto-accepted`, never `agreed`, since the user hasn't seen it. Commit that as "Committing the memory" in `.claude/decision-maker/README.md` says.
 
 If the review came back with unclear findings but no proposals, don't settle them yourself: leave them and list them in the report.
 
@@ -74,7 +72,7 @@ Run the checks "Checks" in the root `CLAUDE.md` gives. Fix what they find, and r
 
 Invoke the `open-pr` skill with the argument `skip-review`, so it doesn't run the review and the checks again. It commits, checks for secrets and private details, pushes the session's branch, opens the PR and watches it for the user's comments. Tell it:
 
-- the step's file, and that the work finishes it;
+- the step's file, and whether the work finishes it or some criteria wait until after merging;
 - the plan's Decisions, and in simple mode which open questions you settled by taking the recommendation;
 - each check from Step 6 and its result;
 - the review's calls: in simple mode, what Step 5 did with each and any left for the user; in tricky mode, that every ❓ call is still open, waiting for the user.
@@ -83,7 +81,7 @@ If `open-pr` stops, such as on a push that fails, stop too and say why.
 
 ## Step 8: Report
 
-Start with what happened: the step you took, the commit, and the pull request's link, with anything `open-pr` skipped. If Step 3 finished a milestone, say the next one needs planning.
+Start with what happened: the step you took, the commit, and the pull request's link, with anything `open-pr` skipped. If Step 3 finished a milestone, say the next one needs planning. Then list the step's **By hand** jobs, in order, saying which come before merging and which after, and any **After merging** criteria.
 
 **Simple:** then give `review-changes`' report. Show the calls Step 5 carried out in the review widget as findings, each saying what was done, rather than as calls: the widget asks the user to decide every call it shows. Add these lists before the Review section:
 

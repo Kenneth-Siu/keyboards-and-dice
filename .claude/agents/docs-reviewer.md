@@ -55,7 +55,7 @@ Flag every break of a rule in the rulebooks. Most come out of the checks above. 
 
 ### Names that don't exist
 
-A doc, skill or agent names a file, folder, function, test, command, skill or agent that isn't in this repo. Search the repo before you report it. The files in `.claude/` and `docs/roadmap/CLAUDE.md` started as copies from another project, so watch for tools, commands and folders this site doesn't have. Made-up examples that are clearly labelled as examples are fine.
+A doc, skill or agent names a file, folder, function, test, command, skill or agent that isn't in this repo. Search the repo before you report it. Watch for tools, commands and folders this site doesn't have. Made-up examples that are clearly labelled as examples are fine.
 
 The fix is to remove the reference or reword it. If the thing is planned, link the roadmap step that adds it.
 
@@ -75,7 +75,7 @@ Follow `docs/roadmap/CLAUDE.md`:
 
 - When the change finishes a roadmap step, the step's file gets `x-` in front of its name. If the step has a folder of smaller steps, that folder is renamed too. Use the Task and the step file to judge whether the step is finished.
 - When the last step of a milestone is finished, the milestone folder gets `x-` in front, and `docs/roadmap/README.md` marks it done.
-- Nothing has `x-` in front unless its work is finished. Read the step's file and check the code does what it asks.
+- Nothing has `x-` in front unless its work is finished. Read the step's file and check the code does what it asks. A step with criteria marked **After merging**, or **By hand** jobs still to do, isn't finished yet.
 - Every link to a renamed file or folder still works. Search the whole repo for the old name, not only `docs/roadmap/`.
 - When the plan itself changes, `changelog/` gets a new entry file, as `docs/roadmap/CLAUDE.md` says. The changelog is history, read only to learn why the plan changed, so each decision still belongs in its step or doc. Don't flag a step or doc for repeating a changelog entry.
 

@@ -21,8 +21,6 @@ Run `echo "$CLAUDE_CODE_REMOTE"` first. If it doesn't print `true`, stop at once
 
 Run `git branch --show-current`. If it prints `main`, stop: the work belongs on the branch the session started on. Ask the user what to do, and don't switch branches yourself.
 
-GitHub requests go through a proxy that blocks GraphQL, so `gh pr` commands fail. Make every GitHub call through the REST API with `gh api`.
-
 ## How to run it
 
 - **Start with a task list.** Make one item per numbered step below, in order. Finish each step before starting the next.
@@ -47,7 +45,7 @@ If nobody answers, take the defaults and say so in the report.
 
 - **Changes to include:** commit them, with a message that follows the root `CLAUDE.md`'s "Git" section and ends with the attribution lines the session gives for commits.
 - **Changes to leave out:** stash them, untracked files too, with a name no other session would use, such as `open-pr <branch> <date>`. Step 8 puts them back.
-- **A roadmap step it finishes:** if its name doesn't start with `x-` yet, mark it done as [docs/roadmap/CLAUDE.md](../../../docs/roadmap/CLAUDE.md) says, and commit that.
+- **A roadmap step it finishes:** if its name doesn't start with `x-` yet, follow "Marking work done" in [docs/roadmap/CLAUDE.md](../../../docs/roadmap/CLAUDE.md), and commit any change. A step with criteria that can only be checked after merging keeps its name for now.
 - **Conflicts with `main`:** run `git fetch origin main`. If `git merge-tree --write-tree HEAD origin/main` reports conflicts, merge `origin/main` now and resolve them. Ask the user only if a conflict needs a product choice. If there are no conflicts, don't merge: the PR can merge as it is, and the diff stays small.
 
 ## 2. Check for secrets and private details
@@ -57,8 +55,8 @@ This repo is public, so anything pushed can be read by anyone, and can't be take
 Search every commit not yet on `main`, not only the net diff, since a key a later commit removed is still in the history:
 
 ```bash
-git log -p --cc origin/main..HEAD | grep -niE '^\+.*(PRIVATE KEY|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_|sk-[A-Za-z0-9_-]{20,}|xox[abprs]-|AIza[0-9A-Za-z_-]{30,}|(api[_-]?key|secret|password|token)\s*[:=]\s*\S{8,})'
-git diff --name-only origin/main...HEAD | grep -iE '(^|/)(\.env[^/]*|[^/]*\.(pem|key|p12|pfx)|id_rsa|id_ed25519)$'
+git log -p --cc origin/main..HEAD | grep -niE '^\+.*(PRIVATE KEY|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_|sk-[A-Za-z0-9_-]{20,}|xox[abprs]-|AIza[0-9A-Za-z_-]{30,}|(api[_-]?key|secret|password|token)[^[:alnum:]]?\s*[:=]\s*\S{8,})'
+git log --name-only --format= origin/main..HEAD | sort -u | grep -iE '(^|/)(\.env[^/]*|[^/]*\.(pem|key|p12|pfx)|id_rsa|id_ed25519)$'
 ```
 
 Check each match yourself: most will be code, such as a `const token = ...` line. A real credential means:
@@ -100,17 +98,17 @@ Skip this in `skip-review` mode, unless this run has changed code since the call
 
 Run the checks "Checks" in the root `CLAUDE.md` gives, from the repo root. Run them even if the review changed nothing: it only checks its own fixes.
 
-Fix each failure, and run the checks again until they all pass: a fix for one can break another. Commit the fixes, and any changes a formatter made. If a check can't run at all, say so in the description and the report, and never call it passed.
+Fix each failure, and run the checks again until they all pass: a fix for one can break another. Commit the fixes, and anything else the checks changed. If a check can't run at all, say so in the description and the report, and never call it passed.
 
 ## 6. Write the description
 
 Describe the net diff, `git diff origin/main...HEAD`, not the journey. Write it in plain English: short common words, sentences under 25 words. Use these headings, and leave out any with nothing under it:
 
 - **What changed:** what the branch does, from a visitor's point of view where it can be, then any technical changes.
-- **Roadmap step:** a link to the step file it finishes, as a full URL on the branch, such as `https://github.com/{owner}/{repo}/blob/<branch>/docs/roadmap/<milestone>/x-<step>.md`. Relative links don't work in a PR body.
+- **Roadmap step:** a link to the step file the work is for, as a full URL on the branch, such as `https://github.com/{owner}/{repo}/blob/<branch>/docs/roadmap/<milestone>/<step file>`, and whether this finishes it. Relative links don't work in a PR body.
 - **Decisions:** the plan's Decisions, when the conversation has a plan, in one line each. Mark each open question the plan settled without asking the user.
 - **Checks:** each check from step 5, or the caller's checks, and its result. Name any check that couldn't run, and why.
-- **Left for you:** the review's ❓ calls that are still open, by number and title, anything the work didn't do, and a milestone that now needs planning.
+- **Left for you:** the step's **By hand** jobs, in order, saying which come before merging and which after; the step's **After merging** criteria, still to be checked; the review's ❓ calls that are still open, by number and title, anything the work didn't do, and a milestone that now needs planning.
 
 End it with the attribution lines the session gives for pull requests, if it gives any.
 
@@ -134,10 +132,11 @@ Then write the report with only these sections, in this order. Leave out each se
 1. **PR:** the link.
 2. **Skipped:** each step that didn't run, with its reason, and each default taken because nobody answered.
 3. **Fixed:** one line each for what step 2 and the checks found and you fixed. The review's fixes appear in its report.
-4. **Checks:** each check whose result is out of the ordinary, such as one that couldn't run or that a known cause makes fail, with why.
-5. **Review:** step 4's report, shown the way `review-changes` says under "Write the report". It comes last, since its widget ends the message.
+4. **By hand and after merging:** the step's **By hand** jobs, in order, saying which come before merging and which after, then its **After merging** criteria.
+5. **Checks:** each check whose result is out of the ordinary, such as one that couldn't run or that a known cause makes fail, with why.
+6. **Review:** step 4's report, shown the way `review-changes` says under "Write the report". It comes last, since its widget ends the message.
 
-In `skip-review` mode, give only the first four sections, then go back to the calling skill: it writes the rest of the report.
+In `skip-review` mode, give only the first five sections, then go back to the calling skill: it writes the rest of the report.
 
 When the user replies about the review's calls and findings:
 

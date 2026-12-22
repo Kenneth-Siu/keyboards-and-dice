@@ -44,7 +44,7 @@ Flag every break of the Step 3 quality bar. Judge each expected value against th
 
 Also flag:
 
-- **A test that asserts a result it knows is wrong** — the rulebook's Step 2b says to assert the right result and mark the test as expected to fail instead.
+- **A test that asserts a result it knows is wrong** — the rulebook's Step 2b says what to do instead.
 - **A test whose expected value can change between runs** — it depends on `Math.random`, the real clock, or another website being up.
 
 ## Severity

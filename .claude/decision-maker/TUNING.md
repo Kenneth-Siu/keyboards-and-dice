@@ -65,7 +65,7 @@ The commit holds the exact text, so the log only needs a summary. If the run cha
 
 ## 7. Commit
 
-Commit every file the run changed in this folder as one commit, and only those files: `git commit -m "Tune review decisions: <one-line summary>" -- <files>`. Then push, following the git workflow in the root `CLAUDE.md`.
+Commit every file the run changed in this folder as one commit, and only those files: `git add -- <files> && git commit -m "Tune review decisions: <one-line summary>" -- <files>`. Then follow the rest of "Committing the memory" in `README.md`, which says what to check before a push.
 
 If a file had uncommitted changes before tuning started, leave that file out of the commit and say so in the report: those changes aren't tuning's. If the push fails, say so in the report.
 

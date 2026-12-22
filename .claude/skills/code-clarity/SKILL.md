@@ -49,7 +49,7 @@ The examples below follow these:
 
 ```js
 export function prepareGallery(cards, filters) {
-    const shownCards = filterByRarity(filterByColor(cards, filters.colors), filters.rarities);
+    const shownCards = filterByRarity(filterByCardColor(cards, filters.colors), filters.rarities);
     const cardsByGrade = groupByGrade(shownCards);
     return dropEmptyGroups(cardsByGrade);
 }
@@ -108,7 +108,7 @@ When you reach for a comment to explain _what_ code is or does, stop — the urg
 - **Extract** — when a function does several things, or a comparison hides intent. Pull the expression into a named predicate (`card.color.length > 1` → `isMulticolor(card)`), or pull the steps out and leave an orchestrator.
 - **Relocate / scope** — move a value next to its single user (a local in the one function that reads it), so it needs no explanation in the wider file. A number that carries meaning, such as a threshold or limit, goes in a named `const` in the module that owns that rule instead. Same for a _why_: the reasoning for a decision belongs at the call site that makes it, not on the generic helper it calls. A helper is caller-agnostic, so a comment there explaining why callers use it is misplaced.
 - **Label inline** — when a comment maps or names the elements of a literal collection, drop a short label on each element (`63, // card width in mm`) instead of a prose block describing the whole mapping.
-- **Simplify** — when the comment would explain _how_ a dense expression works, the expression is the problem. This is usually self-inflicted: you contorted the code to satisfy a lint rule, then reached for a comment to excuse it. Undo the contortion. If you avoided the plain form on a hunch it would break, _test the hunch_ before keeping the dense version — usually it's fine.
+- **Simplify** — when the comment would explain _how_ a dense expression works, the expression is the problem. This is usually self-inflicted: you contorted the code, then reached for a comment to excuse it. Undo the contortion. If you avoided the plain form on a hunch it would break, _test the hunch_ before keeping the dense version — usually it's fine.
 
 Only after restructuring, and only if it names the bug it stops, keep a short comment. The meaning lives in a name if it possibly can.
 

@@ -26,11 +26,11 @@ While any reviewer or decision-maker is still running, a new turn can start from
 
 ### Check for a cloud session
 
-Run `echo "$CLAUDE_CODE_REMOTE"` once. If it prints `true`, this is a Claude Code cloud session. There, GitHub requests go through a proxy that blocks GraphQL, so `gh pr` commands fail: do what they would through the REST API with `gh api` instead. For example, `gh api "repos/{owner}/{repo}/pulls?head={owner}:<branch>&state=open"` finds the branch's open PR, with its `base.ref` and `user.login`.
+Run `echo "$CLAUDE_CODE_REMOTE"` once. If it prints `true`, this is a Claude Code cloud session. Do what the `gh pr` commands below would through `gh api` there. For example, `gh api "repos/{owner}/{repo}/pulls?head={owner}:<branch>&state=open"` finds the branch's open PR, with its `base.ref` and `user.login`.
 
 ### Find the base
 
-The base is the branch the changes will merge into, so the diff shows only this branch's own work. Write it as a remote ref, such as `origin/main`, so a stale local branch doesn't change the diff. Use the base another skill passed you. Otherwise it's usually the repo's default branch (`git rev-parse --abbrev-ref origin/HEAD`), but check whether the branch sits on top of another one first:
+The base is the branch the changes will merge into, so the diff shows only this branch's own work. Write it as a remote ref, such as `origin/main`, so a stale local branch doesn't change the diff. Use the base another skill passed you. Otherwise it's usually the default branch, `origin/main`, but check whether the branch sits on top of another one first:
 
 - its open PR's base (`gh pr view --json baseRefName`);
 - another open PR's branch it was built on, with no PR of its own yet. `gh pr list --state open` and `git merge-base --is-ancestor` show this. If several match, take the nearest, with the fewest commits up to `HEAD`.
@@ -67,7 +67,7 @@ Every command ends with the pathspec `-- . ':(exclude).claude/decision-maker/arc
 The uncommitted diff command is `git diff HEAD` plus every file git doesn't track yet, shown as a new file, since `git diff HEAD` leaves those out:
 
 ```bash
-git diff HEAD -- . ':(exclude).claude/decision-maker/archive'; git ls-files --others --exclude-standard -- . ':(exclude).claude/decision-maker/archive' | while IFS= read -r f; do git diff --no-index /dev/null "$f"; done
+git diff HEAD -- . ':(exclude).claude/decision-maker/archive'; git ls-files -z --others --exclude-standard -- . ':(exclude).claude/decision-maker/archive' | while IFS= read -r -d '' f; do git diff --no-index /dev/null "$f"; done
 ```
 
 For `branch` scope, compute `<fork_point>` with `git merge-base HEAD <base>` and substitute the SHA into the commands above.
@@ -379,9 +379,9 @@ The archive only teaches the decision-maker if it holds the user's calls. Their 
   - Each call or finding they disagreed with follows on its own line under `Disagree, discuss:`, as `- 5: <their comment>`.
   - Each note they added to one they agreed with follows under `Notes:`, as `- 4: <their note>`.
   - Any list with nothing in it is left out. Findings they left agreed by default aren't listed. Tell calls from findings by their number in the report.
-- **In their own words**, such as "agree with 4", "for 5, leave it, the client asked for that" or "6 is wrong". A call in "Engineering calls" they don't mention counts as not reviewed, and a call in "Needs your call" they don't mention stays open. A finding they don't mention counts as agreed.
+- **In their own words**, such as "agree with 4", "for 5, leave it, I like it that way" or "6 is wrong". A call in "Engineering calls" they don't mention counts as not reviewed, and a call in "Needs your call" they don't mention stays open. A finding they don't mention counts as agreed.
 
-Their answers on findings aren't archived: the decision-maker didn't make those calls, so they can't teach it. The exception is a call Section 4 accepted: it shows as a finding but has an archive entry, so a disagreement on it is recorded as an overrule, as below.
+Their answers on findings aren't archived: the decision-maker didn't make those calls, so they can't teach it. The exception is an `auto-accepted` call, whether Section 4 or `/vibe simple` accepted it: it shows as a finding but has an archive entry, so a disagreement on it is recorded as an overrule, as below.
 
 Update that run's archive file straight away:
 

@@ -17,7 +17,7 @@ Review by reading. Don't run the project's code, tests, scripts or dependency in
 
 ## Charter
 
-- **Bugs and logic errors** — wrong behaviour, missing-value handling, off-by-one, race conditions. The Arkham Horror print pages pick cards by start and end positions in one long list, in `src/shared/darkhamCardList.js`, so adding or removing one card moves every group after it.
+- **Bugs and logic errors** — wrong behaviour, missing-value handling, off-by-one, race conditions. The Darkham Horror print pages pick cards by start and end positions in one long list, in `src/shared/darkhamCardList.js`, so adding or removing one card moves every group after it.
 - **Missing or wrong values** — the site is plain JavaScript, so nothing checks a misspelt field, a missing prop or a wrong argument order. Read the caller and the data to check they match.
 - **Edge cases** — empty inputs, boundary values, failure and error paths.
 - **React and pre-rendering pitfalls** — an effect with no cleanup, or a stale value captured by an effect or callback. Pages are rendered to HTML first and taken over by React in the browser, so also look for `window`, `document`, the current time or a random value used while rendering: the HTML and the browser then disagree, or the render fails.
