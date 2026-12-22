@@ -37,7 +37,7 @@ Skip the questions in `skip-review` mode: every change in the working tree is th
 Otherwise, ask each question below that applies in one `AskUserQuestion` call. Leave out any the conversation has already answered.
 
 - **Uncommitted changes**, if `git status --porcelain` lists any: do they belong in this PR? Default: yes, since they're almost always this session's work.
-- **Roadmap step**, when the conversation and the branch don't make it clear: which step in [docs/roadmap/](../../../docs/roadmap/README.md) does this finish, if any? Default: none.
+- **Roadmap step**, when the conversation and the branch don't make it clear: which step in [docs/roadmap/](../../../docs/roadmap/README.md) is this work for, if any, and does it finish the step? Default: none.
 
 If nobody answers, take the defaults and say so in the report.
 
@@ -45,7 +45,7 @@ If nobody answers, take the defaults and say so in the report.
 
 - **Changes to include:** commit them, with a message that follows the root `CLAUDE.md`'s "Git" section and ends with the attribution lines the session gives for commits.
 - **Changes to leave out:** stash them, untracked files too, with a name no other session would use, such as `open-pr <branch> <date>`. Step 8 puts them back.
-- **A roadmap step it finishes:** if its name doesn't start with `x-` yet, follow "Marking work done" in [docs/roadmap/CLAUDE.md](../../../docs/roadmap/CLAUDE.md), and commit any change. A step with criteria that can only be checked after merging keeps its name for now.
+- **The roadmap step:** if the work finishes it and its name doesn't start with `x-` yet, follow "Marking work done" in [docs/roadmap/CLAUDE.md](../../../docs/roadmap/CLAUDE.md), and commit any change. A step with criteria that can only be checked after merging keeps its name for now.
 - **Conflicts with `main`:** run `git fetch origin main`. If `git merge-tree --write-tree HEAD origin/main` reports conflicts, merge `origin/main` now and resolve them. Ask the user only if a conflict needs a product choice. If there are no conflicts, don't merge: the PR can merge as it is, and the diff stays small.
 
 ## 2. Check for secrets and private details
@@ -56,7 +56,7 @@ Search every commit not yet on `main`, not only the net diff, since a key a late
 
 ```bash
 git log -p --cc origin/main..HEAD | grep -niE '^\+.*(PRIVATE KEY|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_|sk-[A-Za-z0-9_-]{20,}|xox[abprs]-|AIza[0-9A-Za-z_-]{30,}|(api[_-]?key|secret|password|token)[^[:alnum:]]?\s*[:=]\s*\S{8,})'
-git log --name-only --format= origin/main..HEAD | sort -u | grep -iE '(^|/)(\.env[^/]*|[^/]*\.(pem|key|p12|pfx)|id_rsa|id_ed25519)$'
+git log --cc --name-only --format= origin/main..HEAD | sort -u | grep -iE '(^|/)(\.env[^/]*|[^/]*\.(pem|key|p12|pfx)|id_rsa|id_ed25519)$'
 ```
 
 Check each match yourself: most will be code, such as a `const token = ...` line. A real credential means:
@@ -87,7 +87,7 @@ Skip this in `skip-review` mode.
 
 Invoke `review-changes` on the `branch` scope, with base `origin/main`. Tell it:
 
-- what the conversation says was asked, and the roadmap step it finishes, if any;
+- what the conversation says was asked, and the roadmap step it's for, if any;
 - that this skill runs the full checks afterwards.
 
 Don't ask about its ❓ calls or show its report yet: they go in step 8's report. Commit its fixes.

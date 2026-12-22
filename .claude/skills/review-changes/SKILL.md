@@ -67,7 +67,7 @@ Every command ends with the pathspec `-- . ':(exclude).claude/decision-maker/arc
 The uncommitted diff command is `git diff HEAD` plus every file git doesn't track yet, shown as a new file, since `git diff HEAD` leaves those out:
 
 ```bash
-git diff HEAD -- . ':(exclude).claude/decision-maker/archive'; git ls-files -z --others --exclude-standard -- . ':(exclude).claude/decision-maker/archive' | while IFS= read -r -d '' f; do git diff --no-index /dev/null "$f"; done
+git diff HEAD -- . ':(exclude).claude/decision-maker/archive'; git ls-files -z --others --exclude-standard -- . ':(exclude).claude/decision-maker/archive' | while IFS= read -r -d '' untracked_file; do git diff --no-index /dev/null "$untracked_file"; done
 ```
 
 For `branch` scope, compute `<fork_point>` with `git merge-base HEAD <base>` and substitute the SHA into the commands above.

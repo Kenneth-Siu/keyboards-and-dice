@@ -26,9 +26,15 @@ The step is in [docs/roadmap/](../../../docs/roadmap/README.md): a path, a miles
 Stop here, without planning, if:
 
 - the branch is `main`, or the working tree has changes. Don't switch branches, stash or discard anything: ask the user what to do.
-- the step needs work from an earlier step that isn't finished yet. Name that step.
+- the step needs work from an earlier step that isn't finished yet. Name that step, and if only its final checks are left, list them.
 
 An open question in the step isn't a reason to stop: the plan deals with it.
+
+If the step's work is already on `main` and only **After merging** criteria or **By hand** jobs are left, there's nothing to plan or build. Finish it instead, in either mode:
+
+- Check each one you can from here, such as by opening the live pages. Never count one as passed because it's likely.
+- If any fails, or can't be checked from here, change nothing. Report what passed, what failed, and what the user needs to do or confirm. If they then confirm the rest, carry on.
+- Once all are checked, mark the step done as Step 3 says. Skip Steps 4 to 6, since only names and links changed, then open the pull request and report as Steps 7 and 8 say.
 
 ## Step 2: Research it, then plan it
 
@@ -81,7 +87,7 @@ If `open-pr` stops, such as on a push that fails, stop too and say why.
 
 ## Step 8: Report
 
-Start with what happened: the step you took, the commit, and the pull request's link, with anything `open-pr` skipped. If Step 3 finished a milestone, say the next one needs planning. Then list the step's **By hand** jobs, in order, saying which come before merging and which after, and any **After merging** criteria.
+Start with what happened: the step you took, the commit, and the pull request's link, with the sections `open-pr` reported. If Step 3 finished a milestone, say the next one needs planning.
 
 **Simple:** then give `review-changes`' report. Show the calls Step 5 carried out in the review widget as findings, each saying what was done, rather than as calls: the widget asks the user to decide every call it shows. Add these lists before the Review section:
 

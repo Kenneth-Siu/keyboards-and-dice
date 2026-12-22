@@ -20,7 +20,7 @@ The `review-changes` skill spawns the `decision-maker` agent (`.claude/agents/de
 
 Whoever changes a file here commits it on its own, with only the files it changed: `git add -- <files> && git commit -m "<what changed>" -- <files>`. That keeps the memory out of the diff of the work under review. Then follow the "Git" section of the root `CLAUDE.md`.
 
-Before any push, run the check in step 2 of the [open-pr skill](../skills/open-pr/SKILL.md) on every commit not yet pushed, wherever you're running. Run only that step: the rest of the skill is for opening a pull request. If you have to correct a memory commit, put only the memory files in the new one, because other work may be waiting in the same folder. If the check finds something you can't take out, don't push, and say so in the report.
+Before any push, run the check that "This repo is public" in the root `CLAUDE.md` asks for. If you have to correct a memory commit, put only the memory files in the new one, because other work may be waiting in the same folder. If you can't push, say so in the report.
 
 ## Facts
 

@@ -75,11 +75,13 @@ _Test: would the two copies drifting apart cause a bug, not just mess? Then
 keep one copy, however few copies there are._
 
 **`find-the-documented-home`** — Before you create any new constant, module
-or helper, search for where it already lives. Site-wide settings are in
-`src/config.js`, card lists and code several pages share are in `src/shared/`,
-and anything one page needs sits in that page's folder. The root `CLAUDE.md`
-has the rules that apply everywhere. A home you didn't find still counts as
-a miss.
+or helper, search for where it already lives. Card rarities, colours and
+grades are in `src/config.js`. The Space the Convergence cards are in
+`data/rawCardList.js`, read through `src/shared/cardList.js`, and the Darkham
+Horror print list is in `src/shared/darkhamCardList.js`. Components and styles
+several pages share are in `src/frontend/components/`. Anything one page needs
+sits in that page's folder. The root `CLAUDE.md` has the rules that apply
+everywhere. A home you didn't find still counts as a miss.
 _Test: for each new place the plan creates, it says what was searched and why
 nothing existing fit._
 

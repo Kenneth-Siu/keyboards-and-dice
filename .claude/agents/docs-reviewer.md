@@ -75,7 +75,7 @@ Follow `docs/roadmap/CLAUDE.md`:
 
 - When the change finishes a roadmap step, the step's file gets `x-` in front of its name. If the step has a folder of smaller steps, that folder is renamed too. Use the Task and the step file to judge whether the step is finished.
 - When the last step of a milestone is finished, the milestone folder gets `x-` in front, and `docs/roadmap/README.md` marks it done.
-- Nothing has `x-` in front unless its work is finished. Read the step's file and check the code does what it asks. A step with criteria marked **After merging**, or **By hand** jobs still to do, isn't finished yet.
+- Nothing has `x-` in front unless its work is finished. Read the step's file and check the code does what it asks. A step with **After merging** criteria not yet checked, or **By hand** jobs not yet done, isn't finished: use the Task to tell.
 - Every link to a renamed file or folder still works. Search the whole repo for the old name, not only `docs/roadmap/`.
 - When the plan itself changes, `changelog/` gets a new entry file, as `docs/roadmap/CLAUDE.md` says. The changelog is history, read only to learn why the plan changed, so each decision still belongs in its step or doc. Don't flag a step or doc for repeating a changelog entry.
 

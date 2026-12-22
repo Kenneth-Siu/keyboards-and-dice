@@ -18,7 +18,7 @@ The file and folder names show what's finished, so you can see progress by listi
 - When a step is finished, put `x-` in front of its name: `01-bring-in-claude-setup.md` becomes `x-01-bring-in-claude-setup.md`. If it has a folder of smaller steps, rename that folder too. When the last smaller step in a folder is finished, the step above it is finished as well.
 - When a milestone is finished, do the same to its folder: `x-m01-back-online/`. Also mark it done in `README.md`.
 - After any rename, search the whole repo for the old name, `.claude/` included, and fix every link to it.
-- Finished items sort to the bottom of a listing. So the current milestone is the first `m` folder, and the next step is the first file in it.
+- Finished items sort to the bottom of a listing. So the current milestone is the first `m` folder, and the next step is the first file in it, which may only need its final checks.
 - [changelog/](changelog/) records how the plan has changed, one file per change.
 - [backlog.md](backlog.md) lists features, known bugs and small jobs that don't belong to a milestone yet. When one is planned into a step, or fixed, remove it from the backlog.
 

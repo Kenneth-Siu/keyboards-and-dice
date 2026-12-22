@@ -18,6 +18,8 @@ Anyone can read every file, commit message and pull request here, including ever
 - the names, code or plans of the owner's other projects, apart from the two image sites below;
 - keys, tokens or passwords.
 
+Before every push, local or cloud, run the check in step 2 of the [open-pr skill](.claude/skills/open-pr/SKILL.md) on every commit not yet pushed. In a local session, read that step and run only it, because the skill itself stops there. If it finds something you can't take out, don't push, and tell the user.
+
 ## Rules for the whole site
 
 - **The site must be able to run as plain files, with no server.** It's going to be hosted on GitHub Pages, which is free and can't run code. The Express server in `src/server.js` only turns pages into HTML, and [the static site step](docs/roadmap/m01-back-online/02-static-site.md) removes it. Don't add anything that needs a server, a database or a sign-in.
@@ -41,7 +43,7 @@ npx -y -p node@14 node node_modules/razzle/bin/razzle.js build --noninteractive
 - There's one test. It only checks that the home page renders.
 - The build fails on Node 22, so the last command fetches Node 14 for it. To look at the result, run `npx -y -p node@14 node build/server.js` and open `http://localhost:3000`.
 
-A change to only those has nothing to run.
+A change that only touches `docs/`, `.claude/` or markdown files has nothing to run.
 
 ## Git
 

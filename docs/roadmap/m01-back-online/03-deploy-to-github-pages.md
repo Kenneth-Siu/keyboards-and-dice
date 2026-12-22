@@ -7,7 +7,7 @@ Put the site online at `https://kenneth-siu.github.io/keyboards-and-dice/`, and 
 - **After merging:** a push to `main` runs every check in "Checks" in the root `CLAUDE.md`, then builds the site and publishes it. If a check fails, nothing is published and the old version stays up.
 - A pull request into `main` runs the same checks and builds the site, but publishes nothing. The result shows on the pull request, and these runs don't hold up a deploy.
 - One deploy runs at a time. A newer push waits for it, rather than stopping it partway through.
-- The workflow can also be started by hand.
+- **After merging:** the workflow can also be started by hand.
 - The workflow has only the permissions that publishing to Pages needs, and uses no stored keys.
 - **After merging:** all 17 pages work on the published site, with their images, links, icons and downloads. Each address works with and without a slash at the end, when typed in, refreshed or reached by a link. `/darkham/print-and-play-scenario?players=2` prints the supply cards for two players. An address that doesn't exist shows the "Page Not Found" page and answers with a 404.
 - Search engines are told that `www.keyboardsanddice.com` is the real address, so the temporary one doesn't end up in search results. That stays right after [the domain step](04-move-the-domain.md), so nothing has to be removed then.

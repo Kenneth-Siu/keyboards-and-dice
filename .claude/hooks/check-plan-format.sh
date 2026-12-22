@@ -2,9 +2,10 @@
 set -euo pipefail
 
 hook_input="$(cat)"
+line_start_in_json='(\\n|": ?")'
 missing_headings=()
 for heading in "## Decisions" "## Shape"; do
-  if ! grep -qE "(\\\\n|\": ?\")$heading" <<< "$hook_input"; then
+  if ! grep -qE "$line_start_in_json$heading" <<< "$hook_input"; then
     missing_headings+=("$heading")
   fi
 done

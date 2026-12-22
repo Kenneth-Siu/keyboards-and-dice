@@ -4,6 +4,8 @@ Point `www.keyboardsanddice.com` at the new site, so old links work again.
 
 ## Acceptance criteria
 
+- The path setting from [the static site step](02-static-site.md) is `/`, so the site is built for `www.keyboardsanddice.com`.
+- The root `CLAUDE.md` gives the new address.
 - **After merging:** `https://www.keyboardsanddice.com` shows the new site, and `http://` goes to `https://`.
 - **After merging:** `keyboardsanddice.com` still sends people to `www.keyboardsanddice.com`, over both `http://` and `https://`.
 - **After merging:** all 17 pages, the "Page Not Found" page and the downloads work at the new address.
@@ -19,4 +21,4 @@ Point `www.keyboardsanddice.com` at the new site, so old links work again.
 
 - The owner owns `keyboardsanddice.com` and is keeping it.
 - On 22 December 2026, `www.keyboardsanddice.com` showed Heroku's "Application Error" page. `keyboardsanddice.com` redirected to `www` over both `http://` and `https://`, so its setup may not need to change.
-- After the first by-hand job, GitHub sends visitors from the temporary address to `www.keyboardsanddice.com`, which still shows the Heroku error until the DNS change has spread. So the site can't be seen at either address for a while. Do the three jobs one after another to keep that short.
+- After the first by-hand job, GitHub sends visitors from the temporary address to `www.keyboardsanddice.com`, which still shows the Heroku error until the DNS change has spread. So the site can't be seen at either address for a while. Do the first three jobs one after another to keep that short. The fourth can wait.

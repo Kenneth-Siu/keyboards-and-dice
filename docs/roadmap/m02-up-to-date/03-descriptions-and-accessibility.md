@@ -10,6 +10,7 @@ Help people find the pages, show a proper preview when someone shares a link, an
 - The colour and rarity filter buttons say what they are and whether they're on, to a screen reader as well as by looks.
 - Every link and button can be reached and used with the keyboard, and shows when it's selected.
 - Text can be read against the picture behind it, meeting the usual contrast level (WCAG AA).
+- The site keeps its look. Contrast and keyboard fixes are the smallest that meet the criteria above, such as darkening the picture behind the text a little more. The pictures, fonts, layout and overall colours stay. The pull request lists each visible change, with its reason.
 - An automatic accessibility check finds no serious problems on any page. The pull request lists anything left, with the reason.
 - The pages say they're in English, and the site has a name when someone adds it to their phone's home screen. Both are blank today.
 

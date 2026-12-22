@@ -23,7 +23,7 @@ Replace the old build tool and server with a build that turns every page into it
 
 **The code**
 
-- It runs on the current stable React and React Router, and on a current long-term support version of Node, pinned in one file that both the owner's computer and GitHub Actions read. npm's version is pinned too.
+- It runs on the current stable React, and on React Router too if the first choice below is used. It runs on a current long-term support version of Node, pinned in one file that both the owner's computer and GitHub Actions read. npm's version is pinned too.
 - Razzle, Express and their settings are gone, with the leftover login code: `src/server.js`, `src/backend/`, the user details in `src/client.js`, and `src/frontend/api/` and `src/frontend/helpers/`, which nothing uses. So are `Procfile` and `sandbox.config.json`, which only served the old setup.
 - `package.json` lists only packages the site uses.
 - `npm audit` shows no high or critical problems, or the pull request explains each one that's left.
