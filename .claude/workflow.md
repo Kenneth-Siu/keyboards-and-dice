@@ -1,0 +1,20 @@
+# How the user works
+
+This is a solo project. The user works in two different ways, and the Claude setup in `.claude/` is shaped around both. Read this before adding or changing a skill, agent, hook or rule, so the change fits how the work actually happens.
+
+## In a local session: hands-on
+
+- The user works with Claude bit by bit, on their own computer, steering as they go.
+- Work goes straight to `main`, with no branch and no pull request. Claude commits without asking, and pushes only when the user says to. "Git" in the root [CLAUDE.md](../CLAUDE.md) has the rules, and "Checks" there says what to run before each push.
+- The user asks for a review when a piece of work is done, with `review-changes`.
+- So skills for this mode should help a person who is present. `review-changes` leaves its fixes uncommitted, so the user can read them as one diff, and commits only the decision-maker's memory. Don't start a review the user didn't ask for.
+
+## In a cloud session: hands-off
+
+- The user is away from their computer, or on another one.
+- The work is usually a small roadmap step that was planned beforehand, so Claude can pick it up alone.
+- Work goes on the session's branch and ends as a pull request into `main`, ready for review. The session watches it, so the user can steer it with PR comments.
+- The user starts it one of two ways:
+  - `/vibe simple` or `/vibe tricky` on a roadmap step. Simple plans, builds and settles review calls without stopping. Tricky stops for the user to approve the plan and decide the review's calls. A coordinating session can also start child sessions that run `vibe` themselves.
+  - Chatting through the work by hand, making a plan, then running `/open-pr`.
+- `vibe` and `open-pr` run only in cloud sessions, because local work never has a pull request. Both run the checks under "Checks" in the root [CLAUDE.md](../CLAUDE.md) before they push.
