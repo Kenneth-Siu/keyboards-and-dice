@@ -1,0 +1,477 @@
+<h2 class="sr-only">
+  The review's findings and decisions, with a tick and cross on each one, a box for notes, and a button that sends the
+  answers back.
+</h2>
+<style>
+  .item {
+    border-top: 0.5px solid var(--border);
+    padding: 20px 0;
+  }
+  .item-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .item-content {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .item-title {
+    font-weight: 500;
+  }
+  .item-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .item-tag {
+    font-size: 12px;
+    padding: 1px 7px;
+    border-radius: var(--radius);
+    background: var(--surface-1);
+    color: var(--text-secondary);
+  }
+  .muted {
+    color: var(--text-secondary);
+    font-size: 13px;
+  }
+  .field {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 3px 0;
+  }
+  .field b {
+    font-weight: 500;
+  }
+  .field u {
+    text-underline-offset: 3px;
+  }
+  .proposed {
+    margin: 6px 0 8px;
+  }
+  ul.item-list {
+    margin: 6px 0 0;
+    padding-left: 20px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+  details.inner-fold {
+    margin-top: 8px;
+  }
+  details.inner-fold > summary {
+    cursor: pointer;
+  }
+  .details-text {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin: 6px 0 0;
+  }
+  .answer-buttons {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .answer-buttons button {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+  textarea.note {
+    width: 100%;
+    margin-top: 10px;
+    font-size: 13px;
+    min-height: 54px;
+  }
+  .section {
+    margin-bottom: 0.5rem;
+  }
+  details.fold + .section {
+    border-top: 0.5px solid var(--border);
+    margin-top: 0.5rem;
+    padding-top: 14px;
+  }
+  .group-heading {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0 0 6px;
+  }
+  details.fold {
+    border-top: 0.5px solid var(--border);
+    margin-top: 0.5rem;
+    padding-top: 14px;
+  }
+  details.fold > summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  details.fold > summary::-webkit-details-marker {
+    display: none;
+  }
+  details.fold > summary .group-heading {
+    margin: 0;
+  }
+  .fold-list {
+    padding-left: 18px;
+    margin-top: 6px;
+  }
+  .chevron {
+    display: inline-block;
+    transition: transform 0.15s;
+  }
+  details.fold[open] > summary .chevron {
+    transform: rotate(90deg);
+  }
+  .footer {
+    border-top: 0.5px solid var(--border);
+    margin-top: 1rem;
+    padding-top: 14px;
+  }
+</style>
+<div id="root" style="padding: 0.5rem 0"></div>
+<script type="application/json" id="review-data">REVIEW_JSON_HERE</script>
+<script>
+  function readReviewData() {
+    try {
+      return JSON.parse(
+        document.getElementById('review-data').textContent.replaceAll('&lt;', '<').replaceAll('&amp;', '&'),
+      );
+    } catch {
+      return null;
+    }
+  }
+
+  const DATA = readReviewData();
+  const ANSWER = { AGREE: 'agree', DISAGREE: 'disagree', NOT_REVIEWED: 'not reviewed', OPEN: 'open' };
+  const ITEM_KIND = { FINDING: 'finding', CALL: 'call' };
+  const NOTE_PLACEHOLDERS = { [ANSWER.AGREE]: 'Anything to add?', [ANSWER.DISAGREE]: "What's wrong with it?" };
+
+  const answersById = {};
+  const rows = [];
+
+  function createElement(tag, className, children) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    (children ?? []).forEach((child) => node.append(child));
+    return node;
+  }
+
+  function splitIntoTextAndCode(text) {
+    return String(text)
+      .split('`')
+      .map((part, index) => (index % 2 ? createElement('code', '', [part]) : part));
+  }
+
+  function createFieldParagraph(label, text) {
+    return createElement('p', 'field', [createElement('b', '', [label + ':']), ' ', ...splitIntoTextAndCode(text)]);
+  }
+
+  function isWebLink(url) {
+    try {
+      return ['https:', 'http:'].includes(new URL(url).protocol);
+    } catch {
+      return false;
+    }
+  }
+
+  function createSourceItem(source) {
+    const item = createElement('li', '', splitIntoTextAndCode(source.text));
+    if (source.url && isWebLink(source.url)) {
+      const link = createElement('a', '', ['link']);
+      link.href = source.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      item.append(' (', link, ')');
+    }
+    return item;
+  }
+
+  function createFileItem(file) {
+    const item = createElement('li', '', [createElement('code', '', [file.location])]);
+    if (file.description) item.append(' — ', ...splitIntoTextAndCode(file.description));
+    return item;
+  }
+
+  function createTags(labels) {
+    return createElement(
+      'div',
+      'item-tags',
+      labels.map((label) => createElement('span', 'item-tag', [label])),
+    );
+  }
+
+  function createItemHeading(item) {
+    return createElement('div', 'item-content', [
+      createElement('div', 'item-title', splitIntoTextAndCode(item.id + '. ' + item.title)),
+    ]);
+  }
+
+  function createInnerFold(label, children) {
+    return createElement('details', 'inner-fold', [createElement('summary', 'muted', [label]), ...children]);
+  }
+
+  function createSourcesFold(sources) {
+    return createInnerFold('Sources · ' + sources.length, [
+      createElement('ul', 'item-list', sources.map(createSourceItem)),
+    ]);
+  }
+
+  function appendDetailsFold(content, item) {
+    const children = [];
+    if (item.files?.length) children.push(createElement('ul', 'item-list', item.files.map(createFileItem)));
+    (item.details ?? []).forEach((paragraph) =>
+      children.push(createElement('p', 'details-text', splitIntoTextAndCode(paragraph))),
+    );
+    if (children.length) content.append(createInnerFold('Details', children));
+  }
+
+  function createFindingContent(finding) {
+    const content = createItemHeading(finding);
+    if (finding.body) content.append(createElement('p', 'field', splitIntoTextAndCode(finding.body)));
+    if (finding.outcome) content.append(createElement('p', 'field', splitIntoTextAndCode(finding.outcome)));
+    appendDetailsFold(content, finding);
+    if (finding.sources?.length) content.append(createSourcesFold(finding.sources));
+    content.append(createTags([finding.reviewer, finding.severity]));
+    return content;
+  }
+
+  function createCallContent(call) {
+    const content = createItemHeading(call);
+    content.append(
+      createElement('p', 'field proposed', [
+        createElement('b', '', [createElement('u', '', ['Proposed'])]),
+        ': ',
+        ...splitIntoTextAndCode(call.proposed),
+      ]),
+    );
+    if (call.before) content.append(createFieldParagraph('Before', call.before));
+    if (call.now) content.append(createFieldParagraph('Now', call.now));
+    if (call.context) content.append(createFieldParagraph('Context', call.context));
+    appendDetailsFold(content, call);
+    if (call.sources?.length) content.append(createSourcesFold(call.sources));
+    content.append(createTags([call.reviewer, 'confidence ' + call.confidence]));
+    return content;
+  }
+
+  function createFindingRow(finding) {
+    return createAnswerRow({ item: finding, kind: ITEM_KIND.FINDING, content: createFindingContent(finding) });
+  }
+
+  function createCallRow(call) {
+    return createAnswerRow({ item: call, kind: ITEM_KIND.CALL, content: createCallContent(call) });
+  }
+
+  function createAnswerRow({ item, kind, content }) {
+    const agreeButton = createElement('button', '', ['✓']);
+    const disagreeButton = createElement('button', '', ['✕']);
+    disagreeButton.setAttribute('aria-label', 'Disagree');
+    const note = createElement('textarea', 'note');
+    note.hidden = true;
+
+    agreeButton.addEventListener('click', () => toggleAnswer({ id: item.id, answer: ANSWER.AGREE, note }));
+    disagreeButton.addEventListener('click', () => toggleAnswer({ id: item.id, answer: ANSWER.DISAGREE, note }));
+    rows.push({ item, kind, agreeButton, disagreeButton, note });
+    const header = createElement('div', 'item-header', [
+      content,
+      createElement('div', 'answer-buttons', [agreeButton, disagreeButton]),
+    ]);
+    return createElement('div', 'item', [header, note]);
+  }
+
+  function toggleAnswer({ id, answer, note }) {
+    answersById[id] = answersById[id] === answer ? undefined : answer;
+    paint();
+    if (answersById[id]) note.focus();
+  }
+
+  function defaultAnswerFor({ item, kind }) {
+    if (kind === ITEM_KIND.FINDING || item.group === 'engineering') return ANSWER.NOT_REVIEWED;
+    return ANSWER.OPEN;
+  }
+
+  function answerFor(row) {
+    return answersById[row.item.id] ?? defaultAnswerFor(row);
+  }
+
+  function noteFor(row) {
+    return row.note.value.trim().replace(/\s+/g, ' ');
+  }
+
+  const BUTTON_STYLES = {
+    [ANSWER.AGREE]: {
+      background: 'var(--fill-success)',
+      color: '#fff',
+      borderColor: 'var(--fill-success)',
+      borderStyle: '',
+    },
+    [ANSWER.DISAGREE]: {
+      background: 'var(--fill-danger)',
+      color: '#fff',
+      borderColor: 'var(--fill-danger)',
+      borderStyle: '',
+    },
+    [ANSWER.NOT_REVIEWED]: {
+      background: '',
+      color: 'var(--text-success)',
+      borderColor: 'var(--border-success)',
+      borderStyle: 'dashed',
+    },
+  };
+  const PLAIN_BUTTON = { background: '', color: '', borderColor: '', borderStyle: '' };
+
+  // Inline, because the widget host's own button styles override a stylesheet rule.
+  function styleAnswerButton(button, look) {
+    Object.assign(button.style, BUTTON_STYLES[look] ?? PLAIN_BUTTON);
+  }
+
+  function paintRow(row) {
+    const { agreeButton, disagreeButton, note } = row;
+    const answer = answerFor(row);
+    const isAgreed = answer === ANSWER.AGREE || answer === ANSWER.NOT_REVIEWED;
+    styleAnswerButton(agreeButton, isAgreed ? answer : '');
+    styleAnswerButton(disagreeButton, answer === ANSWER.DISAGREE ? answer : '');
+    agreeButton.setAttribute('aria-pressed', String(answer === ANSWER.AGREE));
+    agreeButton.setAttribute('aria-label', answer === ANSWER.NOT_REVIEWED ? 'Agree (default)' : 'Agree');
+    disagreeButton.setAttribute('aria-pressed', String(answer === ANSWER.DISAGREE));
+    note.hidden = !NOTE_PLACEHOLDERS[answer];
+    note.placeholder = NOTE_PLACEHOLDERS[answer] ?? '';
+  }
+
+  function summaryBucketFor(row) {
+    const answer = answerFor(row);
+    if (answer === ANSWER.DISAGREE) return 'to discuss';
+    if (row.kind === ITEM_KIND.FINDING) return null;
+    if (answer === ANSWER.OPEN) return 'left open';
+    return row.item.verdict === 'fix' ? 'to fix' : 'dropped';
+  }
+
+  function paintSummary() {
+    const countsByBucket = { 'to fix': 0, dropped: 0, 'to discuss': 0, 'left open': 0 };
+    rows.forEach((row) => {
+      const bucket = summaryBucketFor(row);
+      if (bucket) countsByBucket[bucket]++;
+    });
+    const parts = Object.entries(countsByBucket)
+      .filter(([, count]) => count)
+      .map(([bucket, count]) => count + ' ' + bucket);
+    document.getElementById('summary-line').textContent = parts.join(' · ');
+  }
+
+  function paint() {
+    rows.forEach(paintRow);
+    paintSummary();
+  }
+
+  function buildAnswersMessage() {
+    const callIdsByAnswer = { [ANSWER.AGREE]: [], [ANSWER.NOT_REVIEWED]: [], [ANSWER.OPEN]: [] };
+    const disagreements = [];
+    const notes = [];
+    rows.forEach((row) => {
+      const answer = answerFor(row);
+      const note = noteFor(row);
+      const { id } = row.item;
+      if (answer === ANSWER.DISAGREE) disagreements.push(note ? id + ': ' + note : id);
+      else if (row.kind === ITEM_KIND.CALL) callIdsByAnswer[answer].push(id);
+      if (answer === ANSWER.AGREE && note) notes.push(id + ': ' + note);
+    });
+    const parts = ['Review decisions'];
+    if (callIdsByAnswer[ANSWER.AGREE].length) parts.push('Agreed: ' + callIdsByAnswer[ANSWER.AGREE].join(', '));
+    if (callIdsByAnswer[ANSWER.NOT_REVIEWED].length)
+      parts.push('Not reviewed: ' + callIdsByAnswer[ANSWER.NOT_REVIEWED].join(', '));
+    if (callIdsByAnswer[ANSWER.OPEN].length)
+      parts.push('Left open, discuss: ' + callIdsByAnswer[ANSWER.OPEN].join(', '));
+    let message = parts.join('. ') + '.';
+    if (disagreements.length)
+      message += '\nDisagree, discuss:\n' + disagreements.map((entry) => '- ' + entry).join('\n');
+    if (notes.length) message += '\nNotes:\n' + notes.map((entry) => '- ' + entry).join('\n');
+    return message;
+  }
+
+  function sendAnswers() {
+    sendPrompt(buildAnswersMessage());
+  }
+
+  function capitaliseFirst(text) {
+    return text.charAt(0).toUpperCase() + text.slice(1);
+  }
+
+  // Anything not exactly medium or low counts as severe, so a mistyped severity shows in an open section instead of vanishing.
+  function isSevere(finding) {
+    return !['medium', 'low'].includes(finding.severity);
+  }
+
+  function groupMediumFindingsByReviewer(findings) {
+    const mediumFindings = findings.filter((finding) => finding.severity === 'medium');
+    return Object.entries(Object.groupBy(mediumFindings, (finding) => finding.reviewer));
+  }
+
+  const root = document.getElementById('root');
+
+  function appendOpenSection({ heading, items, createRow }) {
+    if (!items.length) return;
+    root.append(
+      createElement('div', 'section', [createElement('p', 'group-heading', [heading]), ...items.map(createRow)]),
+    );
+  }
+
+  function appendFoldedSection({ heading, items, createRow }) {
+    if (!items.length) return;
+    const summary = createElement('summary', '', [
+      createElement('span', 'chevron', ['›']),
+      createElement('span', 'group-heading', [heading]),
+      createElement('span', 'muted', ['· ' + items.length]),
+    ]);
+    root.append(createElement('details', 'fold', [summary, createElement('div', 'fold-list', items.map(createRow))]));
+  }
+
+  function appendFooter() {
+    const sendButton = createElement('button', '', ['Send to agent ↗']);
+    sendButton.addEventListener('click', sendAnswers);
+    const summaryLine = createElement('p', 'muted', []);
+    summaryLine.id = 'summary-line';
+    summaryLine.style.margin = '0 0 10px';
+    root.append(createElement('div', 'footer', [summaryLine, sendButton]));
+  }
+
+  function renderReview({ findings = [], calls = [] }) {
+    appendOpenSection({
+      heading: '❓ Needs your call',
+      items: calls.filter((call) => call.group !== 'engineering'),
+      createRow: createCallRow,
+    });
+    appendFoldedSection({
+      heading: '❔ Engineering calls',
+      items: calls.filter((call) => call.group === 'engineering'),
+      createRow: createCallRow,
+    });
+    appendOpenSection({
+      heading: '❗ Critical and high',
+      items: findings.filter(isSevere),
+      createRow: createFindingRow,
+    });
+    groupMediumFindingsByReviewer(findings).forEach(([reviewer, reviewerFindings]) =>
+      appendFoldedSection({ heading: capitaliseFirst(reviewer), items: reviewerFindings, createRow: createFindingRow }),
+    );
+    appendFoldedSection({
+      heading: 'Nitpicks',
+      items: findings.filter((finding) => finding.severity === 'low'),
+      createRow: createFindingRow,
+    });
+    appendFooter();
+    paint();
+  }
+
+  if (DATA) renderReview(DATA);
+  else root.append(createElement('p', 'muted', ["The review couldn't be shown. Ask the agent for it in markdown."]));
+</script>
