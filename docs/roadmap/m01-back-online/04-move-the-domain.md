@@ -17,9 +17,6 @@ Point `www.keyboardsanddice.com` at the new site, so old links work again.
 
 ## Additional information
 
+- The owner owns `keyboardsanddice.com` and is keeping it.
 - On 22 December 2026, `www.keyboardsanddice.com` showed Heroku's "Application Error" page. `keyboardsanddice.com` redirected to `www` over both `http://` and `https://`, so its setup may not need to change.
 - Between the by-hand jobs, the site's links and images are broken until step 3 is done and the DNS change has spread, because it's built for one address and served from the other. It's already offline, so nobody loses anything.
-
-## Open questions
-
-- **Does the owner still control the domain, and want to keep it?** Recommended: keep it, since it's what old links use. It costs a yearly fee, even though the hosting is free. If not, this step is dropped and the site stays at `kenneth-siu.github.io/keyboards-and-dice/`.

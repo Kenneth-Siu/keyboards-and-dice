@@ -7,7 +7,7 @@ This folder holds the project plan. Keep it accurate, so the code and the plan d
 - [README.md](README.md) lists every milestone and its status.
 - Each planned milestone has a folder, such as `m02-up-to-date/`. Milestone numbers have two digits so the folders sort in order. The folder holds only its steps. There's no README listing them: list the folder to see them.
 - Each step is a numbered file in that folder, such as `01-bring-in-claude-setup.md`. The numbers give the order.
-- When a step needs breaking down further, keep its file and add a folder next to it with the same name, such as `03-lighter-images.md` and `03-lighter-images/`. Put the smaller steps in that folder. This can repeat as deep as needed.
+- When a step needs breaking down further, keep its file and add a folder next to it with the same name, such as `01-lighter-images.md` and `01-lighter-images/`. Put the smaller steps in that folder. This can repeat as deep as needed.
 - Before working on a step, list its folder so you know the steps around it.
 
 ## Marking work done
@@ -22,7 +22,7 @@ The file and folder names show what's finished, so you can see progress by listi
 
 ## Milestones and steps
 
-- Plan the next two milestones in full. Later ones stay as titles in `README.md` until they're close.
+- Plan the next two milestones in full. Later ones stay as titles in `README.md` until they're close, with any notes for them in `backlog.md`.
 - Each open question goes in the step it affects, under an "Open questions" heading. A question about a backlog item stays with that item.
 - When a question is answered, replace it with the answer in that step: as an acceptance criterion if it changes what gets built, or under additional information if not.
 - When a milestone is finished, plan the next title in full.

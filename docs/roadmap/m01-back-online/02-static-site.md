@@ -1,6 +1,6 @@
 # Turn it into a static site on current packages
 
-Replace the old build tool and server with a Vite build that turns every page into its own HTML file. The site can then be hosted as plain files, on packages that still get security fixes. Visitors see no difference.
+Replace the old build tool and server with a build that turns every page into its own HTML file. The site can then be hosted as plain files, on packages that still get security fixes. Visitors see no difference.
 
 ## Acceptance criteria
 
@@ -14,7 +14,7 @@ Replace the old build tool and server with a Vite build that turns every page in
 - Each address works with and without a slash at the end, when typed in, refreshed or reached by a link.
 - `/darkham/print-and-play-scenario?players=2` still prints the supply cards for two players, and four with no number.
 - An address that doesn't exist shows the "Page Not Found" page, and the server answers with a 404. Today it answers 200, which tells search engines the page is real.
-- Each page looks and works the same as before, on a phone-sized and a desktop-sized screen. Screenshots of the old site, taken before any change, are compared with the new one. Any difference is fixed, or listed in the pull request with its reason.
+- Each page looks the same as before, and works the same, on a phone-sized and a desktop-sized screen. Screenshots of the old site, taken before any change, are compared with the new one. Any difference is fixed, or listed in the pull request with its reason.
 - The browser console shows no errors on any page.
 - The icons, the Cockatrice file on `/stc/downloads` and `robots.txt` still load.
 - One setting holds the path the site is served from. Building it for `/` or for `/keyboards-and-dice/` gives working links, images and icons either way. [The deploy step](03-deploy-to-github-pages.md) needs both.
@@ -36,9 +36,13 @@ Replace the old build tool and server with a Vite build that turns every page in
 ## Additional information
 
 - **The old site still builds and runs,** with the Node 14 commands in "Checks" in the root `CLAUDE.md`. That was checked on 22 December 2026, and all 17 pages loaded. Take the screenshots before removing it.
-- **Things the build does today that Vite needs told about:** SVG files are imported as React components, styles are SCSS, and small images are written into the page itself.
+- **Why Razzle goes in this step:** its last stable release is 4.2.18, and its last commit was in October 2022. It looks unmaintained, and it holds back every other upgrade.
+- **First choice to replace it:** React Router's framework mode, which is built on Vite, with `ssr: false` and `prerender`. Its docs say it writes an HTML file per page with no server, and it keeps the React pages mostly as they are.
+- **Second choice:** Astro with its React integration. It suits sites like this and documents serving from a path on GitHub Pages, but the pages need more restructuring.
+- **Try the first choice before committing to it.** Its docs on writing pages to HTML don't cover three things this site needs: plain JavaScript, a path such as `/keyboards-and-dice/`, and a real 404 page on GitHub Pages. If one fails, use the second choice and record why in the [changelog](../changelog/).
+- **Things the build does today that the new one needs told about:** SVG files are imported as React components, styles are SCSS, and small images are written into the page itself.
 - **A random quote** on `/stc` is picked in the browser after the page loads, so it doesn't cause a difference between the HTML and the page. Leave it out of the screenshot comparison.
 - **Titles** are written as `<title>` inside each page component. React 19 moves them to the page's `<head>` by itself.
-- **The size of the problem today:** `npm audit` reports 154 known problems, 17 of them critical and 61 high.
+- **The size of the problem today:** `npm audit` reports about 150 known problems, 17 of them critical and 61 high. Most are in build tools, not in code visitors run.
 - **Packages nothing imports:** `@dnd-kit/*`, `copy-to-clipboard`, `react-icons` and `uuid`. `lodash` is used once, to pick the random quote.
 - **Card image names** have spaces, accents and apostrophes in them, such as `Reynauld-de-Châtillon-Front-Face.jpg`. Check that these load from the built site.

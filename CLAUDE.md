@@ -8,7 +8,7 @@ The website for three fan-made card game projects:
 
 There's also a home page and an About page. `src/frontend/pages/App.js` lists every page.
 
-It's written in plain JavaScript with React 16 and Razzle 4, which are old, and the site isn't online: its old hosting is switched off. The plan to bring it back is in [docs/roadmap/](docs/roadmap/README.md): one folder per milestone, one file per step. When asked to work on a step, find it there.
+It's built with React 16 and Razzle 4, which are old, and the site isn't online: its old hosting is switched off. The plan to bring it back is in [docs/roadmap/](docs/roadmap/README.md): one folder per milestone, one file per step. When asked to work on a step, find it there.
 
 ## This repo is public
 
@@ -21,6 +21,8 @@ Anyone can read every file, commit message and pull request here, including ever
 ## Rules for the whole site
 
 - **The site must be able to run as plain files, with no server.** It's going to be hosted on GitHub Pages, which is free and can't run code. The Express server in `src/server.js` only turns pages into HTML, and [the static site step](docs/roadmap/m01-back-online/02-static-site.md) removes it. Don't add anything that needs a server, a database or a sign-in.
+- **The site keeps its own look.** Its style is deliberate and part of what it is. Don't redesign it, swap it for a more usual look, or bring in a component library.
+- **The code stays plain JavaScript.** The owner decided against TypeScript, so don't move to it or suggest it.
 - **Every address keeps working.** Other websites link to these pages and downloads. If a page has to move, its old address must still get people there.
 - **Some images live on other sites.** Two of the owner's other repos are published at `kenneth-siu.github.io/darkham-horror-card-images` and `kenneth-siu.github.io/space-the-convergence-images`. The first holds the Darkham Horror print pages' images and PDFs. The second holds the card images that `data/spaceTheConvergence.xml` gives to Cockatrice, a program for playing card games online. Renaming a file there breaks something here, and nothing in this repo will show it.
 - **Moving one Darkham Horror card moves the rest.** `src/shared/darkhamCardList.js` is one long list of images, and each group of cards is a start and end position in it. After adding or removing an image, update every group that comes after it.

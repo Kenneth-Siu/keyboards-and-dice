@@ -7,7 +7,10 @@ Finished steps and milestones have `x-` in front of their name, such as `x-01-br
 | Milestone                             | What it's for                                                      | Status     |
 | ------------------------------------- | ------------------------------------------------------------------ | ---------- |
 | [M1: Back online](m01-back-online/)   | The old site is on the web again, on its own address, at no cost   | Planned    |
-| [M2: Up to date](m02-up-to-date/)     | The words, code and images are ones the owner is happy to show     | Planned    |
+| [M2: Up to date](m02-up-to-date/)     | Pages open quickly, links work, and everyone can find and use them | Planned    |
+| Refresh the bio                       | The site says what the owner wants to say about themselves now     | Waiting    |
 | M3: Something new                     | For the owner to choose from the [backlog](backlog.md)             | Title only |
+
+"Refresh the bio" has no number, because it can be done at any point. It's waiting for the owner to decide what to say, and its notes are in [backlog.md](backlog.md).
 
 Ideas, bugs and small jobs that don't have a milestone yet are in [backlog.md](backlog.md). How the plan has changed over time is in [changelog/](changelog/), one file per change.

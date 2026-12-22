@@ -2,6 +2,14 @@
 
 Features, known bugs and small jobs that don't belong to a milestone yet. Add each one as a bullet saying what it is, and where if it's a bug. When one is planned into a step or fixed, remove it.
 
+## Waiting on the owner
+
+- **Refresh the bio,** a milestone of its own in [README.md](README.md). It starts when the owner knows what they want the About page, and the About section on the home page, to say. Notes for then:
+  - The home page says "I'm currently looking for work as an Engineering Manager".
+  - The About page has the typo "I grew up solve puzzles".
+  - The About page says "9+ years of experience", which goes out of date each year. A start year wouldn't.
+  - The words are in `src/frontend/pages/about/About.js` and the last section of `src/frontend/pages/home/Home.js`. Both places need to agree.
+
 ## Ideas
 
 - **Search and filters in the card galleries.** Search by a card's name or words, and filter the two Arkham Horror galleries, which have no filters today. The Space the Convergence gallery already filters by colour and rarity.
