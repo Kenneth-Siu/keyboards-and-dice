@@ -2,6 +2,8 @@ import React from "react";
 import { COMMON_RARITY, MYTHIC_RARITY, RARE_RARITY, UNCOMMON_RARITY } from "../../../../config.js";
 import cardList from "../../../../shared/cardList.js";
 import "./PrintAndPlay.scss";
+import PageHead from "../../../components/PageHead.jsx";
+import previewImage from "../../../../../data/stcMainSplash.jpg?preview";
 
 const IMAGE_FOLDER = "../../../../../data/cardImages";
 const originalImageUrlsByPath = import.meta.glob("../../../../../data/cardImages/*.jpg", {
@@ -13,7 +15,11 @@ const originalImageUrlsByPath = import.meta.glob("../../../../../data/cardImages
 export default function Rankings() {
     return (
         <>
-            <title>Print and Play · Space the Convergence · Keyboards &amp; Dice</title>
+            <PageHead
+                title="Print and Play · Space the Convergence"
+                description="Every card in Space the Convergence, a fan-made Magic: The Gathering set, sized to print, with extra copies of the commons and uncommons for drafting."
+                previewImage={previewImage}
+            />
             <main className="print-and-play-page">
                 {[
                     ...cardList.filter((card) => card.rarity === MYTHIC_RARITY),
@@ -50,6 +56,7 @@ function OriginalCardImage({ card }) {
     return (
         <img
             src={originalImageUrlsByPath[`${IMAGE_FOLDER}/${card.imageName}`]}
+            alt={card.name}
             width={card.image.w}
             height={card.image.h}
         />

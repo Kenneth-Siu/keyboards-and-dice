@@ -17,6 +17,8 @@ import theCollector from "../../../../data/Darkham/The-Collector-Front-Face.jpg"
 import evilWithin from "../../../../data/Darkham/Evil-Within-Front-Face.jpg";
 import ResponsiveImage from "../../components/ResponsiveImage.jsx";
 import "./Home.scss";
+import PageHead from "../../components/PageHead.jsx";
+import previewImage from "../../../../data/keyboardsAndDiceSplash.jpg?preview";
 
 const CARD_SIZES = "(max-width: 639px) 31vw, 197px";
 const LANDSCAPE_CARD_SIZES = "(max-width: 639px) 43vw, 276px";
@@ -24,10 +26,13 @@ const LANDSCAPE_CARD_SIZES = "(max-width: 639px) 43vw, 276px";
 export default function Home() {
     return (
         <>
-            <title>Keyboards &amp; Dice</title>
+            <PageHead
+                description="Three fan-made card game projects: a Magic: The Gathering set, and two campaigns for Arkham Horror: The Card Game."
+                previewImage={previewImage}
+            />
             <main className="home-page">
                 <section className="stc">
-                    <ResponsiveImage image={stcSplash} className="background-image" />
+                    <ResponsiveImage image={stcSplash} alt="" className="background-image" />
                     <div className="content">
                         <div className="headings">
                             <h1>Magic: The Gathering</h1>
@@ -36,10 +41,14 @@ export default function Home() {
                             </h2>
                         </div>
                         <div className="canvas mtg">
-                            <ResponsiveImage image={shisukuSewerDweller} sizes={CARD_SIZES} />
-                            <ResponsiveImage image={rangorIrregulars} sizes={CARD_SIZES} />
-                            <ResponsiveImage image={cruxOfSpaceTime} sizes={CARD_SIZES} />
-                            <ResponsiveImage image={theChronos} sizes={CARD_SIZES} />
+                            <ResponsiveImage
+                                image={shisukuSewerDweller}
+                                alt="Shisuku Sewer-Dweller"
+                                sizes={CARD_SIZES}
+                            />
+                            <ResponsiveImage image={rangorIrregulars} alt="Rangor Irregulars" sizes={CARD_SIZES} />
+                            <ResponsiveImage image={cruxOfSpaceTime} alt="Crux of Space-Time" sizes={CARD_SIZES} />
+                            <ResponsiveImage image={theChronos} alt="The Chronos" sizes={CARD_SIZES} />
                         </div>
                         <div className="blurb">
                             <p>
@@ -59,7 +68,7 @@ export default function Home() {
                 </section>
 
                 <section className="twoa">
-                    <ResponsiveImage image={twoaSplash} className="background-image" />
+                    <ResponsiveImage image={twoaSplash} alt="" className="background-image" />
                     <div className="content">
                         <div className="headings">
                             <h1>Arkham Horror: The Card Game</h1>
@@ -68,11 +77,16 @@ export default function Home() {
                             </h2>
                         </div>
                         <div className="canvas arkham">
-                            <ResponsiveImage image={edgeOfTheNetwork} sizes={CARD_SIZES} />
-                            <ResponsiveImage image={cobra} sizes={CARD_SIZES} />
-                            <ResponsiveImage image={brainMachineInterface} sizes={CARD_SIZES} />
+                            <ResponsiveImage image={edgeOfTheNetwork} alt="Edge of the Network" sizes={CARD_SIZES} />
+                            <ResponsiveImage image={cobra} alt="Cobra" sizes={CARD_SIZES} />
+                            <ResponsiveImage
+                                image={brainMachineInterface}
+                                alt="Brain-Machine Interface"
+                                sizes={CARD_SIZES}
+                            />
                             <ResponsiveImage
                                 image={gabrielSantiago}
+                                alt="Gabriel Santiago"
                                 sizes={LANDSCAPE_CARD_SIZES}
                                 className="landscape"
                             />
@@ -95,7 +109,7 @@ export default function Home() {
                 </section>
 
                 <section className="darkham">
-                    <ResponsiveImage image={darkhamSplash} lazy className="background-image" />
+                    <ResponsiveImage image={darkhamSplash} alt="" lazy className="background-image" />
                     <div className="content">
                         <div className="headings">
                             <h1>Arkham Horror: The Card Game</h1>
@@ -104,11 +118,17 @@ export default function Home() {
                             </h2>
                         </div>
                         <div className="canvas arkham">
-                            <ResponsiveImage image={evilWithin} sizes={CARD_SIZES} lazy />
-                            <ResponsiveImage image={theCollector} sizes={CARD_SIZES} lazy />
-                            <ResponsiveImage image={dangersInTheDark} sizes={CARD_SIZES} lazy />
+                            <ResponsiveImage image={evilWithin} alt="Evil Within" sizes={CARD_SIZES} lazy />
+                            <ResponsiveImage image={theCollector} alt="The Collector" sizes={CARD_SIZES} lazy />
+                            <ResponsiveImage
+                                image={dangersInTheDark}
+                                alt="Dangers in the Dark"
+                                sizes={CARD_SIZES}
+                                lazy
+                            />
                             <ResponsiveImage
                                 image={reynauldDeChatillon}
+                                alt="Reynauld de Châtillon"
                                 sizes={LANDSCAPE_CARD_SIZES}
                                 lazy
                                 className="landscape"
@@ -132,7 +152,7 @@ export default function Home() {
                 </section>
 
                 <section className="about">
-                    <ResponsiveImage image={aboutSplash} lazy className="background-image" />
+                    <ResponsiveImage image={aboutSplash} alt="" lazy className="background-image" />
                     <div className="content">
                         <div className="headings">
                             <h2>

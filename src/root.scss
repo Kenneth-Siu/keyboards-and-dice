@@ -13,6 +13,17 @@ body {
     font-weight: 200;
 }
 
+// Accessibility checkers miss the black layer behind the picture. Without this, they take these pages as white and report
+// their white text. Some browsers also show this colour when you scroll past the end of the page.
+body:has(.background-image-container) {
+    background-color: colors.$color-2;
+}
+
+:focus-visible {
+    outline: 2px solid colors.$color-1;
+    outline-offset: 2px;
+}
+
 h1 {
     font-weight: 700;
     font-size: 1.5rem;

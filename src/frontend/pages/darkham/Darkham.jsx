@@ -16,6 +16,8 @@ import boxSide from "../../../../data/Darkham/BoxSide.jpg";
 import "./Darkham.scss";
 import { Link } from "react-router";
 import ResponsiveImage from "../../components/ResponsiveImage.jsx";
+import PageHead from "../../components/PageHead.jsx";
+import previewImage from "../../../../data/Darkham/darkhamSplash.jpg?preview";
 
 const BOX_SIZES = "(max-width: 639px) 65vw, (max-width: 1007px) 418px, 341px";
 const ENCOUNTER_CARD_SIZES = "(max-width: 639px) 31vw, (max-width: 1007px) 197px, 272px";
@@ -25,10 +27,14 @@ const MENTORS_SKULL_SIZES = "(max-width: 639px) 35vw, (max-width: 1007px) 220px,
 export default function Darkham() {
     return (
         <>
-            <title>Darkham Horror · Keyboards &amp; Dice</title>
+            <PageHead
+                title="Darkham Horror"
+                description="A fan-made campaign for Arkham Horror: The Card Game, based on Darkest Dungeon, with 8 scenarios and new player cards."
+                previewImage={previewImage}
+            />
             <main className="darkham-page">
                 <section className="overview">
-                    <ResponsiveImage image={darkhamSplash} className="background-image" />
+                    <ResponsiveImage image={darkhamSplash} alt="" className="background-image" />
                     <div className="container">
                         <h1>The Evil Within</h1>
                         <div className="box-div">
@@ -42,9 +48,14 @@ export default function Darkham() {
                             </div>
                             <div className="box-canvas">
                                 <div className="box-elements">
-                                    <ResponsiveImage image={boxCover} sizes={BOX_SIZES} className="box-cover" />
-                                    <ResponsiveImage image={boxTop} sizes={BOX_SIZES} className="box-top" />
-                                    <ResponsiveImage image={boxSide} className="box-side" />
+                                    <ResponsiveImage
+                                        image={boxCover}
+                                        alt="Box cover for Darkham Horror"
+                                        sizes={BOX_SIZES}
+                                        className="box-cover"
+                                    />
+                                    <ResponsiveImage image={boxTop} alt="" sizes={BOX_SIZES} className="box-top" />
+                                    <ResponsiveImage image={boxSide} alt="" className="box-side" />
                                 </div>
                             </div>
                         </div>
@@ -62,7 +73,7 @@ export default function Darkham() {
                     </div>
                 </section>
                 <section className="downloads">
-                    <ResponsiveImage image={downloadsSplash} lazy className="background-image" />
+                    <ResponsiveImage image={downloadsSplash} alt="" lazy className="background-image" />
                     <div className="container">
                         <h1>Campaign Expansion</h1>
                         <p>
@@ -73,36 +84,42 @@ export default function Darkham() {
                         <div className="canvas encounters">
                             <ResponsiveImage
                                 image={collected2}
+                                alt="Collected"
                                 sizes={ENCOUNTER_CARD_SIZES}
                                 lazy
                                 className="card collected-2"
                             />
                             <ResponsiveImage
                                 image={collected1}
+                                alt="Collected"
                                 sizes={ENCOUNTER_CARD_SIZES}
                                 lazy
                                 className="card collected-1"
                             />
                             <ResponsiveImage
                                 image={collected0}
+                                alt="Collected"
                                 sizes={ENCOUNTER_CARD_SIZES}
                                 lazy
                                 className="card collected-0"
                             />
                             <ResponsiveImage
                                 image={theCollector}
+                                alt="The Collector"
                                 sizes={ENCOUNTER_CARD_SIZES}
                                 lazy
                                 className="card the-collector"
                             />
                             <ResponsiveImage
                                 image={pressuresOfTheDark}
+                                alt="Pressures of the Dark"
                                 sizes={ENCOUNTER_CARD_SIZES}
                                 lazy
                                 className="card pressures-of-the-dark"
                             />
                             <ResponsiveImage
                                 image={dangersInTheDark}
+                                alt="Dangers in the Dark"
                                 sizes={ENCOUNTER_CARD_SIZES}
                                 lazy
                                 className="card dangers-in-the-dark"
@@ -121,7 +138,7 @@ export default function Darkham() {
                     </div>
                 </section>
                 <section className="player-cards">
-                    <ResponsiveImage image={playerCardsSplash} lazy className="background-image" />
+                    <ResponsiveImage image={playerCardsSplash} alt="" lazy className="background-image" />
                     <div className="container">
                         <h1>Investigator Expansion</h1>
                         <p>
@@ -134,18 +151,21 @@ export default function Darkham() {
                         <div className="canvas player-cards">
                             <ResponsiveImage
                                 image={abdulAlhazredBack}
+                                alt="Abdul Alhazred (back)"
                                 sizes={INVESTIGATOR_SIZES}
                                 lazy
                                 className="card landscape abdul-alhazred-back"
                             />
                             <ResponsiveImage
                                 image={mentorsSkull}
+                                alt="Mentor's Skull"
                                 sizes={MENTORS_SKULL_SIZES}
                                 lazy
                                 className="card mentors-skull"
                             />
                             <ResponsiveImage
                                 image={abdulAlhazredFront}
+                                alt="Abdul Alhazred"
                                 sizes={INVESTIGATOR_SIZES}
                                 lazy
                                 className="card landscape abdul-alhazred"

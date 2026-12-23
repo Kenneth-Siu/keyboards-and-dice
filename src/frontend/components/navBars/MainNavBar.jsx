@@ -6,12 +6,12 @@ import ResponsiveImage from "../ResponsiveImage.jsx";
 
 export default function MainNavBar({ currentSection }) {
     return (
-        <nav className="main-nav-bar">
-            <ResponsiveImage image={keyboardsAndDiceSplash} className="background-image" />
+        <nav className="main-nav-bar" aria-label="Main">
+            <ResponsiveImage image={keyboardsAndDiceSplash} alt="" className="background-image" />
             <ul>
                 <li className="home">
                     <Link to="/">
-                        <KndLogo /> Keyboards &amp; Dice
+                        <KndLogo aria-hidden="true" /> Keyboards &amp; Dice
                     </Link>
                 </li>
                 <SectionLink section="stc" name="Space the Convergence" currentSection={currentSection} />

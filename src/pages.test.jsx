@@ -1,8 +1,8 @@
-import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { COMMON_RARITY, MYTHIC_RARITY, RARE_RARITY, UNCOMMON_RARITY } from "./config.js";
+import { BLUE_COLOR, COMMON_RARITY, MYTHIC_RARITY, RARE_RARITY, UNCOMMON_RARITY } from "./config.js";
 import stcCardList from "./shared/cardList.js";
 import cardList from "./shared/darkhamCardList.js";
 import { NOT_FOUND_TITLE, PAGE_TITLES } from "./expectedPageTitles.js";
@@ -10,7 +10,10 @@ import routes from "./routes.js";
 
 const pageModules = import.meta.glob("./frontend/pages/**/*.jsx", { eager: true });
 
-const MAIN_MENU = ["Keyboards & Dice", "Space the Convergence", "Worlds of Android", "Darkham Horror", "About"];
+const MAIN_MENU = {
+    name: "Main",
+    links: ["Keyboards & Dice", "Space the Convergence", "Worlds of Android", "Darkham Horror", "About"],
+};
 const FIRST_KARN_QUOTE = "“Every act of destruction has a repercussion.”";
 const LAST_KARN_QUOTE = "“Until you have lived as a statue, do not talk to me of pigeons.”";
 const ALMOST_ONE = 0.999999;
@@ -57,10 +60,10 @@ describe("pages", () => {
         ["/", []],
         ["/about", ["About"]],
         ["/about/", ["About"]],
-        ["/stc/faq", ["Space the Convergence"]],
+        ["/stc/faq", ["Space the Convergence", "Rules FAQ"]],
         ["/twoa", ["Worlds of Android"]],
-        ["/darkham/downloads", ["Darkham Horror"]],
-    ])("highlights the section %s is in", (address, highlightedLinks) => {
+        ["/darkham/downloads", ["Darkham Horror", "Downloads"]],
+    ])("highlights the section and the project page %s is", (address, highlightedLinks) => {
         renderAddress(address);
 
         expect(findHighlightedLinks()).toEqual(highlightedLinks);
@@ -69,9 +72,12 @@ describe("pages", () => {
     it.each([
         ["/", [MAIN_MENU]],
         ["/about", [MAIN_MENU]],
-        ["/stc/faq", [MAIN_MENU, ["Card Image Gallery", "Rules FAQ", "Downloads"]]],
-        ["/twoa/investigators", [MAIN_MENU, ["Downloads", "Investigators"]]],
-        ["/darkham/player-cards", [MAIN_MENU, ["Downloads", "Player Cards"]]],
+        [
+            "/stc/faq",
+            [MAIN_MENU, { name: "Space the Convergence", links: ["Card Image Gallery", "Rules FAQ", "Downloads"] }],
+        ],
+        ["/twoa/investigators", [MAIN_MENU, { name: "The Worlds of Android", links: ["Downloads", "Investigators"] }]],
+        ["/darkham/player-cards", [MAIN_MENU, { name: "Darkham Horror", links: ["Downloads", "Player Cards"] }]],
         ["/stc/print-and-play", []],
         ["/darkham/print-and-play-player", []],
         ["/darkham/print-and-play-scenario", []],
@@ -103,15 +109,50 @@ describe("pages", () => {
         expect(onRecoverableError).not.toHaveBeenCalled();
     });
 
-    it("prints every copy of every Space the Convergence card from its original file, without waiting for scrolling", () => {
-        const filesToPrint = stcCardList.flatMap((card) =>
-            Array(COPIES_TO_PRINT_BY_RARITY[card.rarity]).fill(`/data/cardImages/${card.imageName}`),
+    it("prints every copy of every Space the Convergence card, named and from its original file, without waiting for scrolling", () => {
+        const cardsToPrint = stcCardList.flatMap((card) =>
+            Array(COPIES_TO_PRINT_BY_RARITY[card.rarity]).fill(`${card.name}: /data/cardImages/${card.imageName}`),
         );
 
         renderAddress("/stc/print-and-play");
 
-        const imageFiles = [...document.images].map((image) => decodeURI(image.getAttribute("src") ?? ""));
-        expect(imageFiles.sort()).toEqual(filesToPrint.sort());
+        const printedCards = [...document.images].map(
+            (image) => `${image.alt}: ${decodeURI(image.getAttribute("src") ?? "")}`,
+        );
+        expect(printedCards.sort()).toEqual(cardsToPrint.sort());
+    });
+
+    it.each([
+        ["/darkham/print-and-play-player", "token Sarmentus-token-back.jpg", "Sarmentus token (back)"],
+        ["/darkham/print-and-play-player", "01x Deal-with-Devils-Front-Face.jpg", 'Deal with "Devils"'],
+        ["/darkham/print-and-play-scenario", "01x Food-Front-Face.jpg", "Food"],
+    ])("names the card at %s printed from %s", (address, fileName, name) => {
+        renderAddress(address);
+
+        const image = [...document.images].find(({ src }) => decodeURI(src).endsWith(`/${fileName}`));
+        expect(image.alt).toBe(name);
+    });
+
+    it("calls each Darkham Horror player card the same on the gallery and the print page", () => {
+        const { container: gallery } = renderAddress("/darkham/player-cards");
+        const { container: printPage } = renderAddress("/darkham/print-and-play-player");
+
+        expect(findNames(gallery, "img.card-image")).toEqual(findNames(printPage, "img:not(.investigator-token)"));
+    });
+
+    it.each(["/", "/stc", "/stc/faq"])("gives every Space the Convergence card at %s its own name", (address) => {
+        const cardNamesByFile = new Map(stcCardList.map((card) => [card.image.src, card.name]));
+        letEveryImageLoad();
+
+        const { container } = renderAddress(address);
+
+        const cardImages = [...container.querySelectorAll("img")].filter((image) =>
+            cardNamesByFile.has(image.getAttribute("src")),
+        );
+        expect(cardImages).not.toEqual([]);
+        expect(cardImages.map((image) => image.alt)).toEqual(
+            cardImages.map((image) => cardNamesByFile.get(image.getAttribute("src"))),
+        );
     });
 
     it.each(["/stc/card-image-gallery", "/stc/rankings"])(
@@ -124,6 +165,47 @@ describe("pages", () => {
             expect(cardImages.at(-1).hasAttribute("src")).toBe(false);
         },
     );
+
+    it.each(["/stc/card-image-gallery", "/stc/rankings"])(
+        "filters the cards at %s with buttons that say what they filter and whether they're on",
+        (address) => {
+            const { container } = renderAddress(address);
+            const filterButtons = screen.getAllByRole("button");
+            const blueFilterButton = screen.getByRole("button", { name: "Blue cards", pressed: false });
+
+            fireEvent.click(blueFilterButton);
+            fireEvent.click(screen.getByRole("button", { name: "Mythic cards" }));
+
+            const shownCards = [...container.querySelectorAll("img.card-image")].map((image) => image.alt);
+            const blueMythics = stcCardList.filter(
+                (card) => card.color.includes(BLUE_COLOR) && card.rarity === MYTHIC_RARITY,
+            );
+            expect(shownCards.sort()).toEqual(blueMythics.map((card) => card.name).sort());
+            expect(
+                filterButtons.filter((button) => button.getAttribute("aria-pressed") === "true").map(readLabel),
+            ).toEqual(["Blue cards", "Mythic cards"]);
+        },
+    );
+
+    it.each([
+        ["Blink", ["White", "Blue"]],
+        ["Artifact Sacrifice", ["Black", "Red"]],
+        ["Flash", ["Green", "Blue"]],
+    ])("names the colors of the %s archetype on /stc/archetypes", (archetype, colors) => {
+        renderAddress("/stc/archetypes");
+
+        const row = screen.getByRole("heading", { name: archetype }).closest("tr");
+        expect(within(row).getAllByRole("img").map(readLabel)).toEqual(colors);
+    });
+
+    it("says whether an archetype's description on /stc/archetypes is open", () => {
+        renderAddress("/stc/archetypes");
+        const blinkButton = screen.getByRole("button", { name: /Blink/, expanded: false });
+
+        fireEvent.click(blinkButton);
+
+        expect(blinkButton.getAttribute("aria-expanded")).toBe("true");
+    });
 
     it("turns the built scenario print page for four players into the page for two without errors", async () => {
         const builtHtml = renderToString(createPage("/darkham/print-and-play-scenario"));
@@ -180,18 +262,42 @@ function toRouteObject({ file, path, index, children }) {
     return index ? { path, index, Component } : { path, Component, children: children?.map(toRouteObject) };
 }
 
-function findMenus() {
-    return screen.queryAllByRole("navigation").map((menu) =>
-        within(menu)
-            .getAllByRole("link")
-            .map((link) => link.textContent.trim()),
+function letEveryImageLoad() {
+    vi.stubGlobal(
+        "IntersectionObserver",
+        class {
+            constructor(onChange) {
+                this.onChange = onChange;
+            }
+            observe() {
+                this.onChange([{ isIntersecting: true }]);
+            }
+            disconnect() {}
+        },
     );
 }
 
+function findNames(container, selector) {
+    return [...new Set([...container.querySelectorAll(selector)].map((image) => image.alt))].sort();
+}
+
+function readLabel(element) {
+    return element.getAttribute("aria-label");
+}
+
+function findMenus() {
+    return screen.queryAllByRole("navigation").map((menu) => ({
+        name: readLabel(menu),
+        links: within(menu)
+            .getAllByRole("link")
+            .map((link) => link.textContent.trim()),
+    }));
+}
+
 function findHighlightedLinks() {
-    const [mainMenu] = screen.getAllByRole("navigation");
-    return within(mainMenu)
-        .getAllByRole("link")
+    return screen
+        .getAllByRole("navigation")
+        .flatMap((menu) => within(menu).getAllByRole("link"))
         .filter((link) => link.getAttribute("aria-current") === "page")
         .map((link) => link.textContent);
 }

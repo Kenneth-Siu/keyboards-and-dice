@@ -1,10 +1,17 @@
 import cardList from "../../../../shared/darkhamCardList.js";
 import "./PrintAndPlay.scss";
+import PrintedCard from "./PrintedCard.jsx";
+import PageHead from "../../../components/PageHead.jsx";
+import previewImage from "../../../../../data/Darkham/playerCardsSplash.jpg?preview";
 
 export default function DarkhamPrintAndPlayPlayer() {
     return (
         <>
-            <title>Print and Play (Player Cards) · Darkham Horror · Keyboards &amp; Dice</title>
+            <PageHead
+                title="Print and Play (Player Cards) · Darkham Horror"
+                description="The investigator and player cards for Darkham Horror, a fan-made campaign for Arkham Horror: The Card Game, sized to print from your browser."
+                previewImage={previewImage}
+            />
             <main className="darkham-print-and-play-page">
                 <section>
                     {getCardImages(cardList.investigators)}
@@ -15,7 +22,7 @@ export default function DarkhamPrintAndPlayPlayer() {
                         .slice(cardList.investigatorTokens.startIndex, cardList.investigatorTokens.endIndex)
                         .map((cardImage, index) => {
                             return (
-                                <img
+                                <PrintedCard
                                     key={cardList.investigatorTokens.startIndex + index}
                                     src={cardImage}
                                     className="investigator-token"
@@ -30,6 +37,6 @@ export default function DarkhamPrintAndPlayPlayer() {
 
 function getCardImages(group) {
     return cardList.cardImages.slice(group.startIndex, group.endIndex).map((cardImage, index) => {
-        return <img key={group.startIndex + index} src={cardImage} />;
+        return <PrintedCard key={group.startIndex + index} src={cardImage} />;
     });
 }
