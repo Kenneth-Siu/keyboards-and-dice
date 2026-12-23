@@ -181,6 +181,13 @@ describe("pages", () => {
         },
     );
 
+    it.each(["/stc/card-image-gallery", "/stc/rankings"])("shows every card at %s before a filter is on", (address) => {
+        const { container } = renderAddress(address);
+
+        const shownCards = [...container.querySelectorAll("img.card-image")].map((image) => image.alt);
+        expect(shownCards.sort()).toEqual(stcCardList.map((card) => card.name).sort());
+    });
+
     it.each(["/stc/card-image-gallery", "/stc/rankings"])(
         "filters the cards at %s with buttons that say what they filter and whether they're on",
         (address) => {
