@@ -62,10 +62,10 @@ Check the `CLAUDE_CODE_REMOTE` environment variable to see where you're running.
 
 The owner can merge any pull request. A coordinating session, one that the owner asked to run other sessions, may merge the pull requests of the sessions it started once all of these are true:
 
-- `review-changes` ran on it, and every finding is fixed or settled.
+- `review-changes` ran on it, and every finding is fixed or settled. Only fixes for that review's findings came after it.
 - The coordinating session has run the checks above itself, on the commit it's about to merge, and they pass.
 - Nothing in it or its commit messages breaks "This repo is public".
-- Nothing in it is waiting for the owner to decide.
+- Nothing in it is waiting for the owner to decide, and every **By hand** job that comes before merging is done.
 
 ### Commit messages
 
