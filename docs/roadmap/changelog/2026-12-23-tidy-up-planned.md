@@ -2,7 +2,7 @@
 
 The owner chose what "M3: Something new" should be: tidy up and fix bugs. It's now "M3: Tidy up", with two steps:
 
-- [Fix the known bugs](../m03-tidy-up/01-fix-the-bugs.md) has the two bugs from the backlog. It also covers the About link, which some fonts push out of sight on narrow screens. That was found while planning the step.
+- [Fix the known bugs](../m03-tidy-up/x-01-fix-the-bugs.md) has the two bugs from the backlog. It also covers the About link, which some fonts push out of sight on narrow screens. That was found while planning the step.
 - [Clear out leftovers](../m03-tidy-up/02-clear-out-leftovers.md) has all the small jobs from the backlog. Only pictures, icons and test leftovers that nothing uses are deleted. Anything that looks like an original stays. The owner was told this and didn't object.
 
 The [backlog](../backlog.md) said the site doesn't use the three `data/magic-*` folders. That was wrong: two of them make files the site uses.

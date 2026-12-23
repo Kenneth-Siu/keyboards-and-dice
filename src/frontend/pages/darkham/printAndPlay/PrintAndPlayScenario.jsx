@@ -6,6 +6,7 @@ import PrintedCard from "./PrintedCard.jsx";
 import PageHead from "../../../components/PageHead.jsx";
 import previewImage from "../../../../../data/Darkham/darkhamSplash.jpg?preview";
 
+const ALLOWED_NUMBERS_OF_PLAYERS = [1, 2, 3, 4];
 const DEFAULT_NUMBER_OF_PLAYERS = 4;
 
 export default function DarkhamPrintAndPlayScenario() {
@@ -13,7 +14,7 @@ export default function DarkhamPrintAndPlayScenario() {
     const [numberOfPlayers, setNumberOfPlayers] = useState(DEFAULT_NUMBER_OF_PLAYERS);
     useEffect(() => {
         // eslint-disable-next-line react-hooks/set-state-in-effect
-        setNumberOfPlayers(new URLSearchParams(search).get("players") || DEFAULT_NUMBER_OF_PLAYERS);
+        setNumberOfPlayers(readNumberOfPlayers(search));
     }, [search]);
     return (
         <>
@@ -143,6 +144,11 @@ export default function DarkhamPrintAndPlayScenario() {
     );
 }
 
+function readNumberOfPlayers(search) {
+    const numberOfPlayers = Number(new URLSearchParams(search).get("players"));
+    return ALLOWED_NUMBERS_OF_PLAYERS.includes(numberOfPlayers) ? numberOfPlayers : DEFAULT_NUMBER_OF_PLAYERS;
+}
+
 function getCardImages(group) {
     return cardList.cardImages.slice(group.startIndex, group.endIndex).map((cardImage, index) => {
         return <PrintedCard key={group.startIndex + index} src={cardImage} />;
@@ -170,7 +176,7 @@ function getDungeonSuppliesImages(numberOfPlayers) {
                     );
                 // Food
                 case 2:
-                    return <React.Fragment key={index}>{getCopies(cardImage, numberOfPlayers * 1)}</React.Fragment>;
+                    return <React.Fragment key={index}>{getCopies(cardImage, numberOfPlayers)}</React.Fragment>;
                 // Bandage
                 case 1:
                 // Laudanum

@@ -229,7 +229,7 @@ describe("pages", () => {
         await expectSupplyCardsFor(numberOfPlayers);
     });
 
-    it.fails.each(["abc", "-1", "1.5", "0", "5"])(
+    it.each(["abc", "-1", "1.5", "0", "5"])(
         "prints the supply cards for four players when the address says %s",
         async (numberOfPlayers) => {
             renderAddress(`/darkham/print-and-play-scenario?players=${numberOfPlayers}`);
