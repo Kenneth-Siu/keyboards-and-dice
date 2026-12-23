@@ -37,7 +37,7 @@ A missing file among those would still be caught. Every lazy image is imported i
 
 **From:** clarity, High, confidence 80
 
-**User's call:** pending
+**User's call:** auto-accepted
 
 **Learned:** no
 
@@ -88,7 +88,7 @@ The site's code stays the same.
 
 **From:** test, High, confidence 70
 
-**User's call:** pending
+**User's call:** auto-accepted
 
 **Learned:** no
 
@@ -136,7 +136,7 @@ export const SITE_PATH = sitePath.endsWith("/") ? sitePath : `${sitePath}/`;
 
 **From:** correctness, Medium, confidence 90
 
-**User's call:** pending
+**User's call:** auto-accepted
 
 **Learned:** no
 
@@ -201,7 +201,7 @@ export const SITE_PATH = sitePath.endsWith("/") ? sitePath : `${sitePath}/`;
 
 **From:** clarity, Medium, confidence 70
 
-**User's call:** pending
+**User's call:** auto-accepted
 
 **Learned:** no
 
@@ -246,7 +246,7 @@ If the user finds the test too much for one line, the fallback is part 1 alone, 
 
 **From:** test, Medium, confidence 60
 
-**User's call:** pending
+**User's call:** auto-accepted
 
 **Learned:** no
 
@@ -288,7 +288,7 @@ The site doesn't change. The tests would fail if either page went back to workin
 
 **From:** test, Medium, confidence 55
 
-**User's call:** pending
+**User's call:** auto-accepted
 
 **Learned:** no
 
@@ -323,7 +323,7 @@ The site doesn't change. The tests would fail if either page went back to workin
 
 **From:** correctness, Low, confidence 70
 
-**User's call:** pending
+**User's call:** auto-accepted
 
 **Learned:** no
 
@@ -359,7 +359,7 @@ The layouts already share the parts that matter, `MainNavBar` and `SubNavBar`. W
 
 **From:** design, Low, confidence 50
 
-**User's call:** pending
+**User's call:** auto-accepted
 
 **Learned:** no
 
@@ -393,7 +393,7 @@ The layouts already share the parts that matter, `MainNavBar` and `SubNavBar`. W
 
 **From:** design, Low, confidence 50
 
-**User's call:** pending
+**User's call:** auto-accepted
 
 **Learned:** no
 
@@ -427,7 +427,7 @@ The layouts already share the parts that matter, `MainNavBar` and `SubNavBar`. W
 
 **From:** design, Low, confidence 50
 
-**User's call:** pending
+**User's call:** auto-accepted
 
 **Learned:** no
 
@@ -470,7 +470,7 @@ If finding 13's tests aren't added, put a short reason after `--` on each except
 
 **From:** design, Low, confidence 75
 
-**User's call:** pending
+**User's call:** auto-accepted
 
 **Learned:** no
 
@@ -504,7 +504,7 @@ If finding 13's tests aren't added, put a short reason after `--` on each except
 
 **From:** design, Low, confidence 50
 
-**User's call:** pending
+**User's call:** auto-accepted
 
 **Learned:** no
 
@@ -539,7 +539,7 @@ If finding 13's tests aren't added, put a short reason after `--` on each except
 
 **From:** design, Low, confidence 50
 
-**User's call:** pending
+**User's call:** auto-accepted
 
 **Learned:** no
 
@@ -609,6 +609,6 @@ I left out the reviewer's "Keep it at 4 KB or more". A very small placeholder co
 
 **From:** docs, Low, confidence 50
 
-**User's call:** pending
+**User's call:** auto-accepted
 
 **Learned:** no
