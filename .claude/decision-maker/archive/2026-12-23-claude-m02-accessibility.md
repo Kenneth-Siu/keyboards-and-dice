@@ -34,7 +34,7 @@ A visitor sees no difference. If finding 10 is left for later, add an `it.each` 
 **Found while deciding:**
 - `test-writing` skill — most cases belong in unit tests, and the card filters are its own example of logic to move out and test — `.claude/skills/test-writing/SKILL.md:60`
 - `test-writing` skill — page tests are for a control that isn't connected to its logic, should be few, and shouldn't repeat every branch — `.claude/skills/test-writing/SKILL.md:61`
-- Accessibility step — the color and rarity buttons must say what they are and whether they're on — `docs/roadmap/m02-up-to-date/x-03-descriptions-and-accessibility.md`
+- Accessibility step — the color and rarity buttons must say what they are and whether they're on — `docs/roadmap/x-m02-up-to-date/x-03-descriptions-and-accessibility.md`
 - Trial in a copy outside the repo, 2026-12-23 — the three mistakes above passed today's page tests. With finding 10's shared file and the 11-case test, swapping red and green names failed two tests, and so did swapping common and rare. I didn't try the two extra logic cases — `src/pages.test.jsx:128`
 - Archive — an earlier run proposed the sentence about moving the filters, and another added a page test for a gallery behaviour nothing covered. Both were auto-accepted, so they don't show the user's own view — `.claude/decision-maker/archive/2026-12-22-claude-m01-claude-setup.md`, entry 26; `.claude/decision-maker/archive/2026-12-23-claude-m02-lighter-images.md`, entry 14
 - Checked with nothing relevant: `principles.md` (no rules yet), `context.md`, git history. The branch has no PR.
@@ -71,7 +71,7 @@ Each case opens `/stc/archetypes`, finds the row by its heading, and checks the 
 **Why:** The test rules allow skipping trivial, low-risk code. A single label would qualify, but losing these names breaks one of the step's criteria, and nobody looking at the page would notice. A check of three rows catches that and costs about ten lines. A copy of the whole table would mostly repeat the code.
 
 **Found while deciding:**
-- Accessibility step — every image has alternative text — `docs/roadmap/m02-up-to-date/x-03-descriptions-and-accessibility.md`
+- Accessibility step — every image has alternative text — `docs/roadmap/x-m02-up-to-date/x-03-descriptions-and-accessibility.md`
 - Root `CLAUDE.md`, in this change — says `npm test` checks that images and symbol buttons have names — `CLAUDE.md`, "The site has to work with a keyboard and a screen reader"
 - The existing check — it reads `document.images`, which leaves out SVGs — `src/build.test.js`, "names every picture in…"
 - `test-writing` skill — what can be skipped, and that skipping depends on how likely and how bad a break is — `.claude/skills/test-writing/SKILL.md:45-47`
@@ -89,7 +89,7 @@ Each case opens `/stc/archetypes`, finds the row by its heading, and checks the 
 
 ## 7. Should the accessibility step's lines about what was missing before be reworded now that this change adds those things, or stay as a record of the starting point?
 
-**Context:** Visitors never see this. `docs/roadmap/m02-up-to-date/x-03-descriptions-and-accessibility.md` is the plan for this work. The change builds it, but the step keeps its unfinished name because link previews can only be checked after merging. So someone will open the file again to do that check.
+**Context:** Visitors never see this. `docs/roadmap/x-m02-up-to-date/x-03-descriptions-and-accessibility.md` is the plan for this work. The change builds it, but the step keeps its unfinished name because link previews can only be checked after merging. So someone will open the file again to do that check.
 
 **Before this change:** The step said the page language and the home screen name "are blank today", that no page has a description, and that no image has alternative text. All of that was true.
 
@@ -113,8 +113,8 @@ The starting point stays on record, and nothing in the file is false.
 - Docs rule — update a doc in the same change that makes it wrong — `.claude/skills/docs-writing/SKILL.md:69`
 - Roadmap rules — keep the folder accurate so code and plan don't drift apart. The changelog is "a record, not a rule" — `docs/roadmap/CLAUDE.md`, first paragraph and "Changelog"
 - Roadmap rules — the first `m` folder's first unmarked file is the next step, "which may only need its final checks" — `docs/roadmap/CLAUDE.md`, "Marking work done"
-- The false lines — `docs/roadmap/m02-up-to-date/x-03-descriptions-and-accessibility.md:15`, and the first bullet of "Additional information"
-- Pointing the other way: the finished lighter images step still says pages "load all their images at once today" — `docs/roadmap/m02-up-to-date/x-01-lighter-images.md:19`
+- The false lines — `docs/roadmap/x-m02-up-to-date/x-03-descriptions-and-accessibility.md:15`, and the first bullet of "Additional information"
+- Pointing the other way: the finished lighter images step still says pages "load all their images at once today" — `docs/roadmap/x-m02-up-to-date/x-01-lighter-images.md:19`
 - Past call to put an outdated note in a finished step into the past tense. It was auto-accepted, so it's weak evidence — `.claude/decision-maker/archive/2026-12-23-claude-m01-static-site.md`, entry 27
 - Checked with nothing relevant: `principles.md` (no rules yet), `context.md`, PR (none for this branch yet), git history (the step was written in PR 1 and not changed since)
 
@@ -247,7 +247,7 @@ The step asks for "a card's name", which could also mean the printed title. Choo
 - Unrevealed sides, compared as files on 2026-12-23 — 76 pictures are unrevealed sides, exact copies of six pictures. With the version above, all 76 say "(back)", no revealed side does, and every two-sided group has one back per front — [example](https://kenneth-siu.github.io/darkham-horror-card-images/Scenarios/3BlindLeadingTheBlind/DoubleSided/01x%20Abattoir-Front-Face%20(2).jpg)
 - A numbered file — `Archways1` shows "Unexplored Room" — [picture](https://kenneth-siu.github.io/darkham-horror-card-images/Scenarios/6SummoningCourage/DoubleSided/01x%20Archways1.jpg)
 - The owner's naming — the unrevealed Abbey is `Abbey-Back-Face` — `src/shared/darkhamCardList.js:346`, added in [commit 4c3893b](https://github.com/Kenneth-Siu/keyboards-and-dice/commit/4c3893b6b024fae9ae2f252aa79f7f9fdf3e35fe), 2022-03-31
-- The roadmap step — each picture needs "a card's name" — `docs/roadmap/m02-up-to-date/x-03-descriptions-and-accessibility.md:10`
+- The roadmap step — each picture needs "a card's name" — `docs/roadmap/x-m02-up-to-date/x-03-descriptions-and-accessibility.md:10`
 - Checked with nothing relevant: `principles.md` (no rules yet), `context.md`, the archive (no calls by the user yet), the roadmap changelog. There's no pull request for this branch yet.
 
 **Agent confidence:** 85 — the owner's file names support "(back)", but nobody has said which they'd like read out. Wanting the printed title would change it to something like "Unexplored Room (back of Abattoir)".
@@ -426,7 +426,7 @@ Visitors would see what this change already gives them: the same pages, with bla
 - Moving the rule into the `blurred-page-background` mixin would put it beside the layer it describes. But the mixin is used on ten pages, so the build would write the rule ten times. The page's own colour also belongs with the other `body` styles. If someone renames the class, the pages still look right; only the checker results get worse.
 
 **Found while deciding:**
-- Roadmap step — an automatic check must find no serious problems on any page. The pull request lists each visible change and anything left over — `docs/roadmap/m02-up-to-date/x-03-descriptions-and-accessibility.md`, "Acceptance criteria"
+- Roadmap step — an automatic check must find no serious problems on any page. The pull request lists each visible change and anything left over — `docs/roadmap/x-m02-up-to-date/x-03-descriptions-and-accessibility.md`, "Acceptance criteria"
 - My check in Chrome with `axe-core`, on the built site at 1280 px wide, 2026-12-23 — with the rule, no contrast failures on the 15 pages checked (all but the three print pages). Without it: 25 on `/stc/faq`, 10 on `/darkham/downloads`, 9 on `/stc/downloads` and 2 on `/about` — `src/root.scss:16`
 - Roadmap changelog, 2026-12-23 — contrast was checked in a real browser, because the tests can't see colours — `docs/roadmap/changelog/2026-12-23-previews-and-accessibility-check.md`
 - Code — the picture layer already has the same black — `src/frontend/components/mixins.scss:46` and `:61`
@@ -465,7 +465,7 @@ Visitors would see what this change already gives them: the same pages, with bla
 - Someone new to the code could easily write "Background" there, thinking they're helping.
 
 **Found while deciding:**
-- Roadmap step — decoration, such as the background pictures, gets empty text — `docs/roadmap/m02-up-to-date/x-03-descriptions-and-accessibility.md`, "Acceptance criteria"
+- Roadmap step — decoration, such as the background pictures, gets empty text — `docs/roadmap/x-m02-up-to-date/x-03-descriptions-and-accessibility.md`, "Acceptance criteria"
 - Root `CLAUDE.md`, a line this change adds — `""` for decoration, and "`npm test` checks this" — `CLAUDE.md`, "Rules for the whole site"
 - My check of the built pages, 2026-12-23 — all 46 decorative pictures have empty text, and no other picture lacks a name. The new assertion would pass now — `src/build.test.js:102`
 - My trial on the About page — with `alt="Background"` on its background, `axe-core` reports nothing. With no `alt`, it reports a critical problem
@@ -499,7 +499,7 @@ Visitors would see what this change already gives them: the same pages, with bla
 **Why:** The roadmap step asks for descriptions on "each of the 17 pages", which leaves this one out. The docs rules say to spell out an exception only when an agent would otherwise get it wrong. That applies here, because "every" is a direct instruction and the repo's own page list includes this page. The fix is a few words. I chose the page's name over "every page with its own address" because it's quicker to understand.
 
 **Found while deciding:**
-- The step's first criterion covers "each of the 17 pages" — `docs/roadmap/m02-up-to-date/x-03-descriptions-and-accessibility.md:7`
+- The step's first criterion covers "each of the 17 pages" — `docs/roadmap/x-m02-up-to-date/x-03-descriptions-and-accessibility.md:7`
 - The page list includes the Page Not Found page — `src/routes.js:7`
 - That page sets only a title, with no `PageHead` — `src/frontend/pages/notFound/NotFound.jsx:10`
 - The link preview tests go through the 17 addresses only — `src/build.test.js`, "has a link preview for %s"
@@ -572,7 +572,7 @@ The subtitles work as a rule because every one follows the same pattern, and lis
 
 **Found while deciding:**
 - Every different picture on both print pages, 601 in all, viewed on 2026-12-23 — front names match the printed names apart from those above — [Self-Doubt](https://kenneth-siu.github.io/darkham-horror-card-images/Scenarios/1BeneathTheManor/EncounterBacked/01x%20Self-Doubt-Front-Face.jpg), [The Formless Flesh, The Back](https://kenneth-siu.github.io/darkham-horror-card-images/Scenarios/3BlindLeadingTheBlind/EncounterBacked/01x%20The-Formless-Flesh-the-back-Front-Face.jpg)
-- The roadmap step — alternative text is the card's name, and file names spell it out "with a few exceptions" — `docs/roadmap/m02-up-to-date/x-03-descriptions-and-accessibility.md:10` and `:20`
+- The roadmap step — alternative text is the card's name, and file names spell it out "with a few exceptions" — `docs/roadmap/x-m02-up-to-date/x-03-descriptions-and-accessibility.md:10` and `:20`
 - The gallery's form for subtitles, levels and quotes — `src/frontend/pages/darkham/cardImageGallery/CardImageGallery.jsx:131-138` and `:154-155`
 - Checked with nothing relevant: `principles.md`, `context.md`, the archive, git history
 
@@ -620,7 +620,7 @@ I'd turn down the reviewer's other swap, `twoaSplash.jpg` on `/twoa/investigator
 For Space the Convergence, the wider files in `data/` are only 484 to 540 pixels wide, still under 600. They're also unused leftovers the backlog plans to delete. The owner chose the spaceship picture for all of that project's pages in 2025, so it's the right one to keep.
 
 **Found while deciding:**
-- The step asks for a title, description and "a picture that suits it" in Discord and other apps, checked after merging — `docs/roadmap/m02-up-to-date/x-03-descriptions-and-accessibility.md:8`
+- The step asks for a title, description and "a picture that suits it" in Discord and other apps, checked after merging — `docs/roadmap/x-m02-up-to-date/x-03-descriptions-and-accessibility.md:8`
 - Changelog, 2026-12-23 — each preview shows background art from the site, a choice made without asking the owner. The swap still fits it — `docs/roadmap/changelog/2026-12-23-previews-and-accessibility-check.md`
 - The pictures themselves, viewed whole and cropped to 1.91 to 1 — `data/Darkham/downloadsSplash.jpg`, `data/Darkham/darkhamSplash.jpg`, `data/Darkham/playerCardsSplash.jpg`, `data/downloadsSplash.jpg`, `data/twoa/playerCardsSplash.jpg`, `data/twoa/twoaSplash.jpg`, `data/stcMainSplash.jpg`, `data/rulesFaqSplash.jpg`
 - The torch picture is already the background of the Darkham Horror downloads page — `src/frontend/pages/darkham/downloads/Downloads.jsx:18`
@@ -672,7 +672,7 @@ This is stronger than the reviewer's version, which only checks that each name i
 - Built site — the card list's file is 160 KB and the FAQ's own code is 22 KB — `build/client/assets/`
 - Git history — before this month's formatting and image work, the card list last changed in May 2022, so a renamed card is unlikely — https://github.com/Kenneth-Siu/keyboards-and-dice/commit/8157d1e
 - Archive — an earlier run proposed no test for the card list's picture lookup. It was auto-accepted, so it doesn't show the owner's view — `.claude/decision-maker/archive/2026-12-23-claude-m02-lighter-images.md`, entry 15
-- Roadmap step — it says the card list has each card's name, but not where these pages should get theirs — `docs/roadmap/m02-up-to-date/x-03-descriptions-and-accessibility.md`, "Additional information"
+- Roadmap step — it says the card list has each card's name, but not where these pages should get theirs — `docs/roadmap/x-m02-up-to-date/x-03-descriptions-and-accessibility.md`, "Additional information"
 - Finding 9 asks a similar question about the Arkham Horror names. Those have no list of names to compare with, so this call doesn't settle it.
 - Checked with nothing relevant: `principles.md` (no rules yet), `context.md`, backlog. The branch has no PR.
 

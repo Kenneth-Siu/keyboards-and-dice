@@ -98,7 +98,7 @@ This will happen on the very next steps of M1.
 
 **Kind:** product
 
-**Proposed:** Add one criterion to `docs/roadmap/m02-up-to-date/x-03-descriptions-and-accessibility.md`, after the contrast one: "The site keeps its look. Contrast and keyboard fixes are the smallest that meet the criteria above, such as darkening the picture behind the text a little more. The pictures, fonts, layout and overall colours stay. The pull request lists each visible change, with its reason."
+**Proposed:** Add one criterion to `docs/roadmap/x-m02-up-to-date/x-03-descriptions-and-accessibility.md`, after the contrast one: "The site keeps its look. Contrast and keyboard fixes are the smallest that meet the criteria above, such as darkening the picture behind the text a little more. The pictures, fonts, layout and overall colours stay. The pull request lists each visible change, with its reason."
 
 Leave the root `CLAUDE.md` rule as it is. Visitors would get readable text and a clear mark on the selected link or button, on pages that otherwise look the same.
 
@@ -111,7 +111,7 @@ This differs from the suggested fix in two ways:
 **Found while deciding:**
 - The rule — the style is deliberate, so don't redesign it or swap it for a more usual look — CLAUDE.md, "Rules for the whole site"
 - Changelog — the owner decided the site keeps its look, with no redesign — docs/roadmap/changelog/2026-12-22-roadmap-created.md
-- Accessibility step — the keyboard and contrast criteria — docs/roadmap/m02-up-to-date/x-03-descriptions-and-accessibility.md
+- Accessibility step — the keyboard and contrast criteria — docs/roadmap/x-m02-up-to-date/x-03-descriptions-and-accessibility.md
 - Shared styles — background pictures are blurred and dimmed to 30% brightness by default, through one setting — src/frontend/components/mixins.scss:44-59
 - Colours — text colours are white and pale tints — src/frontend/components/colors.scss
 - Rankings page — one text colour is white at 20% strength, a likely contrast failure — src/frontend/pages/stc/rankings/Rankings.scss:111

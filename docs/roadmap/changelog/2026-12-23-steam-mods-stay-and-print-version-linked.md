@@ -1,6 +1,6 @@
 # 2026-12-23: The Steam mods stay, and The Worlds of Android can be printed
 
-[The links and downloads step](../m02-up-to-date/02-links-and-downloads.md) asked what should replace the two Tabletop Simulator mods, and whether a print version of The Worlds of Android was still coming. The owner answered both:
+[The links and downloads step](../x-m02-up-to-date/x-02-links-and-downloads.md) asked what should replace the two Tabletop Simulator mods, and whether a print version of The Worlds of Android was still coming. The owner answered both:
 
 - **Nothing replaces the mods, because they were never removed.** The step had mistaken a hidden notice, which every Steam workshop page contains, for a real one. Both sections stay as they are, and the [backlog](../backlog.md) has a note to look at their wording later.
 - **The print version already exists,** in another of the owner's public repos. `/twoa/downloads` now links to it.

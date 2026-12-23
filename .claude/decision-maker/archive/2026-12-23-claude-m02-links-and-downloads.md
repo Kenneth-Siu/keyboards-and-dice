@@ -73,7 +73,7 @@ If the user prefers to keep the retry, use the clarity reviewer's `.catch(() => 
 **Found while deciding:**
 - Two logged runs of the checker, 2026-12-23 — 1,115 addresses each time and no failures. The only repeated request to the same page was LinkedIn's, with 999 both times
 - `linkChecks.js:99` — only statuses under 500 skip the retry, so 999 is retried
-- Links and downloads step — a command run by hand that lists failures, and is kept out of the deploy "so another site being down never stops a release" — `docs/roadmap/m02-up-to-date/02-links-and-downloads.md:10`
+- Links and downloads step — a command run by hand that lists failures, and is kept out of the deploy "so another site being down never stops a release" — `docs/roadmap/x-m02-up-to-date/x-02-links-and-downloads.md:10`
 - `code-design` skill, `yagni` — every part must name the current requirement it serves — `.claude/skills/code-design/SKILL.md:117`
 - `code-clarity` skill — a comment must name the wrong edit it stops — `.claude/skills/code-clarity/SKILL.md:85`
 - Checked with nothing relevant: `principles.md` and `context.md` (no rule or fact on this), the archive (nothing on retries, and no call the user made themselves), the changelog's list of choices made without asking (doesn't mention the retry), git history (one commit), the GitHub API (no PR)
@@ -202,7 +202,7 @@ The skill also says a test name should describe the behaviour, not the reason fo
 - `code-clarity` skill — drop a comment when a check catches the edit, and delete when in doubt — `.claude/skills/code-clarity/SKILL.md:94`, `:97`
 - `code-clarity` skill, pointing the other way — a rejected alternative may stay as one line with its reason — `.claude/skills/code-clarity/SKILL.md:127`
 - `code-clarity` skill — test names describe behaviour, not why the test exists — `.claude/skills/code-clarity/SKILL.md:129`
-- The reason, already written down twice — `docs/roadmap/m02-up-to-date/02-links-and-downloads.md:18`, `docs/roadmap/changelog/2026-12-23-steam-mods-stay-and-print-version-linked.md:5`
+- The reason, already written down twice — `docs/roadmap/x-m02-up-to-date/x-02-links-and-downloads.md:18`, `docs/roadmap/changelog/2026-12-23-steam-mods-stay-and-print-version-linked.md:5`
 - Steam's page for one of the mods, 2026-12-23 — it still contains the removal notice, while Steam's item check finds the mod — https://steamcommunity.com/sharedfiles/filedetails/?id=2560750339
 - The closest past call, deleting the comment against `loading="lazy"` because a test catches it. It was accepted without the user looking, so it's weak evidence — `.claude/decision-maker/archive/2026-12-23-claude-m02-lighter-images.md`, entry 10
 - Checked with nothing relevant: `principles.md`, `context.md`, git history (one commit), the GitHub API (no PR)
@@ -403,7 +403,7 @@ The reviewer raised this as a design finding, but it's really about naming. The 
 - The pattern — `linkChecks.js:40`
 - The only Discord link on the site, on `discordapp.com` — `src/frontend/pages/about/About.jsx:81`
 - A request to that link, 2026-12-23 — `discordapp.com` redirects permanently to the same profile path on `discord.com`, which answers 200
-- The roadmap step — Discord gives the same answer for people who don't exist, so the link is checked by hand — `docs/roadmap/m02-up-to-date/02-links-and-downloads.md`, "By hand"
+- The roadmap step — Discord gives the same answer for people who don't exist, so the link is checked by hand — `docs/roadmap/x-m02-up-to-date/x-02-links-and-downloads.md`, "By hand"
 - The backlog — the owner has yet to confirm the About page's links, so this one may be edited — `docs/roadmap/backlog.md:13`
 - `yagni` rule — `.claude/skills/code-design/SKILL.md`
 - Checked with nothing relevant: `principles.md`, `context.md`, the archive. The branch has no PR yet
@@ -442,7 +442,7 @@ The links and "Both fit A4 and Letter." stay as they are. Don't explain what the
 - The print repo's README, under "Minis" — both versions include all the cyber avatars, all the investigators and four helper cards — https://github.com/Kenneth-Siu/arkham-horror-the-worlds-of-android#minis
 - The PDFs themselves, viewed 2026-12-23 — each has two helper cards on its first sheet and two on its second — https://github.com/Kenneth-Siu/arkham-horror-the-worlds-of-android/tree/main/minis
 - The same repo's folder of single card pictures — no file is named after the helper cards, so the minis PDFs may be the only place to get them. I didn't look through every page of the other PDFs — https://github.com/Kenneth-Siu/arkham-horror-the-worlds-of-android/tree/main/individual-cards
-- The step — the page should say what's in the print version. That line was written in this branch, so it shows the plan rather than the owner's own words — `docs/roadmap/m02-up-to-date/02-links-and-downloads.md:11`
+- The step — the page should say what's in the print version. That line was written in this branch, so it shows the plan rather than the owner's own words — `docs/roadmap/x-m02-up-to-date/x-02-links-and-downloads.md:11`
 - The current line — `src/frontend/pages/twoa/downloads/Downloads.jsx:79`
 - Checked with nothing relevant: `principles.md` (no rules yet), `context.md`, archive, git history. The branch has no PR.
 
@@ -487,7 +487,7 @@ This works for all three versions of the cards and for the minis, because every 
 - The print repo's README, under "Cards" — print at actual size and centered, and the cards line up for double-sided printing. It doesn't mention which edge to flip on — https://github.com/Kenneth-Siu/arkham-horror-the-worlds-of-android#cards
 - The owner's earlier wording on the other downloads page — print one page as a test run, because setups differ — `src/frontend/pages/darkham/downloads/Downloads.jsx`, first added in https://github.com/Kenneth-Siu/keyboards-and-dice/commit/4bca4e0, 2022-04-02
 - Adobe's help — Acrobat's print window has "Print on both sides of paper", and then a choice of edge to flip on — https://helpx.adobe.com/acrobat/kb/print-double-sided-acrobat-reader.html
-- The step — the page should explain how to print the campaign — `docs/roadmap/m02-up-to-date/02-links-and-downloads.md:11`
+- The step — the page should explain how to print the campaign — `docs/roadmap/x-m02-up-to-date/x-02-links-and-downloads.md:11`
 - The current words — `src/frontend/pages/twoa/downloads/Downloads.jsx:129-132`
 - Checked with nothing relevant: `principles.md` (no rules yet), `context.md`, archive, backlog. The branch has no PR.
 
@@ -530,7 +530,7 @@ LinkedIn would then always be on the list to open by hand, wherever the command 
 The other side is `yagni`: no run has shown a wrong answer. I chose the fix because it's three lines, it makes a written requirement always true, and nobody would notice the mistake if it happened. That weighing is my judgement.
 
 **Found while deciding:**
-- The roadmap step — LinkedIn refuses automatic checks, so the owner opens it by hand — `docs/roadmap/m02-up-to-date/02-links-and-downloads.md`, "By hand"
+- The roadmap step — LinkedIn refuses automatic checks, so the owner opens it by hand — `docs/roadmap/x-m02-up-to-date/x-02-links-and-downloads.md`, "By hand"
 - The changelog — the command lists the links it can't judge for someone to open — `docs/roadmap/changelog/2026-12-23-steam-mods-stay-and-print-version-linked.md:11`
 - The code — any 200 counts as working, and only Discord is always left to a person — `linkChecks.js:40-43` and `:56-64`
 - Requests with Node's own `fetch` from this cloud machine, 2026-12-23 — the site's LinkedIn address and a made-up profile both got 429, and the real address without its last slash got 999. None got 200

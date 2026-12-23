@@ -69,7 +69,7 @@ The same trap exists for a second pair. `data/rawCardList.js`, the card list beh
    - **Two Space the Convergence files are exported from Magic Set Editor,** a program for designing cards. The template in `data/magic-cockatrice.mse-export-template/` makes `public/spaceTheConvergence.xml`, and the one in `data/magic-json.mse-export-template/` makes `data/rawCardList.js`. When you change how one of these files is laid out, change its template to match, or the next export undoes it.
    ```
 
-2. In `docs/roadmap/m02-up-to-date/02-links-and-downloads.md`, delete the last bullet, "The Cockatrice file comes from the export template…" (line 21).
+2. In `docs/roadmap/x-m02-up-to-date/x-02-links-and-downloads.md`, delete the last bullet, "The Cockatrice file comes from the export template…" (line 21).
 
 Don't add a test, and leave the backlog as it is. The site doesn't change. Anyone working in the repo then sees the rule before touching either pair.
 

@@ -1,6 +1,6 @@
 # 2026-12-23: Link previews use JPG pictures, and the tests check accessibility
 
-[The descriptions and accessibility step](../m02-up-to-date/x-03-descriptions-and-accessibility.md) was built before [the links and downloads step](../m02-up-to-date/02-links-and-downloads.md), because that one is waiting for the owner's answers. The numbers haven't changed.
+[The descriptions and accessibility step](../x-m02-up-to-date/x-03-descriptions-and-accessibility.md) was built before [the links and downloads step](../x-m02-up-to-date/x-02-links-and-downloads.md), because that one is waiting for the owner's answers. The numbers haven't changed.
 
 These choices were made while building it, without asking the owner:
 
