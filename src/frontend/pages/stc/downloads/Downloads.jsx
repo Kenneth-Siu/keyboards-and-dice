@@ -29,8 +29,8 @@ export default function Downloads() {
                         </p>
                         <ol>
                             <li>
-                                Right-click <a href={`${import.meta.env.BASE_URL}spaceTheConvergence.xml`}>this link</a>
-                                , select "Save link as..." and save it anywhere you like.
+                                Right-click <a href="/spaceTheConvergence.xml">this link</a>, select "Save link as..."
+                                and save it anywhere you like.
                             </li>
                             <li>Open Cockatrice.</li>
                             <li>

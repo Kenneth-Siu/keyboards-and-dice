@@ -56,7 +56,6 @@ npm run build
 - `npm run format` fixes what the format check finds.
 - `npm run dev` shows the site while you work on it. To look at the built site, run `npx serve build/client`. It shows `404.html` for an address that doesn't exist, as GitHub Pages does.
 - `npm run check-links` builds the site, then checks every address it and the Cockatrice file point to on other sites. Run it by hand after changing one of those addresses. It isn't one of the checks above, so another site being down never stops a release.
-- The `SITE_PATH` environment variable is the path the site is served from. It's `/` when it isn't set, and the workflow sets it to `/` for the published site too.
 
 A change that only touches `docs/`, `.claude/` or markdown files has nothing to run.
 
