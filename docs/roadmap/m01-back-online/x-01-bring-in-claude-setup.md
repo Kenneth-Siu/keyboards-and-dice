@@ -14,4 +14,4 @@ Set up how Claude works on this site, and write the plan for bringing it back.
 ## Additional information
 
 - Path-scoped rules (`.claude/rules/`) are left out: the site is small enough for the root `CLAUDE.md` to hold every rule.
-- The cloud environment isn't set up yet. That's done separately, straight after [the static site step](x-02-static-site.md), which decides what a session has to install.
+- The cloud environment was set up separately, after [the static site step](x-02-static-site.md), which decided what a session has to install.

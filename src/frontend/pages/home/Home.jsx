@@ -128,7 +128,7 @@ export default function Home() {
                         </div>
                         <div className="blurb">
                             <p>Hi! Welcome to my corner of the net.</p>
-                            <p>By day, I work in tech — I'm currently looking for work as an Engineering Manager...</p>
+                            <p>By day, I work in tech.</p>
                             <p>
                                 By night, I love games of all sorts — obviously! Why would I have made these silly
                                 little things if I didn't?
