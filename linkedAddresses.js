@@ -8,7 +8,7 @@ export const FAILED = "failed";
 export const OPEN_BY_HAND = "open by hand";
 
 export function findAddresses(document) {
-    const linkedAddresses = [...document.querySelectorAll("[href], [src]")].map(
+    const hrefAndSrcAddresses = [...document.querySelectorAll("[href], [src]")].map(
         (element) => element.getAttribute("href") ?? element.getAttribute("src"),
     );
     const srcsetAddresses = [...document.querySelectorAll("[srcset]")].flatMap((element) =>
@@ -17,7 +17,7 @@ export function findAddresses(document) {
             .split(", ")
             .map((candidate) => candidate.split(" ")[0]),
     );
-    return [...linkedAddresses, ...srcsetAddresses];
+    return [...hrefAndSrcAddresses, ...srcsetAddresses];
 }
 
 export function findCardPictureAddresses(cockatriceDocument) {
@@ -100,5 +100,5 @@ function fetchWithTimeout(address, options) {
 }
 
 function describeError({ message, cause }) {
-    return cause ? `${message} (${cause.message})` : message;
+    return cause ? `${message} (${cause.message || cause.code})` : message;
 }

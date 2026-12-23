@@ -65,14 +65,21 @@ describe("checkAddress", () => {
         expect((await checkAddress(PAGE_ADDRESS)).verdict).toBe(expectedVerdict);
     });
 
-    it("says why a site can't be reached", async () => {
-        const error = new TypeError("fetch failed", { cause: new Error("getaddrinfo ENOTFOUND example.com") });
-        stubFetchAnswer(error);
+    it.each([
+        [
+            "its name isn't found",
+            new Error("getaddrinfo ENOTFOUND example.com"),
+            "fetch failed (getaddrinfo ENOTFOUND example.com)",
+        ],
+        [
+            "all its servers refuse",
+            Object.assign(new AggregateError([]), { code: "ECONNREFUSED" }),
+            "fetch failed (ECONNREFUSED)",
+        ],
+    ])("says why a site can't be reached when %s", async (_problem, cause, reason) => {
+        stubFetchAnswer(new TypeError("fetch failed", { cause }));
 
-        expect(await checkAddress(PAGE_ADDRESS)).toEqual({
-            verdict: FAILED,
-            reason: "fetch failed (getaddrinfo ENOTFOUND example.com)",
-        });
+        expect(await checkAddress(PAGE_ADDRESS)).toEqual({ verdict: FAILED, reason });
     });
 
     it("says when a site never answers", async () => {
@@ -108,19 +115,24 @@ describe("checkAddress", () => {
     );
 
     it.each([
-        ["refuses", { ok: false, status: 429 }],
-        ["can't be reached", new TypeError("fetch failed")],
-        ["doesn't answer in JSON", { ok: true, status: 200, json: () => Promise.reject(new SyntaxError("bad JSON")) }],
-    ])("leaves a workshop item to be opened by hand when Steam's item check %s", async (_problem, answer) => {
+        ["refuses", "Steam's item check answered with status 429", { ok: false, status: 429 }],
+        ["can't be reached", "Steam's item check didn't work: fetch failed", new TypeError("fetch failed")],
+        [
+            "doesn't answer in JSON",
+            "Steam's item check didn't work: bad JSON",
+            { ok: true, status: 200, json: () => Promise.reject(new SyntaxError("bad JSON")) },
+        ],
+    ])("leaves a workshop item to be opened by hand when Steam's item check %s", async (_problem, reason, answer) => {
         stubFetchAnswer(answer);
 
-        expect((await checkAddress(STEAM_ADDRESS)).verdict).toBe(OPEN_BY_HAND);
+        expect(await checkAddress(STEAM_ADDRESS)).toEqual({ verdict: OPEN_BY_HAND, reason });
     });
 
     it.each([
         "https://discordapp.com/users/123",
         "https://discord.com/users/123",
         "https://www.linkedin.com/in/someone/",
+        "https://linkedin.com/in/someone/",
     ])("leaves %s to be opened by hand, whatever the site answers", async (address) => {
         stubFetchAnswer({ ok: true, status: 200 });
 
