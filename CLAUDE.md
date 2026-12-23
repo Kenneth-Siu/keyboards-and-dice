@@ -8,7 +8,7 @@ The website for three fan-made card game projects:
 
 There's also a home page and an About page. `src/routes.js` lists every page.
 
-It's built with React and React Router, which writes each page to its own HTML file. The site's address is `https://www.keyboardsanddice.com/`, once [the domain step](docs/roadmap/m01-back-online/04-move-the-domain.md) is finished. A push to `main` publishes it, once the checks pass: see `.github/workflows/check-and-deploy.yml`. The plan for the site is in [docs/roadmap/](docs/roadmap/README.md): one folder per milestone, one file per step. When asked to work on a step, find it there.
+It's built with React and React Router, which writes each page to its own HTML file. The site's address is `https://www.keyboardsanddice.com/`. A push to `main` publishes it, once the checks pass: see `.github/workflows/check-and-deploy.yml`. The plan for the site is in [docs/roadmap/](docs/roadmap/README.md): one folder per milestone, one file per step. When asked to work on a step, find it there.
 
 ## This repo is public
 

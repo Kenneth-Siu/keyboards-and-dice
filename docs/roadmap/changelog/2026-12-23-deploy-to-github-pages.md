@@ -1,6 +1,6 @@
 # 2026-12-23: The site is published from `main`, and three questions are answered
 
-[The deploy step](../m01-back-online/x-03-deploy-to-github-pages.md) added the workflow that checks and publishes the site.
+[The deploy step](../x-m01-back-online/x-03-deploy-to-github-pages.md) added the workflow that checks and publishes the site.
 
 The owner answered two questions:
 
@@ -9,4 +9,4 @@ The owner answered two questions:
 
 One was settled by taking the step's recommendation, without asking the owner:
 
-- **The site is served from `/keyboards-and-dice/` first.** The workflow sets `SITE_PATH`, and [the domain step](../m01-back-online/04-move-the-domain.md) changes it to `/`. That leaves time to check the site online before the domain moves.
+- **The site is served from `/keyboards-and-dice/` first.** The workflow sets `SITE_PATH`, and [the domain step](../x-m01-back-online/x-04-move-the-domain.md) changes it to `/`. That leaves time to check the site online before the domain moves.

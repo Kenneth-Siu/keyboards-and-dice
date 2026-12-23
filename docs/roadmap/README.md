@@ -1,12 +1,12 @@
 # Roadmap
 
-The next two milestones are planned in full, each in its own folder. Later ones are titles only, and get a folder when they come closer.
+Milestones planned in full each have their own folder. Later ones are titles only, and get a folder when they come closer.
 
 Finished steps and milestones have `x-` in front of their name, such as `x-01-bring-in-claude-setup.md`, so they sort to the bottom. The next step is the first file in the first `m` folder.
 
 | Milestone                             | What it's for                                                      | Status     |
 | ------------------------------------- | ------------------------------------------------------------------ | ---------- |
-| [M1: Back online](m01-back-online/)   | The old site is on the web again, on its own address, at no cost   | Planned    |
+| [M1: Back online](x-m01-back-online/) | The old site is on the web again, on its own address, at no cost   | Done       |
 | [M2: Up to date](m02-up-to-date/)     | Pages open quickly, links work, and everyone can find and use them | Planned    |
 | Refresh the bio                       | The site says what the owner wants to say about themselves now     | Waiting    |
 | M3: Something new                     | For the owner to choose from the [backlog](backlog.md)             | Title only |

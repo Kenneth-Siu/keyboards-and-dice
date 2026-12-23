@@ -1,6 +1,6 @@
 # 2026-12-23: The site is built with React Router, with no server
 
-[The static site step](../m01-back-online/x-02-static-site.md) used its first choice, React Router's framework mode, so Astro wasn't needed. A trial covered the three things its docs leave open:
+[The static site step](../x-m01-back-online/x-02-static-site.md) used its first choice, React Router's framework mode, so Astro wasn't needed. A trial covered the three things its docs leave open:
 
 - **Plain JavaScript** works, and it doesn't need TypeScript installed. Files with JSX in them have to end in `.jsx`.
 - **A path such as `/keyboards-and-dice/`** works, but the build puts the pages in a folder of that name inside the files to publish. A last step in `react-router.config.js` moves them up.

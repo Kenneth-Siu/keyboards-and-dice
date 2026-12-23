@@ -115,7 +115,7 @@ Don't use one rule for every file, such as `* text=auto eol=lf`, although Pretti
 - **A comment isn't needed.** The repo's comment rule says to drop one when a check already catches the wrong edit. Taking the check out made the test "gives search engines no real address for the Page Not Found page" fail for both site paths. The name `isUnknownAddress` also says what the check is for.
 
 **Found while deciding:**
-- Deploy step — search engines are told that `www.keyboardsanddice.com` is the real address. It doesn't mention the Page Not Found page — `docs/roadmap/m01-back-online/x-03-deploy-to-github-pages.md`, "Acceptance criteria"
+- Deploy step — search engines are told that `www.keyboardsanddice.com` is the real address. It doesn't mention the Page Not Found page — `docs/roadmap/x-m01-back-online/x-03-deploy-to-github-pages.md`, "Acceptance criteria"
 - My trial in a scratch copy, 2026-12-23 — without the check, `404.html` names `/404/` as its real address, and 2 of the 80 build tests fail. React reported no error when the page loaded at a different address, but the `/404/` note stayed
 - Live check of two other GitHub Pages sites, 2026-12-23 — `/404.html` and `/404` answered 200 on both. A made-up address, tried on the second, answered 404 — https://jekyllrb.com/404.html, https://choosealicense.com/404.html
 - Google's documentation — it doesn't use the content of pages that answer with a 404 — https://developers.google.com/crawling/docs/troubleshooting/http-status-codes
@@ -184,7 +184,7 @@ The line in the finished step is also now wrong.
 
 **Proposed:** Make two small doc changes. Nothing about how sessions run changes.
 - **In `.claude/workflow.md`, under "In a cloud session: hands-off", add one bullet:** "These sessions run in a saved environment on claude.ai. [cloud-environments/keyboards-and-dice-cloud.md](cloud-environments/keyboards-and-dice-cloud.md) is a copy of its settings, kept in step by hand, so change both together." Don't repeat the settings there.
-- **In `docs/roadmap/m01-back-online/x-01-bring-in-claude-setup.md:17`, correct the stale line:** "The cloud environment was set up separately, after [the static site step](x-02-static-site.md), which decided what a session has to install."
+- **In `docs/roadmap/x-m01-back-online/x-01-bring-in-claude-setup.md:17`, correct the stale line:** "The cloud environment was set up separately, after [the static site step](x-02-static-site.md), which decided what a session has to install."
 
 **Why:** The repo's docs rules say a change that needs a matching change somewhere else is worth writing down, because the code doesn't show it. They also say to link a doc that nothing loads automatically. `workflow.md` is the right home: the root `CLAUDE.md` already links to it, and it describes cloud sessions. One line there costs nothing in sessions that don't open it, unlike a line in `CLAUDE.md`. The second fix follows the rule that a change which makes a doc wrong also corrects it.
 
@@ -192,7 +192,7 @@ The line in the finished step is also now wrong.
 - Docs rules — "Links between files the code doesn't show" belong in docs. A doc that nothing loads needs a link. Fix a doc in the change that makes it wrong — `.claude/skills/docs-writing/SKILL.md`, "What belongs", "Where each piece goes" and "Keep it true"
 - The copy itself — nothing reads it, and both sides must be changed together — `.claude/cloud-environments/keyboards-and-dice-cloud.md`
 - The real environment's settings, read on 2026-12-23 — its network access, variables and setup script match the copy — no link
-- Finished step — still says the cloud environment isn't set up — `docs/roadmap/m01-back-online/x-01-bring-in-claude-setup.md:17`
+- Finished step — still says the cloud environment isn't set up — `docs/roadmap/x-m01-back-online/x-01-bring-in-claude-setup.md:17`
 - Past call on where the plan mentions the cloud environment — a note nobody has a reason to open doesn't do its job. Accepted without the user looking, so it's weak evidence — `.claude/decision-maker/archive/2026-12-22-claude-m01-claude-setup.md`, entry 15
 - Past call to correct a stale line in a finished step. Also accepted without the user looking — `.claude/decision-maker/archive/2026-12-23-claude-m01-static-site.md`, entry 27
 - PR 3, merged 2026-12-23 — it changed another bullet in the same section of `workflow.md`, and this branch doesn't have that yet. Keep both when the branch meets `main` — https://github.com/Kenneth-Siu/keyboards-and-dice/pull/3
