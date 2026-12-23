@@ -78,7 +78,8 @@ keep one copy, however few copies there are._
 or helper, search for where it already lives. Card rarities, colours and
 grades are in `src/config.js`. The Space the Convergence cards are in
 `data/rawCardList.js`, read through `src/shared/cardList.js`, and the Darkham
-Horror print list is in `src/shared/darkhamCardList.js`. Components and styles
+Horror print list is in `src/shared/darkhamCardList.js`. The names of the
+Arkham Horror cards the pages show are in `src/shared/arkhamCardNames.js`. Components and styles
 several pages share are in `src/frontend/components/`. Anything one page needs
 sits in that page's folder. The root `CLAUDE.md` has the rules that apply
 everywhere. A home you didn't find still counts as a miss.
