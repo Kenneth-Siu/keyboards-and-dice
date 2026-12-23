@@ -100,7 +100,7 @@ Covering the second pair goes a little beyond the finding. I included it because
 
 **From:** docs (also design), Medium, confidence 80
 
-**User's call:** pending
+**User's call:** agreed
 
 **Learned:** no
 

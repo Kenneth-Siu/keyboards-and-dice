@@ -9,7 +9,8 @@ Finished steps and milestones have `x-` in front of their name, such as `x-01-br
 | [M1: Back online](x-m01-back-online/) | The old site is on the web again, on its own address, at no cost   | Done       |
 | [M2: Up to date](x-m02-up-to-date/)   | Pages open quickly, links work, and everyone can find and use them | Done       |
 | Refresh the bio                       | The site says what the owner wants to say about themselves now     | Waiting    |
-| M3: Something new                     | For the owner to choose from the [backlog](backlog.md)             | Title only |
+| [M3: Tidy up](m03-tidy-up/)           | The known bugs are fixed, and files and code nothing uses are gone | Planned    |
+| M4: Something new                     | For the owner to choose from the [backlog](backlog.md)             | Title only |
 
 "Refresh the bio" has no number, because it can be done at any point. It's waiting for the owner to decide what to say, and its notes are in [backlog.md](backlog.md).
 

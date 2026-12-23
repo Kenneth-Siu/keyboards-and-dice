@@ -4,42 +4,10 @@
 
 $smallest-screen-width: 380px;
 $smaller-screen-width: 596px;
-$main-navbar-smallest-height: 9.05rem;
-$main-navbar-smaller-height: 5.65rem;
-$main-navbar-small-height: 3.9rem;
-$main-navbar-medium-height: 3.9rem;
-$main-navbar-large-height: 3rem;
-
-@mixin pageHeightMinusMainNavBar {
-    @include responsive.responsive(
-        min-height,
-        calc(100vh - #{$main-navbar-small-height}),
-        calc(100vh - #{$main-navbar-medium-height}),
-        calc(100vh - #{$main-navbar-large-height})
-    );
-    @media (max-width: $smaller-screen-width) {
-        min-height: calc(100vh - #{$main-navbar-smaller-height});
-    }
-    @media (max-width: $smallest-screen-width) {
-        min-height: calc(100vh - #{$main-navbar-smallest-height});
-    }
-}
 
 .main-nav-bar {
     position: relative;
     @include responsive.responsive(padding-left, 0.2rem, 0);
-    @include responsive.responsive(
-        height,
-        $main-navbar-small-height,
-        $main-navbar-medium-height,
-        $main-navbar-large-height
-    );
-    @media (max-width: $smaller-screen-width) {
-        height: $main-navbar-smaller-height;
-    }
-    @media (max-width: $smallest-screen-width) {
-        height: $main-navbar-smallest-height;
-    }
     @include mixins.blurred-background-image(0.2);
 
     ul {
@@ -49,6 +17,19 @@ $main-navbar-large-height: 3rem;
         @include responsive.responsive(flex-wrap, wrap, wrap, nowrap);
         @media (max-width: $smallest-screen-width) {
             flex-direction: column;
+        }
+    }
+
+    @media (max-width: $smaller-screen-width) {
+        ul::after {
+            content: "";
+            width: 100%;
+            order: 1;
+        }
+
+        .darkham,
+        .about {
+            order: 2;
         }
     }
 
@@ -85,6 +66,7 @@ $main-navbar-large-height: 3rem;
             color: colors.$color-1;
             font-weight: 700;
             font-size: 1.2rem;
+            white-space: nowrap;
             height: 100%;
             @include responsive.responsive(
                 padding,
@@ -100,7 +82,7 @@ $main-navbar-large-height: 3rem;
         font-weight: 500;
         text-transform: uppercase;
         @include responsive.responsive(font-size, 0.7rem, 0.7rem, 0.8rem);
-        @include responsive.responsive(padding, 0.5rem 0.5rem, 0.5rem 0.5rem, 1.1rem 0.8rem);
+        @include responsive.responsive(padding, 0.5rem 0.5rem, 0.5rem 0.5rem, 1.1rem 0.6rem);
     }
 
     a.is-current-page::after,
@@ -125,12 +107,6 @@ $main-navbar-large-height: 3rem;
 
     .twoa a {
         color: colors.$color-6-light;
-        @media (max-width: $smaller-screen-width) {
-            margin-right: calc(100vw - 19rem);
-        }
-        @media (max-width: $smallest-screen-width) {
-            margin-right: 0;
-        }
 
         &::after {
             border-bottom-color: colors.$color-6-light;
