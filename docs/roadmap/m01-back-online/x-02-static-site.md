@@ -19,7 +19,7 @@ Replace the old build tool and server with a build that turns every page into it
 - The browser console shows no errors on any page.
 - The icons and `robots.txt` still load.
 - The Cockatrice file has a fixed address that stays the same when its contents change, such as `/spaceTheConvergence.xml`, and `/stc/downloads` links to it. The old address isn't kept: the build made it up, and it changed whenever the file did, so it was never a lasting link.
-- One setting holds the path the site is served from. Building it for `/` or for `/keyboards-and-dice/` gives working links, images and icons either way. [The deploy step](03-deploy-to-github-pages.md) needs both.
+- One setting holds the path the site is served from. Building it for `/` or for `/keyboards-and-dice/` gives working links, images and icons either way. [The deploy step](x-03-deploy-to-github-pages.md) needs both.
 
 **The code**
 

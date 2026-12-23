@@ -115,7 +115,7 @@ Don't use one rule for every file, such as `* text=auto eol=lf`, although Pretti
 - **A comment isn't needed.** The repo's comment rule says to drop one when a check already catches the wrong edit. Taking the check out made the test "gives search engines no real address for the Page Not Found page" fail for both site paths. The name `isUnknownAddress` also says what the check is for.
 
 **Found while deciding:**
-- Deploy step — search engines are told that `www.keyboardsanddice.com` is the real address. It doesn't mention the Page Not Found page — `docs/roadmap/m01-back-online/03-deploy-to-github-pages.md`, "Acceptance criteria"
+- Deploy step — search engines are told that `www.keyboardsanddice.com` is the real address. It doesn't mention the Page Not Found page — `docs/roadmap/m01-back-online/x-03-deploy-to-github-pages.md`, "Acceptance criteria"
 - My trial in a scratch copy, 2026-12-23 — without the check, `404.html` names `/404/` as its real address, and 2 of the 80 build tests fail. React reported no error when the page loaded at a different address, but the `/404/` note stayed
 - Live check of two other GitHub Pages sites, 2026-12-23 — `/404.html` and `/404` answered 200 on both. A made-up address, tried on the second, answered 404 — https://jekyllrb.com/404.html, https://choosealicense.com/404.html
 - Google's documentation — it doesn't use the content of pages that answer with a 404 — https://developers.google.com/crawling/docs/troubleshooting/http-status-codes

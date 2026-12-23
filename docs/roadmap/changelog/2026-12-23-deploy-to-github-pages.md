@@ -1,6 +1,6 @@
 # 2026-12-23: The site is published from `main`, and three questions are answered
 
-[The deploy step](../m01-back-online/03-deploy-to-github-pages.md) added the workflow that checks and publishes the site.
+[The deploy step](../m01-back-online/x-03-deploy-to-github-pages.md) added the workflow that checks and publishes the site.
 
 The owner answered two questions:
 
