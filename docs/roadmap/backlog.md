@@ -36,5 +36,5 @@ Features, known bugs and small jobs that don't belong to a milestone yet. Add ea
 
 ## Questions
 
-- **Make every address on the bare domain work?** GoDaddy sends `keyboardsanddice.com` to `www.keyboardsanddice.com`, but answers any other address there, such as `keyboardsanddice.com/stc`, with a 404. GitHub can redirect the bare domain instead, which should cover every address. [The domain step](x-m01-back-online/x-04-move-the-domain.md) says how, in its advice for when "Enforce HTTPS" is unavailable.
+- **Does `https://` work on the bare domain yet?** GitHub now sends every `http://` address on `keyboardsanddice.com` to the same page on `www.keyboardsanddice.com`. On 23 December 2026, `https://keyboardsanddice.com` still showed a security warning, because GitHub hadn't made its certificate. Open `https://keyboardsanddice.com/stc`: once it goes to the right page, remove this question.
 - **Show the token cards?** `data/cardImages/tokens/` has pictures of 12 token cards the gallery doesn't show, such as `Soldier.jpg` and `Mech.jpg`.
