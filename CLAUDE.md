@@ -56,7 +56,16 @@ A change that only touches `docs/`, `.claude/` or markdown files has nothing to 
 Check the `CLAUDE_CODE_REMOTE` environment variable to see where you're running. [.claude/workflow.md](.claude/workflow.md) explains the two ways of working.
 
 - **In a local session** (`CLAUDE_CODE_REMOTE` isn't `true`): commit straight to `main` when a piece of work is done. You don't need to ask before committing. Push only when the user says to, because a push to `main` will publish the site once [the deploy step](docs/roadmap/m01-back-online/03-deploy-to-github-pages.md) is done. Don't create a branch or a pull request.
-- **In a Claude Code cloud session** (`CLAUDE_CODE_REMOTE` is `true`): commit to the branch the session started on and push it. Never switch to `main` or push to it. GitHub requests go through a proxy that blocks GraphQL, so `gh pr` commands fail: use the REST API with `gh api` instead. When the work is done, run the `open-pr` skill to open a pull request into `main`. Don't ask first, and never merge it: the owner does that.
+- **In a Claude Code cloud session** (`CLAUDE_CODE_REMOTE` is `true`): commit to the branch the session started on and push it. Never switch to `main` or push to it. GitHub requests go through a proxy that blocks GraphQL, so `gh pr` commands fail: use the REST API with `gh api` instead. When the work is done, run the `open-pr` skill to open a pull request into `main`. Don't ask first, and never merge your own pull request. The owner merges it, or a coordinating session does, as "Who merges" below says.
+
+### Who merges
+
+The owner can merge any pull request. A coordinating session, one that the owner asked to run other sessions, may merge the pull requests of the sessions it started once all of these are true:
+
+- `review-changes` ran on it, and every finding is fixed or settled.
+- The coordinating session has run the checks above itself, on the commit it's about to merge, and they pass.
+- Nothing in it or its commit messages breaks "This repo is public".
+- Nothing in it is waiting for the owner to decide.
 
 ### Commit messages
 
