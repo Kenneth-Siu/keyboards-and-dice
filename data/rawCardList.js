@@ -1,280 +1,7 @@
-import _0 from "./cardImages/Karn the Penitent.jpg";
-import _1 from "./cardImages/Act of Defiance.jpg";
-import _2 from "./cardImages/Ajani Sunchaser.jpg";
-import _3 from "./cardImages/Biomech Team.jpg";
-import _4 from "./cardImages/Bring to Justice.jpg";
-import _5 from "./cardImages/Cache Mapper.jpg";
-import _6 from "./cardImages/Comms Disruptor.jpg";
-import _7 from "./cardImages/Community Officer.jpg";
-import _8 from "./cardImages/Control Overseer.jpg";
-import _9 from "./cardImages/Cryonics Facility.jpg";
-import _10 from "./cardImages/Diplomats Prerogative.jpg";
-import _11 from "./cardImages/Emergency Landing.jpg";
-import _12 from "./cardImages/Eviction Notice.jpg";
-import _13 from "./cardImages/Glorious Resistance.jpg";
-import _14 from "./cardImages/Head Detective.jpg";
-import _15 from "./cardImages/Heimdall Mk III.jpg";
-import _16 from "./cardImages/Helios Comms Satellite.jpg";
-import _17 from "./cardImages/The Hemera.jpg";
-import _18 from "./cardImages/High Judges Decree.jpg";
-import _19 from "./cardImages/Keep the Peace.jpg";
-import _20 from "./cardImages/Leiden Air Platform.jpg";
-import _21 from "./cardImages/Mongrel Companion.jpg";
-import _22 from "./cardImages/Network Paralyzer.jpg";
-import _23 from "./cardImages/Observation Blimp.jpg";
-import _24 from "./cardImages/Panhuman Coalition Gala.jpg";
-import _25 from "./cardImages/Personal Forcefield.jpg";
-import _26 from "./cardImages/PR-15 Concussive Grenades.jpg";
-import _27 from "./cardImages/Rangor Watchmen.jpg";
-import _28 from "./cardImages/Reconnaisance Mule.jpg";
-import _29 from "./cardImages/Salvation Class Warship.jpg";
-import _30 from "./cardImages/Sandstorm Pathfinders.jpg";
-import _31 from "./cardImages/Special Circumstances.jpg";
-import _32 from "./cardImages/Starlight Crusade Orator.jpg";
-import _33 from "./cardImages/Supply-Line Jet.jpg";
-import _34 from "./cardImages/Suppression Patrol.jpg";
-import _35 from "./cardImages/Suspension Squad.jpg";
-import _36 from "./cardImages/Time Traveller.jpg";
-import _37 from "./cardImages/Triphibious Dropship.jpg";
-import _38 from "./cardImages/Turn the Tide of Battle.jpg";
-import _39 from "./cardImages/Undercover Agent.jpg";
-import _40 from "./cardImages/Warning Siren.jpg";
-import _41 from "./cardImages/Wartime Recruitment.jpg";
-import _42 from "./cardImages/Warzone Mentor.jpg";
-import _43 from "./cardImages/Wiendahl Carrier.jpg";
-import _44 from "./cardImages/Ambassadorship.jpg";
-import _45 from "./cardImages/Assurance Droid.jpg";
-import _46 from "./cardImages/Atmospheric Survey.jpg";
-import _47 from "./cardImages/Brain Drain.jpg";
-import _48 from "./cardImages/Breakdown.jpg";
-import _49 from "./cardImages/Build Better.jpg";
-import _50 from "./cardImages/The Chronos.jpg";
-import _51 from "./cardImages/Cloud Darter.jpg";
-import _52 from "./cardImages/Coordinate Scrambler.jpg";
-import _53 from "./cardImages/Escape the City.jpg";
-import _54 from "./cardImages/Exiled Xenobiologist.jpg";
-import _55 from "./cardImages/Future Insight.jpg";
-import _56 from "./cardImages/Guidance Pods.jpg";
-import _57 from "./cardImages/Holoship Fleet.jpg";
-import _58 from "./cardImages/Hong Wai Interceptor.jpg";
-import _59 from "./cardImages/Kitefin Racer.jpg";
-import _60 from "./cardImages/Kushak Dissident.jpg";
-import _61 from "./cardImages/Kushak Exile.jpg";
-import _62 from "./cardImages/Lambert Stealth Bomber.jpg";
-import _63 from "./cardImages/Lost in Space.jpg";
-import _64 from "./cardImages/Migratory City.jpg";
-import _65 from "./cardImages/Military Intelligence.jpg";
-import _66 from "./cardImages/Mindmeld Collapse.jpg";
-import _67 from "./cardImages/Mindmeld Netrunner.jpg";
-import _68 from "./cardImages/Nanoreplicator Zero.jpg";
-import _69 from "./cardImages/Neutron Flow.jpg";
-import _70 from "./cardImages/Open Speculation.jpg";
-import _71 from "./cardImages/Plasma Reclaimer.jpg";
-import _72 from "./cardImages/Prototype Evader.jpg";
-import _73 from "./cardImages/Recall Command.jpg";
-import _74 from "./cardImages/Reconstruction Specialist.jpg";
-import _75 from "./cardImages/Slipstream Distorter.jpg";
-import _76 from "./cardImages/Solar Power Transmitters.jpg";
-import _77 from "./cardImages/Supercoolant Technician.jpg";
-import _78 from "./cardImages/Tactical Freeze Ray.jpg";
-import _79 from "./cardImages/Thought Dampener.jpg";
-import _80 from "./cardImages/Time Paradox.jpg";
-import _81 from "./cardImages/Trace Successful.jpg";
-import _82 from "./cardImages/Transcend Space-Time.jpg";
-import _83 from "./cardImages/Umida Security Protocols.jpg";
-import _84 from "./cardImages/Undercroft Entangler.jpg";
-import _85 from "./cardImages/Voyages End.jpg";
-import _86 from "./cardImages/Austere Observer.jpg";
-import _87 from "./cardImages/Back to Work.jpg";
-import _88 from "./cardImages/Backroom Trafficker.jpg";
-import _89 from "./cardImages/Baljurashi Thought-Devourer.jpg";
-import _90 from "./cardImages/Boardroom Keeper.jpg";
-import _91 from "./cardImages/Brain Rewiring.jpg";
-import _92 from "./cardImages/Cloning Vats.jpg";
-import _93 from "./cardImages/Consortium Escort.jpg";
-import _94 from "./cardImages/Consortium Spy.jpg";
-import _95 from "./cardImages/Contract Killer.jpg";
-import _96 from "./cardImages/Crux of Space-Time.jpg";
-import _97 from "./cardImages/Disassemble.jpg";
-import _98 from "./cardImages/Drown in Sorrow.jpg";
-import _99 from "./cardImages/Engineered Endemic.jpg";
-import _100 from "./cardImages/Figment of Death.jpg";
-import _101 from "./cardImages/Gambling Ring.jpg";
-import _102 from "./cardImages/Grasp of The Left Hand.jpg";
-import _103 from "./cardImages/Interrogate.jpg";
-import _104 from "./cardImages/Mesmerising Performance.jpg";
-import _105 from "./cardImages/Mindmeld Sadist.jpg";
-import _106 from "./cardImages/Mortality.jpg";
-import _107 from "./cardImages/Murmur the Cleaner.jpg";
-import _108 from "./cardImages/Mystic of the Under.jpg";
-import _109 from "./cardImages/Peacekeeper Satellite.jpg";
-import _110 from "./cardImages/Punitive Counterstrike.jpg";
-import _111 from "./cardImages/The Pyotr Hypercollider.jpg";
-import _112 from "./cardImages/Rebuild Stronger.jpg";
-import _113 from "./cardImages/Reincarnation Program.jpg";
-import _114 from "./cardImages/Rumors and Whispers.jpg";
-import _115 from "./cardImages/Sewer Slitherer.jpg";
-import _116 from "./cardImages/Shisuku Collector.jpg";
-import _117 from "./cardImages/Silent Infiltrator.jpg";
-import _118 from "./cardImages/Sink into the Oceans.jpg";
-import _119 from "./cardImages/Surprise Round.jpg";
-import _120 from "./cardImages/The Tartarus.jpg";
-import _121 from "./cardImages/Tundra Strider.jpg";
-import _122 from "./cardImages/Undercity Janitor.jpg";
-import _123 from "./cardImages/Undercity Rumormonger.jpg";
-import _124 from "./cardImages/Urban Revenant.jpg";
-import _125 from "./cardImages/Warapur Company Contract.jpg";
-import _126 from "./cardImages/Warapur Company Drudge.jpg";
-import _127 from "./cardImages/Warship Sinistra.jpg";
-import _128 from "./cardImages/Wasteland Enforcer.jpg";
-import _129 from "./cardImages/Adopted Wanderer.jpg";
-import _130 from "./cardImages/Al Maham Protector.jpg";
-import _131 from "./cardImages/Bergstadt Roboticists.jpg";
-import _132 from "./cardImages/Chentsov Scylla.jpg";
-import _133 from "./cardImages/Combined Effort.jpg";
-import _134 from "./cardImages/Coordinated Ambush.jpg";
-import _135 from "./cardImages/Coulomb Chargers.jpg";
-import _136 from "./cardImages/Delwanis Squad Captain.jpg";
-import _137 from "./cardImages/Demolition Contract.jpg";
-import _138 from "./cardImages/Electric Arc.jpg";
-import _139 from "./cardImages/Execute Takeover Protocol.jpg";
-import _140 from "./cardImages/Flagship Warapur.jpg";
-import _141 from "./cardImages/Fugitive Investigator.jpg";
-import _142 from "./cardImages/Genius or Grifter.jpg";
-import _143 from "./cardImages/Guerilla Fighters.jpg";
-import _144 from "./cardImages/Homeostimulation Suit.jpg";
-import _145 from "./cardImages/Hyperadrenaline.jpg";
-import _146 from "./cardImages/Leave Behind.jpg";
-import _147 from "./cardImages/Mindmeld Battlesuit.jpg";
-import _148 from "./cardImages/The Moirai.jpg";
-import _149 from "./cardImages/Ohmwrecker.jpg";
-import _150 from "./cardImages/Rangor Rampager.jpg";
-import _151 from "./cardImages/Reckless Troubleshooter.jpg";
-import _152 from "./cardImages/Reverse Polarity.jpg";
-import _153 from "./cardImages/Rip Space-Time.jpg";
-import _154 from "./cardImages/Rocket Salvo.jpg";
-import _155 from "./cardImages/Scrapyard Salvager.jpg";
-import _156 from "./cardImages/Shisuku Contractor.jpg";
-import _157 from "./cardImages/Slagthrower.jpg";
-import _158 from "./cardImages/Slipstream Hunter.jpg";
-import _159 from "./cardImages/Supply Runner.jpg";
-import _160 from "./cardImages/Take Hostage.jpg";
-import _161 from "./cardImages/Throw to the Wind.jpg";
-import _162 from "./cardImages/Titans Strength.jpg";
-import _163 from "./cardImages/Vulcan Devastators.jpg";
-import _164 from "./cardImages/Walking Furnace.jpg";
-import _165 from "./cardImages/Wanted Speedster.jpg";
-import _166 from "./cardImages/Warapur Company Artillery.jpg";
-import _167 from "./cardImages/Wild Game Huntmaster.jpg";
-import _168 from "./cardImages/Wormcallers Assurance.jpg";
-import _169 from "./cardImages/Wrap in Flames.jpg";
-import _170 from "./cardImages/Zhongli Gauss Rifle.jpg";
-import _171 from "./cardImages/Al Maham Pathfinder.jpg";
-import _172 from "./cardImages/Al Maham Traders.jpg";
-import _173 from "./cardImages/Angling Constrictor.jpg";
-import _174 from "./cardImages/Baljurashi Wanderer.jpg";
-import _175 from "./cardImages/Basirah Composite.jpg";
-import _176 from "./cardImages/Bioarchitect.jpg";
-import _177 from "./cardImages/Brood Ambush.jpg";
-import _178 from "./cardImages/Deep into the Subconscious.jpg";
-import _179 from "./cardImages/Deep Jungle Hunter.jpg";
-import _180 from "./cardImages/Ecosystem Collapse.jpg";
-import _181 from "./cardImages/Escaped Test Subject.jpg";
-import _182 from "./cardImages/Experimental Mutagenics.jpg";
-import _183 from "./cardImages/Frontier Anatomist.jpg";
-import _184 from "./cardImages/Genome Toggle.jpg";
-import _185 from "./cardImages/Gestation Cycle.jpg";
-import _186 from "./cardImages/Growth Genetics.jpg";
-import _187 from "./cardImages/Hunted Coadjulate.jpg";
-import _188 from "./cardImages/Incubation Hulk.jpg";
-import _189 from "./cardImages/The Kishar.jpg";
-import _190 from "./cardImages/Kushak Brood Warden.jpg";
-import _191 from "./cardImages/Kushak Interference.jpg";
-import _192 from "./cardImages/Kushak Research Council.jpg";
-import _193 from "./cardImages/Kushak Subject Prime.jpg";
-import _194 from "./cardImages/Lifestrider.jpg";
-import _195 from "./cardImages/The Mistake.jpg";
-import _196 from "./cardImages/Myth of Baljurashi.jpg";
-import _197 from "./cardImages/Radium Tracker.jpg";
-import _198 from "./cardImages/Rangor Scavengers.jpg";
-import _199 from "./cardImages/Reverse Gravity.jpg";
-import _200 from "./cardImages/Rogue Servitor.jpg";
-import _201 from "./cardImages/S.A.M. Team.jpg";
-import _202 from "./cardImages/Screeching Terror.jpg";
-import _203 from "./cardImages/Sewer Ambush.jpg";
-import _204 from "./cardImages/Shisuku Sewer-Dweller.jpg";
-import _205 from "./cardImages/Spawning Site.jpg";
-import _206 from "./cardImages/Surge of Fervor.jpg";
-import _207 from "./cardImages/Terraforming Works.jpg";
-import _208 from "./cardImages/Ultramagnetic Interference.jpg";
-import _209 from "./cardImages/Umida Biocourier.jpg";
-import _210 from "./cardImages/Uncharted Lands.jpg";
-import _211 from "./cardImages/Unstable Growth.jpg";
-import _212 from "./cardImages/Voidspawn Devourer.jpg";
-import _213 from "./cardImages/High Judge Zephynius.jpg";
-import _214 from "./cardImages/Wings of the Law.jpg";
-import _215 from "./cardImages/Murmurs Command.jpg";
-import _216 from "./cardImages/Seekerpede.jpg";
-import _217 from "./cardImages/Shadowlight Infiltrator.jpg";
-import _218 from "./cardImages/Thousand Spares.jpg";
-import _219 from "./cardImages/Warapur Company Guard.jpg";
-import _220 from "./cardImages/Canyon Skitterer.jpg";
-import _221 from "./cardImages/The Honored Wormcaller.jpg";
-import _222 from "./cardImages/Wormcallers Command.jpg";
-import _223 from "./cardImages/Cityscape Misdirector.jpg";
-import _224 from "./cardImages/Ingolf the Catalyst.jpg";
-import _225 from "./cardImages/Ingolfs Command.jpg";
-import _226 from "./cardImages/Gray Ops Handler.jpg";
-import _227 from "./cardImages/Representative Takondwa.jpg";
-import _228 from "./cardImages/Takondwas Command.jpg";
-import _229 from "./cardImages/Matter Redistributor.jpg";
-import _230 from "./cardImages/Neutron Evader.jpg";
-import _231 from "./cardImages/Ntombis Command.jpg";
-import _232 from "./cardImages/Sewer Dredgers.jpg";
-import _233 from "./cardImages/The Titan of Shisuku Sewers.jpg";
-import _234 from "./cardImages/Acquisitor Delwani.jpg";
-import _235 from "./cardImages/Rangor Irregulars.jpg";
-import _236 from "./cardImages/Maleck Umida Division Head.jpg";
-import _237 from "./cardImages/Troposphere Drifter.jpg";
-import _238 from "./cardImages/Umida Koto.jpg";
-import _239 from "./cardImages/The Aion.jpg";
-import _240 from "./cardImages/Chameleon Suit.jpg";
-import _241 from "./cardImages/Faraday Transmitter.jpg";
-import _242 from "./cardImages/Formling.jpg";
-import _243 from "./cardImages/Foundry Analyst.jpg";
-import _244 from "./cardImages/Gravitic Collector.jpg";
-import _245 from "./cardImages/Hexplate Ravager.jpg";
-import _246 from "./cardImages/Hong Wai Refinery.jpg";
-import _247 from "./cardImages/Hoverbike.jpg";
-import _248 from "./cardImages/Jetpack.jpg";
-import _249 from "./cardImages/Mox Voidstone.jpg";
-import _250 from "./cardImages/Museum of Antiquities.jpg";
-import _251 from "./cardImages/Mutagenic Serum.jpg";
-import _252 from "./cardImages/Prophetic Lens.jpg";
-import _253 from "./cardImages/Scrapyard Construct.jpg";
-import _254 from "./cardImages/Slipstream Snapper.jpg";
-import _255 from "./cardImages/Subspace Capacitor.jpg";
-import _256 from "./cardImages/Surveillance Probes.jpg";
-import _257 from "./cardImages/Swallowers of Civilization.jpg";
-import _258 from "./cardImages/Trojan Horse.jpg";
-import _259 from "./cardImages/Adamantium Mine.jpg";
-import _260 from "./cardImages/Amanthoid Mine.jpg";
-import _261 from "./cardImages/Antimatter Mine.jpg";
-import _262 from "./cardImages/Distant Colony.jpg";
-import _263 from "./cardImages/Hexaferrum Mine.jpg";
-import _264 from "./cardImages/Hong Wai Factory.jpg";
-import _265 from "./cardImages/Hydromiel Mine.jpg";
-import _266 from "./cardImages/Hyperium Mine.jpg";
-import _267 from "./cardImages/The Martian Lens.jpg";
-import _268 from "./cardImages/Mercurite Mine.jpg";
-import _269 from "./cardImages/Orichalcix Mine.jpg";
-import _270 from "./cardImages/Quadrinix Mine.jpg";
-import _271 from "./cardImages/Siderite Mine.jpg";
-import _272 from "./cardImages/Spire of Industry.jpg";
 const rawCardList = [
     {
         name: "Karn the Penitent",
-        imageName: _0,
+        imageName: "Karn the Penitent.jpg",
         cost: "3",
         manaValue: 3,
         color: "",
@@ -290,7 +17,7 @@ const rawCardList = [
     },
     {
         name: "Act of Defiance",
-        imageName: _1,
+        imageName: "Act of Defiance.jpg",
         cost: "W",
         manaValue: 1,
         color: "W",
@@ -307,7 +34,7 @@ const rawCardList = [
     },
     {
         name: "Ajani, Sunchaser",
-        imageName: _2,
+        imageName: "Ajani Sunchaser.jpg",
         cost: "2WW",
         manaValue: 4,
         color: "W",
@@ -323,7 +50,7 @@ const rawCardList = [
     },
     {
         name: "Biomech Team",
-        imageName: _3,
+        imageName: "Biomech Team.jpg",
         cost: "1W",
         manaValue: 2,
         color: "W",
@@ -338,7 +65,7 @@ const rawCardList = [
     },
     {
         name: "Bring to Justice",
-        imageName: _4,
+        imageName: "Bring to Justice.jpg",
         cost: "2W",
         manaValue: 3,
         color: "W",
@@ -354,7 +81,7 @@ const rawCardList = [
     },
     {
         name: "Cache Mapper",
-        imageName: _5,
+        imageName: "Cache Mapper.jpg",
         cost: "2W",
         manaValue: 3,
         color: "W",
@@ -371,7 +98,7 @@ const rawCardList = [
     },
     {
         name: "Comms Disruptor",
-        imageName: _6,
+        imageName: "Comms Disruptor.jpg",
         cost: "1W",
         manaValue: 2,
         color: "W",
@@ -387,7 +114,7 @@ const rawCardList = [
     },
     {
         name: "Community Officer",
-        imageName: _7,
+        imageName: "Community Officer.jpg",
         cost: "1W",
         manaValue: 2,
         color: "W",
@@ -403,7 +130,7 @@ const rawCardList = [
     },
     {
         name: "Control Overseer",
-        imageName: _8,
+        imageName: "Control Overseer.jpg",
         cost: "1W",
         manaValue: 2,
         color: "W",
@@ -420,7 +147,7 @@ const rawCardList = [
     },
     {
         name: "Cryonics Facility",
-        imageName: _9,
+        imageName: "Cryonics Facility.jpg",
         cost: "3W",
         manaValue: 4,
         color: "W",
@@ -436,7 +163,7 @@ const rawCardList = [
     },
     {
         name: "Diplomat’s Prerogative",
-        imageName: _10,
+        imageName: "Diplomats Prerogative.jpg",
         cost: "2W",
         manaValue: 3,
         color: "W",
@@ -451,7 +178,7 @@ const rawCardList = [
     },
     {
         name: "Emergency Landing",
-        imageName: _11,
+        imageName: "Emergency Landing.jpg",
         cost: "1W",
         manaValue: 2,
         color: "W",
@@ -469,7 +196,7 @@ const rawCardList = [
     },
     {
         name: "Eviction Notice",
-        imageName: _12,
+        imageName: "Eviction Notice.jpg",
         cost: "1W",
         manaValue: 2,
         color: "W",
@@ -486,7 +213,7 @@ const rawCardList = [
     },
     {
         name: "Glorious Resistance",
-        imageName: _13,
+        imageName: "Glorious Resistance.jpg",
         cost: "2W",
         manaValue: 3,
         color: "W",
@@ -501,7 +228,7 @@ const rawCardList = [
     },
     {
         name: "Head Detective",
-        imageName: _14,
+        imageName: "Head Detective.jpg",
         cost: "2W",
         manaValue: 3,
         color: "W",
@@ -517,7 +244,7 @@ const rawCardList = [
     },
     {
         name: "Heimdall Mk III",
-        imageName: _15,
+        imageName: "Heimdall Mk III.jpg",
         cost: "4WW",
         manaValue: 6,
         color: "W",
@@ -533,7 +260,7 @@ const rawCardList = [
     },
     {
         name: "Helios Comms Satellite",
-        imageName: _16,
+        imageName: "Helios Comms Satellite.jpg",
         cost: "2W",
         manaValue: 3,
         color: "W",
@@ -549,7 +276,7 @@ const rawCardList = [
     },
     {
         name: "The Hemera",
-        imageName: _17,
+        imageName: "The Hemera.jpg",
         cost: "5WW",
         manaValue: 7,
         color: "W",
@@ -567,7 +294,7 @@ const rawCardList = [
     },
     {
         name: "High Judge’s Decree",
-        imageName: _18,
+        imageName: "High Judges Decree.jpg",
         cost: "1W",
         manaValue: 2,
         color: "W",
@@ -583,7 +310,7 @@ const rawCardList = [
     },
     {
         name: "Keep the Peace",
-        imageName: _19,
+        imageName: "Keep the Peace.jpg",
         cost: "2W",
         manaValue: 3,
         color: "W",
@@ -598,7 +325,7 @@ const rawCardList = [
     },
     {
         name: "Leiden Air Platform",
-        imageName: _20,
+        imageName: "Leiden Air Platform.jpg",
         cost: "4W",
         manaValue: 5,
         color: "W",
@@ -613,7 +340,7 @@ const rawCardList = [
     },
     {
         name: "Mongrel Companion",
-        imageName: _21,
+        imageName: "Mongrel Companion.jpg",
         cost: "W",
         manaValue: 1,
         color: "W",
@@ -629,7 +356,7 @@ const rawCardList = [
     },
     {
         name: "Network Paralyzer",
-        imageName: _22,
+        imageName: "Network Paralyzer.jpg",
         cost: "1W",
         manaValue: 2,
         color: "W",
@@ -645,7 +372,7 @@ const rawCardList = [
     },
     {
         name: "Observation Blimp",
-        imageName: _23,
+        imageName: "Observation Blimp.jpg",
         cost: "2W",
         manaValue: 3,
         color: "W",
@@ -660,7 +387,7 @@ const rawCardList = [
     },
     {
         name: "Panhuman Coalition Gala",
-        imageName: _24,
+        imageName: "Panhuman Coalition Gala.jpg",
         cost: "1WW",
         manaValue: 3,
         color: "W",
@@ -675,7 +402,7 @@ const rawCardList = [
     },
     {
         name: "Personal Forcefield",
-        imageName: _25,
+        imageName: "Personal Forcefield.jpg",
         cost: "1W",
         manaValue: 2,
         color: "W",
@@ -690,7 +417,7 @@ const rawCardList = [
     },
     {
         name: "PR-15 Concussive Grenades",
-        imageName: _26,
+        imageName: "PR-15 Concussive Grenades.jpg",
         cost: "1W",
         manaValue: 2,
         color: "W",
@@ -705,7 +432,7 @@ const rawCardList = [
     },
     {
         name: "Rangor Watchmen",
-        imageName: _27,
+        imageName: "Rangor Watchmen.jpg",
         cost: "1W",
         manaValue: 2,
         color: "W",
@@ -720,7 +447,7 @@ const rawCardList = [
     },
     {
         name: "Reconnaisance Mule",
-        imageName: _28,
+        imageName: "Reconnaisance Mule.jpg",
         cost: "3W",
         manaValue: 4,
         color: "W",
@@ -735,7 +462,7 @@ const rawCardList = [
     },
     {
         name: "Salvation Class Warship",
-        imageName: _29,
+        imageName: "Salvation Class Warship.jpg",
         cost: "3W",
         manaValue: 4,
         color: "W",
@@ -752,7 +479,7 @@ const rawCardList = [
     },
     {
         name: "Sandstorm Pathfinders",
-        imageName: _30,
+        imageName: "Sandstorm Pathfinders.jpg",
         cost: "3W",
         manaValue: 4,
         color: "W",
@@ -768,7 +495,7 @@ const rawCardList = [
     },
     {
         name: "Special Circumstances",
-        imageName: _31,
+        imageName: "Special Circumstances.jpg",
         cost: "4W",
         manaValue: 5,
         color: "W",
@@ -784,7 +511,7 @@ const rawCardList = [
     },
     {
         name: "Starlight Crusade Orator",
-        imageName: _32,
+        imageName: "Starlight Crusade Orator.jpg",
         cost: "3WW",
         manaValue: 5,
         color: "W",
@@ -799,7 +526,7 @@ const rawCardList = [
     },
     {
         name: "Supply-Line Jet",
-        imageName: _33,
+        imageName: "Supply-Line Jet.jpg",
         cost: "1WW",
         manaValue: 3,
         color: "W",
@@ -815,7 +542,7 @@ const rawCardList = [
     },
     {
         name: "Suppression Patrol",
-        imageName: _34,
+        imageName: "Suppression Patrol.jpg",
         cost: "2W",
         manaValue: 3,
         color: "W",
@@ -832,7 +559,7 @@ const rawCardList = [
     },
     {
         name: "Suspension Squad",
-        imageName: _35,
+        imageName: "Suspension Squad.jpg",
         cost: "1W",
         manaValue: 2,
         color: "W",
@@ -848,7 +575,7 @@ const rawCardList = [
     },
     {
         name: "Time Traveller",
-        imageName: _36,
+        imageName: "Time Traveller.jpg",
         cost: "3WW",
         manaValue: 5,
         color: "W",
@@ -864,7 +591,7 @@ const rawCardList = [
     },
     {
         name: "Triphibious Dropship",
-        imageName: _37,
+        imageName: "Triphibious Dropship.jpg",
         cost: "2W",
         manaValue: 3,
         color: "W",
@@ -880,7 +607,7 @@ const rawCardList = [
     },
     {
         name: "Turn the Tide of Battle",
-        imageName: _38,
+        imageName: "Turn the Tide of Battle.jpg",
         cost: "4W",
         manaValue: 5,
         color: "W",
@@ -897,7 +624,7 @@ const rawCardList = [
     },
     {
         name: "Undercover Agent",
-        imageName: _39,
+        imageName: "Undercover Agent.jpg",
         cost: "W",
         manaValue: 1,
         color: "W",
@@ -913,7 +640,7 @@ const rawCardList = [
     },
     {
         name: "Warning Siren",
-        imageName: _40,
+        imageName: "Warning Siren.jpg",
         cost: "1W",
         manaValue: 2,
         color: "W",
@@ -928,7 +655,7 @@ const rawCardList = [
     },
     {
         name: "Wartime Recruitment",
-        imageName: _41,
+        imageName: "Wartime Recruitment.jpg",
         cost: "1W",
         manaValue: 2,
         color: "W",
@@ -945,7 +672,7 @@ const rawCardList = [
     },
     {
         name: "Warzone Mentor",
-        imageName: _42,
+        imageName: "Warzone Mentor.jpg",
         cost: "2W",
         manaValue: 3,
         color: "W",
@@ -961,7 +688,7 @@ const rawCardList = [
     },
     {
         name: "Wiendahl Carrier",
-        imageName: _43,
+        imageName: "Wiendahl Carrier.jpg",
         cost: "4WW",
         manaValue: 6,
         color: "W",
@@ -980,7 +707,7 @@ const rawCardList = [
     },
     {
         name: "Ambassadorship",
-        imageName: _44,
+        imageName: "Ambassadorship.jpg",
         cost: "2UU",
         manaValue: 4,
         color: "U",
@@ -996,7 +723,7 @@ const rawCardList = [
     },
     {
         name: "Assurance Droid",
-        imageName: _45,
+        imageName: "Assurance Droid.jpg",
         cost: "2U",
         manaValue: 3,
         color: "U",
@@ -1013,7 +740,7 @@ const rawCardList = [
     },
     {
         name: "Atmospheric Survey",
-        imageName: _46,
+        imageName: "Atmospheric Survey.jpg",
         cost: "1U",
         manaValue: 2,
         color: "U",
@@ -1030,7 +757,7 @@ const rawCardList = [
     },
     {
         name: "Brain Drain",
-        imageName: _47,
+        imageName: "Brain Drain.jpg",
         cost: "1U",
         manaValue: 2,
         color: "U",
@@ -1046,7 +773,7 @@ const rawCardList = [
     },
     {
         name: "Breakdown",
-        imageName: _48,
+        imageName: "Breakdown.jpg",
         cost: "1UU",
         manaValue: 3,
         color: "U",
@@ -1062,7 +789,7 @@ const rawCardList = [
     },
     {
         name: "Build Better",
-        imageName: _49,
+        imageName: "Build Better.jpg",
         cost: "4U",
         manaValue: 5,
         color: "U",
@@ -1078,7 +805,7 @@ const rawCardList = [
     },
     {
         name: "The Chronos",
-        imageName: _50,
+        imageName: "The Chronos.jpg",
         cost: "5UU",
         manaValue: 7,
         color: "U",
@@ -1095,7 +822,7 @@ const rawCardList = [
     },
     {
         name: "Cloud Darter",
-        imageName: _51,
+        imageName: "Cloud Darter.jpg",
         cost: "1UU",
         manaValue: 3,
         color: "U",
@@ -1111,7 +838,7 @@ const rawCardList = [
     },
     {
         name: "Coordinate Scrambler",
-        imageName: _52,
+        imageName: "Coordinate Scrambler.jpg",
         cost: "3U",
         manaValue: 4,
         color: "U",
@@ -1128,7 +855,7 @@ const rawCardList = [
     },
     {
         name: "Escape the City",
-        imageName: _53,
+        imageName: "Escape the City.jpg",
         cost: "4UU",
         manaValue: 6,
         color: "U",
@@ -1146,7 +873,7 @@ const rawCardList = [
     },
     {
         name: "Exiled Xenobiologist",
-        imageName: _54,
+        imageName: "Exiled Xenobiologist.jpg",
         cost: "1U",
         manaValue: 2,
         color: "U",
@@ -1161,7 +888,7 @@ const rawCardList = [
     },
     {
         name: "Future Insight",
-        imageName: _55,
+        imageName: "Future Insight.jpg",
         cost: "2UU",
         manaValue: 4,
         color: "U",
@@ -1178,7 +905,7 @@ const rawCardList = [
     },
     {
         name: "Guidance Pods",
-        imageName: _56,
+        imageName: "Guidance Pods.jpg",
         cost: "U",
         manaValue: 1,
         color: "U",
@@ -1194,7 +921,7 @@ const rawCardList = [
     },
     {
         name: "Holoship Fleet",
-        imageName: _57,
+        imageName: "Holoship Fleet.jpg",
         cost: "4UU",
         manaValue: 6,
         color: "U",
@@ -1211,7 +938,7 @@ const rawCardList = [
     },
     {
         name: "Hong Wai Interceptor",
-        imageName: _58,
+        imageName: "Hong Wai Interceptor.jpg",
         cost: "2U",
         manaValue: 3,
         color: "U",
@@ -1226,7 +953,7 @@ const rawCardList = [
     },
     {
         name: "Kitefin Racer",
-        imageName: _59,
+        imageName: "Kitefin Racer.jpg",
         cost: "3U",
         manaValue: 4,
         color: "U",
@@ -1243,7 +970,7 @@ const rawCardList = [
     },
     {
         name: "Kushak Dissident",
-        imageName: _60,
+        imageName: "Kushak Dissident.jpg",
         cost: "3U",
         manaValue: 4,
         color: "U",
@@ -1260,7 +987,7 @@ const rawCardList = [
     },
     {
         name: "Kushak Exile",
-        imageName: _61,
+        imageName: "Kushak Exile.jpg",
         cost: "5U",
         manaValue: 6,
         color: "U",
@@ -1275,7 +1002,7 @@ const rawCardList = [
     },
     {
         name: "Lambert Stealth Bomber",
-        imageName: _62,
+        imageName: "Lambert Stealth Bomber.jpg",
         cost: "4U",
         manaValue: 5,
         color: "U",
@@ -1290,7 +1017,7 @@ const rawCardList = [
     },
     {
         name: "Lost in Space",
-        imageName: _63,
+        imageName: "Lost in Space.jpg",
         cost: "4U",
         manaValue: 5,
         color: "U",
@@ -1305,7 +1032,7 @@ const rawCardList = [
     },
     {
         name: "Migratory City",
-        imageName: _64,
+        imageName: "Migratory City.jpg",
         cost: "1U",
         manaValue: 2,
         color: "U",
@@ -1321,7 +1048,7 @@ const rawCardList = [
     },
     {
         name: "Military Intelligence",
-        imageName: _65,
+        imageName: "Military Intelligence.jpg",
         cost: "1U",
         manaValue: 2,
         color: "U",
@@ -1337,7 +1064,7 @@ const rawCardList = [
     },
     {
         name: "Mindmeld Collapse",
-        imageName: _66,
+        imageName: "Mindmeld Collapse.jpg",
         cost: "1UU",
         manaValue: 3,
         color: "U",
@@ -1353,7 +1080,7 @@ const rawCardList = [
     },
     {
         name: "Mindmeld Netrunner",
-        imageName: _67,
+        imageName: "Mindmeld Netrunner.jpg",
         cost: "1U",
         manaValue: 2,
         color: "U",
@@ -1369,7 +1096,7 @@ const rawCardList = [
     },
     {
         name: "Nanoreplicator Zero",
-        imageName: _68,
+        imageName: "Nanoreplicator Zero.jpg",
         cost: "5U",
         manaValue: 6,
         color: "U",
@@ -1384,7 +1111,7 @@ const rawCardList = [
     },
     {
         name: "Neutron Flow",
-        imageName: _69,
+        imageName: "Neutron Flow.jpg",
         cost: "2U",
         manaValue: 3,
         color: "U",
@@ -1401,7 +1128,7 @@ const rawCardList = [
     },
     {
         name: "Open Speculation",
-        imageName: _70,
+        imageName: "Open Speculation.jpg",
         cost: "3U",
         manaValue: 4,
         color: "U",
@@ -1416,7 +1143,7 @@ const rawCardList = [
     },
     {
         name: "Plasma Reclaimer",
-        imageName: _71,
+        imageName: "Plasma Reclaimer.jpg",
         cost: "1U",
         manaValue: 2,
         color: "U",
@@ -1432,7 +1159,7 @@ const rawCardList = [
     },
     {
         name: "Prototype Evader",
-        imageName: _72,
+        imageName: "Prototype Evader.jpg",
         cost: "2U",
         manaValue: 3,
         color: "U",
@@ -1450,7 +1177,7 @@ const rawCardList = [
     },
     {
         name: "Recall Command",
-        imageName: _73,
+        imageName: "Recall Command.jpg",
         cost: "5U",
         manaValue: 6,
         color: "U",
@@ -1467,7 +1194,7 @@ const rawCardList = [
     },
     {
         name: "Reconstruction Specialist",
-        imageName: _74,
+        imageName: "Reconstruction Specialist.jpg",
         cost: "4U",
         manaValue: 5,
         color: "U",
@@ -1483,7 +1210,7 @@ const rawCardList = [
     },
     {
         name: "Slipstream Distorter",
-        imageName: _75,
+        imageName: "Slipstream Distorter.jpg",
         cost: "3U",
         manaValue: 4,
         color: "U",
@@ -1498,7 +1225,7 @@ const rawCardList = [
     },
     {
         name: "Solar Power Transmitters",
-        imageName: _76,
+        imageName: "Solar Power Transmitters.jpg",
         cost: "2U",
         manaValue: 3,
         color: "U",
@@ -1514,7 +1241,7 @@ const rawCardList = [
     },
     {
         name: "Supercoolant Technician",
-        imageName: _77,
+        imageName: "Supercoolant Technician.jpg",
         cost: "1U",
         manaValue: 2,
         color: "U",
@@ -1529,7 +1256,7 @@ const rawCardList = [
     },
     {
         name: "Tactical Freeze Ray",
-        imageName: _78,
+        imageName: "Tactical Freeze Ray.jpg",
         cost: "U",
         manaValue: 1,
         color: "U",
@@ -1545,7 +1272,7 @@ const rawCardList = [
     },
     {
         name: "Thought Dampener",
-        imageName: _79,
+        imageName: "Thought Dampener.jpg",
         cost: "2U",
         manaValue: 3,
         color: "U",
@@ -1560,7 +1287,7 @@ const rawCardList = [
     },
     {
         name: "Time Paradox",
-        imageName: _80,
+        imageName: "Time Paradox.jpg",
         cost: "6UU",
         manaValue: 8,
         color: "U",
@@ -1575,7 +1302,7 @@ const rawCardList = [
     },
     {
         name: "Trace Successful",
-        imageName: _81,
+        imageName: "Trace Successful.jpg",
         cost: "1U",
         manaValue: 2,
         color: "U",
@@ -1590,7 +1317,7 @@ const rawCardList = [
     },
     {
         name: "Transcend Space-Time",
-        imageName: _82,
+        imageName: "Transcend Space-Time.jpg",
         cost: "4U",
         manaValue: 5,
         color: "U",
@@ -1605,7 +1332,7 @@ const rawCardList = [
     },
     {
         name: "Umida Security Protocols",
-        imageName: _83,
+        imageName: "Umida Security Protocols.jpg",
         cost: "1U",
         manaValue: 2,
         color: "U",
@@ -1621,7 +1348,7 @@ const rawCardList = [
     },
     {
         name: "Undercroft Entangler",
-        imageName: _84,
+        imageName: "Undercroft Entangler.jpg",
         cost: "3U",
         manaValue: 4,
         color: "U",
@@ -1638,7 +1365,7 @@ const rawCardList = [
     },
     {
         name: "Voyage’s End",
-        imageName: _85,
+        imageName: "Voyages End.jpg",
         cost: "1U",
         manaValue: 2,
         color: "U",
@@ -1653,7 +1380,7 @@ const rawCardList = [
     },
     {
         name: "Austere Observer",
-        imageName: _86,
+        imageName: "Austere Observer.jpg",
         cost: "3B",
         manaValue: 4,
         color: "B",
@@ -1669,7 +1396,7 @@ const rawCardList = [
     },
     {
         name: "Back to Work",
-        imageName: _87,
+        imageName: "Back to Work.jpg",
         cost: "3B",
         manaValue: 4,
         color: "B",
@@ -1686,7 +1413,7 @@ const rawCardList = [
     },
     {
         name: "Backroom Trafficker",
-        imageName: _88,
+        imageName: "Backroom Trafficker.jpg",
         cost: "1B",
         manaValue: 2,
         color: "B",
@@ -1704,7 +1431,7 @@ const rawCardList = [
     },
     {
         name: "Baljurashi Thought-Devourer",
-        imageName: _89,
+        imageName: "Baljurashi Thought-Devourer.jpg",
         cost: "1B",
         manaValue: 2,
         color: "B",
@@ -1720,7 +1447,7 @@ const rawCardList = [
     },
     {
         name: "Boardroom Keeper",
-        imageName: _90,
+        imageName: "Boardroom Keeper.jpg",
         cost: "2B",
         manaValue: 3,
         color: "B",
@@ -1737,7 +1464,7 @@ const rawCardList = [
     },
     {
         name: "Brain Rewiring",
-        imageName: _91,
+        imageName: "Brain Rewiring.jpg",
         cost: "1B",
         manaValue: 2,
         color: "B",
@@ -1754,7 +1481,7 @@ const rawCardList = [
     },
     {
         name: "Cloning Vats",
-        imageName: _92,
+        imageName: "Cloning Vats.jpg",
         cost: "2B",
         manaValue: 3,
         color: "B",
@@ -1770,7 +1497,7 @@ const rawCardList = [
     },
     {
         name: "Consortium Escort",
-        imageName: _93,
+        imageName: "Consortium Escort.jpg",
         cost: "1B",
         manaValue: 2,
         color: "B",
@@ -1786,7 +1513,7 @@ const rawCardList = [
     },
     {
         name: "Consortium Spy",
-        imageName: _94,
+        imageName: "Consortium Spy.jpg",
         cost: "1B",
         manaValue: 2,
         color: "B",
@@ -1803,7 +1530,7 @@ const rawCardList = [
     },
     {
         name: "Contract Killer",
-        imageName: _95,
+        imageName: "Contract Killer.jpg",
         cost: "BB",
         manaValue: 2,
         color: "B",
@@ -1820,7 +1547,7 @@ const rawCardList = [
     },
     {
         name: "Crux of Space-Time",
-        imageName: _96,
+        imageName: "Crux of Space-Time.jpg",
         cost: "3BB",
         manaValue: 5,
         color: "B",
@@ -1835,7 +1562,7 @@ const rawCardList = [
     },
     {
         name: "Disassemble",
-        imageName: _97,
+        imageName: "Disassemble.jpg",
         cost: "3B",
         manaValue: 4,
         color: "B",
@@ -1850,7 +1577,7 @@ const rawCardList = [
     },
     {
         name: "Drown in Sorrow",
-        imageName: _98,
+        imageName: "Drown in Sorrow.jpg",
         cost: "1BB",
         manaValue: 3,
         color: "B",
@@ -1866,7 +1593,7 @@ const rawCardList = [
     },
     {
         name: "Engineered Endemic",
-        imageName: _99,
+        imageName: "Engineered Endemic.jpg",
         cost: "1B",
         manaValue: 2,
         color: "B",
@@ -1882,7 +1609,7 @@ const rawCardList = [
     },
     {
         name: "Figment of Death",
-        imageName: _100,
+        imageName: "Figment of Death.jpg",
         cost: "3B",
         manaValue: 4,
         color: "B",
@@ -1897,7 +1624,7 @@ const rawCardList = [
     },
     {
         name: "Gambling Ring",
-        imageName: _101,
+        imageName: "Gambling Ring.jpg",
         cost: "1BB",
         manaValue: 3,
         color: "B",
@@ -1915,7 +1642,7 @@ const rawCardList = [
     },
     {
         name: "Grasp of The Left Hand",
-        imageName: _102,
+        imageName: "Grasp of The Left Hand.jpg",
         cost: "B",
         manaValue: 1,
         color: "B",
@@ -1930,7 +1657,7 @@ const rawCardList = [
     },
     {
         name: "Interrogate",
-        imageName: _103,
+        imageName: "Interrogate.jpg",
         cost: "1B",
         manaValue: 2,
         color: "B",
@@ -1946,7 +1673,7 @@ const rawCardList = [
     },
     {
         name: "Mesmerising Performance",
-        imageName: _104,
+        imageName: "Mesmerising Performance.jpg",
         cost: "2B",
         manaValue: 3,
         color: "B",
@@ -1962,7 +1689,7 @@ const rawCardList = [
     },
     {
         name: "Mindmeld Sadist",
-        imageName: _105,
+        imageName: "Mindmeld Sadist.jpg",
         cost: "2B",
         manaValue: 3,
         color: "B",
@@ -1979,7 +1706,7 @@ const rawCardList = [
     },
     {
         name: "Mortality",
-        imageName: _106,
+        imageName: "Mortality.jpg",
         cost: "9BB",
         manaValue: 11,
         color: "B",
@@ -1995,7 +1722,7 @@ const rawCardList = [
     },
     {
         name: "Murmur, the Cleaner",
-        imageName: _107,
+        imageName: "Murmur the Cleaner.jpg",
         cost: "3BB",
         manaValue: 5,
         color: "B",
@@ -2012,7 +1739,7 @@ const rawCardList = [
     },
     {
         name: "Mystic of the Under",
-        imageName: _108,
+        imageName: "Mystic of the Under.jpg",
         cost: "1B",
         manaValue: 2,
         color: "B",
@@ -2027,7 +1754,7 @@ const rawCardList = [
     },
     {
         name: "Peacekeeper Satellite",
-        imageName: _109,
+        imageName: "Peacekeeper Satellite.jpg",
         cost: "2B",
         manaValue: 3,
         color: "B",
@@ -2043,7 +1770,7 @@ const rawCardList = [
     },
     {
         name: "Punitive Counterstrike",
-        imageName: _110,
+        imageName: "Punitive Counterstrike.jpg",
         cost: "XBB",
         manaValue: 2,
         color: "B",
@@ -2058,7 +1785,7 @@ const rawCardList = [
     },
     {
         name: "The Pyotr Hypercollider",
-        imageName: _111,
+        imageName: "The Pyotr Hypercollider.jpg",
         cost: "BB",
         manaValue: 2,
         color: "B",
@@ -2073,7 +1800,7 @@ const rawCardList = [
     },
     {
         name: "Rebuild Stronger",
-        imageName: _112,
+        imageName: "Rebuild Stronger.jpg",
         cost: "4B",
         manaValue: 5,
         color: "B",
@@ -2088,7 +1815,7 @@ const rawCardList = [
     },
     {
         name: "Reincarnation Program",
-        imageName: _113,
+        imageName: "Reincarnation Program.jpg",
         cost: "1B",
         manaValue: 2,
         color: "B",
@@ -2104,7 +1831,7 @@ const rawCardList = [
     },
     {
         name: "Rumors and Whispers",
-        imageName: _114,
+        imageName: "Rumors and Whispers.jpg",
         cost: "3B",
         manaValue: 4,
         color: "B",
@@ -2120,7 +1847,7 @@ const rawCardList = [
     },
     {
         name: "Sewer Slitherer",
-        imageName: _115,
+        imageName: "Sewer Slitherer.jpg",
         cost: "4B",
         manaValue: 5,
         color: "B",
@@ -2137,7 +1864,7 @@ const rawCardList = [
     },
     {
         name: "Shisuku Collector",
-        imageName: _116,
+        imageName: "Shisuku Collector.jpg",
         cost: "5B",
         manaValue: 6,
         color: "B",
@@ -2153,7 +1880,7 @@ const rawCardList = [
     },
     {
         name: "Silent Infiltrator",
-        imageName: _117,
+        imageName: "Silent Infiltrator.jpg",
         cost: "3B",
         manaValue: 4,
         color: "B",
@@ -2170,7 +1897,7 @@ const rawCardList = [
     },
     {
         name: "Sink into the Oceans",
-        imageName: _118,
+        imageName: "Sink into the Oceans.jpg",
         cost: "1B",
         manaValue: 2,
         color: "B",
@@ -2186,7 +1913,7 @@ const rawCardList = [
     },
     {
         name: "Surprise Round",
-        imageName: _119,
+        imageName: "Surprise Round.jpg",
         cost: "B",
         manaValue: 1,
         color: "B",
@@ -2202,7 +1929,7 @@ const rawCardList = [
     },
     {
         name: "The Tartarus",
-        imageName: _120,
+        imageName: "The Tartarus.jpg",
         cost: "5BB",
         manaValue: 7,
         color: "B",
@@ -2218,7 +1945,7 @@ const rawCardList = [
     },
     {
         name: "Tundra Strider",
-        imageName: _121,
+        imageName: "Tundra Strider.jpg",
         cost: "1BB",
         manaValue: 3,
         color: "B",
@@ -2235,7 +1962,7 @@ const rawCardList = [
     },
     {
         name: "Undercity Janitor",
-        imageName: _122,
+        imageName: "Undercity Janitor.jpg",
         cost: "2B",
         manaValue: 3,
         color: "B",
@@ -2251,7 +1978,7 @@ const rawCardList = [
     },
     {
         name: "Undercity Rumormonger",
-        imageName: _123,
+        imageName: "Undercity Rumormonger.jpg",
         cost: "2B",
         manaValue: 3,
         color: "B",
@@ -2267,7 +1994,7 @@ const rawCardList = [
     },
     {
         name: "Urban Revenant",
-        imageName: _124,
+        imageName: "Urban Revenant.jpg",
         cost: "3B",
         manaValue: 4,
         color: "B",
@@ -2284,7 +2011,7 @@ const rawCardList = [
     },
     {
         name: "Warapur Company Contract",
-        imageName: _125,
+        imageName: "Warapur Company Contract.jpg",
         cost: "1BB",
         manaValue: 3,
         color: "B",
@@ -2300,7 +2027,7 @@ const rawCardList = [
     },
     {
         name: "Warapur Company Drudge",
-        imageName: _126,
+        imageName: "Warapur Company Drudge.jpg",
         cost: "B",
         manaValue: 1,
         color: "B",
@@ -2315,7 +2042,7 @@ const rawCardList = [
     },
     {
         name: "Warship Sinistra",
-        imageName: _127,
+        imageName: "Warship Sinistra.jpg",
         cost: "4BB",
         manaValue: 6,
         color: "B",
@@ -2330,7 +2057,7 @@ const rawCardList = [
     },
     {
         name: "Wasteland Enforcer",
-        imageName: _128,
+        imageName: "Wasteland Enforcer.jpg",
         cost: "1B",
         manaValue: 2,
         color: "B",
@@ -2345,7 +2072,7 @@ const rawCardList = [
     },
     {
         name: "Adopted Wanderer",
-        imageName: _129,
+        imageName: "Adopted Wanderer.jpg",
         cost: "1R",
         manaValue: 2,
         color: "R",
@@ -2362,7 +2089,7 @@ const rawCardList = [
     },
     {
         name: "Al Maham Protector",
-        imageName: _130,
+        imageName: "Al Maham Protector.jpg",
         cost: "4R",
         manaValue: 5,
         color: "R",
@@ -2379,7 +2106,7 @@ const rawCardList = [
     },
     {
         name: "Bergstadt Roboticists",
-        imageName: _131,
+        imageName: "Bergstadt Roboticists.jpg",
         cost: "3R",
         manaValue: 4,
         color: "R",
@@ -2396,7 +2123,7 @@ const rawCardList = [
     },
     {
         name: "Chentsov Scylla",
-        imageName: _132,
+        imageName: "Chentsov Scylla.jpg",
         cost: "XR",
         manaValue: 1,
         color: "R",
@@ -2414,7 +2141,7 @@ const rawCardList = [
     },
     {
         name: "Combined Effort",
-        imageName: _133,
+        imageName: "Combined Effort.jpg",
         cost: "R",
         manaValue: 1,
         color: "R",
@@ -2430,7 +2157,7 @@ const rawCardList = [
     },
     {
         name: "Coordinated Ambush",
-        imageName: _134,
+        imageName: "Coordinated Ambush.jpg",
         cost: "2R",
         manaValue: 3,
         color: "R",
@@ -2446,7 +2173,7 @@ const rawCardList = [
     },
     {
         name: "Coulomb Chargers",
-        imageName: _135,
+        imageName: "Coulomb Chargers.jpg",
         cost: "4R",
         manaValue: 5,
         color: "R",
@@ -2462,7 +2189,7 @@ const rawCardList = [
     },
     {
         name: "Delwani’s Squad Captain",
-        imageName: _136,
+        imageName: "Delwanis Squad Captain.jpg",
         cost: "R",
         manaValue: 1,
         color: "R",
@@ -2477,7 +2204,7 @@ const rawCardList = [
     },
     {
         name: "Demolition Contract",
-        imageName: _137,
+        imageName: "Demolition Contract.jpg",
         cost: "2R",
         manaValue: 3,
         color: "R",
@@ -2492,7 +2219,7 @@ const rawCardList = [
     },
     {
         name: "Electric Arc",
-        imageName: _138,
+        imageName: "Electric Arc.jpg",
         cost: "1RR",
         manaValue: 3,
         color: "R",
@@ -2508,7 +2235,7 @@ const rawCardList = [
     },
     {
         name: "Execute Takeover Protocol",
-        imageName: _139,
+        imageName: "Execute Takeover Protocol.jpg",
         cost: "5RR",
         manaValue: 7,
         color: "R",
@@ -2524,7 +2251,7 @@ const rawCardList = [
     },
     {
         name: "Flagship Warapur",
-        imageName: _140,
+        imageName: "Flagship Warapur.jpg",
         cost: "4RR",
         manaValue: 6,
         color: "R",
@@ -2542,7 +2269,7 @@ const rawCardList = [
     },
     {
         name: "Fugitive Investigator",
-        imageName: _141,
+        imageName: "Fugitive Investigator.jpg",
         cost: "1R",
         manaValue: 2,
         color: "R",
@@ -2559,7 +2286,7 @@ const rawCardList = [
     },
     {
         name: "Genius or Grifter",
-        imageName: _142,
+        imageName: "Genius or Grifter.jpg",
         cost: "3R",
         manaValue: 4,
         color: "R",
@@ -2577,7 +2304,7 @@ const rawCardList = [
     },
     {
         name: "Guerilla Fighters",
-        imageName: _143,
+        imageName: "Guerilla Fighters.jpg",
         cost: "3R",
         manaValue: 4,
         color: "R",
@@ -2593,7 +2320,7 @@ const rawCardList = [
     },
     {
         name: "Homeostimulation Suit",
-        imageName: _144,
+        imageName: "Homeostimulation Suit.jpg",
         cost: "R",
         manaValue: 1,
         color: "R",
@@ -2608,7 +2335,7 @@ const rawCardList = [
     },
     {
         name: "Hyperadrenaline",
-        imageName: _145,
+        imageName: "Hyperadrenaline.jpg",
         cost: "1R",
         manaValue: 2,
         color: "R",
@@ -2624,7 +2351,7 @@ const rawCardList = [
     },
     {
         name: "Leave Behind",
-        imageName: _146,
+        imageName: "Leave Behind.jpg",
         cost: "3RR",
         manaValue: 5,
         color: "R",
@@ -2640,7 +2367,7 @@ const rawCardList = [
     },
     {
         name: "Mindmeld Battlesuit",
-        imageName: _147,
+        imageName: "Mindmeld Battlesuit.jpg",
         cost: "1RR",
         manaValue: 3,
         color: "R",
@@ -2656,7 +2383,7 @@ const rawCardList = [
     },
     {
         name: "The Moirai",
-        imageName: _148,
+        imageName: "The Moirai.jpg",
         cost: "5RR",
         manaValue: 7,
         color: "R",
@@ -2672,7 +2399,7 @@ const rawCardList = [
     },
     {
         name: "Ohmwrecker",
-        imageName: _149,
+        imageName: "Ohmwrecker.jpg",
         cost: "3R",
         manaValue: 4,
         color: "R",
@@ -2689,7 +2416,7 @@ const rawCardList = [
     },
     {
         name: "Rangor Rampager",
-        imageName: _150,
+        imageName: "Rangor Rampager.jpg",
         cost: "1R",
         manaValue: 2,
         color: "R",
@@ -2705,7 +2432,7 @@ const rawCardList = [
     },
     {
         name: "Reckless Troubleshooter",
-        imageName: _151,
+        imageName: "Reckless Troubleshooter.jpg",
         cost: "R",
         manaValue: 1,
         color: "R",
@@ -2721,7 +2448,7 @@ const rawCardList = [
     },
     {
         name: "Reverse Polarity",
-        imageName: _152,
+        imageName: "Reverse Polarity.jpg",
         cost: "2R",
         manaValue: 3,
         color: "R",
@@ -2736,7 +2463,7 @@ const rawCardList = [
     },
     {
         name: "Rip Space-Time",
-        imageName: _153,
+        imageName: "Rip Space-Time.jpg",
         cost: "4R",
         manaValue: 5,
         color: "R",
@@ -2751,7 +2478,7 @@ const rawCardList = [
     },
     {
         name: "Rocket Salvo",
-        imageName: _154,
+        imageName: "Rocket Salvo.jpg",
         cost: "1R",
         manaValue: 2,
         color: "R",
@@ -2768,7 +2495,7 @@ const rawCardList = [
     },
     {
         name: "Scrapyard Salvager",
-        imageName: _155,
+        imageName: "Scrapyard Salvager.jpg",
         cost: "1R",
         manaValue: 2,
         color: "R",
@@ -2785,7 +2512,7 @@ const rawCardList = [
     },
     {
         name: "Shisuku Contractor",
-        imageName: _156,
+        imageName: "Shisuku Contractor.jpg",
         cost: "2R",
         manaValue: 3,
         color: "R",
@@ -2802,7 +2529,7 @@ const rawCardList = [
     },
     {
         name: "Slagthrower",
-        imageName: _157,
+        imageName: "Slagthrower.jpg",
         cost: "1R",
         manaValue: 2,
         color: "R",
@@ -2817,7 +2544,7 @@ const rawCardList = [
     },
     {
         name: "Slipstream Hunter",
-        imageName: _158,
+        imageName: "Slipstream Hunter.jpg",
         cost: "3R",
         manaValue: 4,
         color: "R",
@@ -2832,7 +2559,7 @@ const rawCardList = [
     },
     {
         name: "Supply Runner",
-        imageName: _159,
+        imageName: "Supply Runner.jpg",
         cost: "1R",
         manaValue: 2,
         color: "R",
@@ -2848,7 +2575,7 @@ const rawCardList = [
     },
     {
         name: "Take Hostage",
-        imageName: _160,
+        imageName: "Take Hostage.jpg",
         cost: "2R",
         manaValue: 3,
         color: "R",
@@ -2863,7 +2590,7 @@ const rawCardList = [
     },
     {
         name: "Throw to the Wind",
-        imageName: _161,
+        imageName: "Throw to the Wind.jpg",
         cost: "1R",
         manaValue: 2,
         color: "R",
@@ -2879,7 +2606,7 @@ const rawCardList = [
     },
     {
         name: "Titan’s Strength",
-        imageName: _162,
+        imageName: "Titans Strength.jpg",
         cost: "R",
         manaValue: 1,
         color: "R",
@@ -2896,7 +2623,7 @@ const rawCardList = [
     },
     {
         name: "Vulcan Devastators",
-        imageName: _163,
+        imageName: "Vulcan Devastators.jpg",
         cost: "5R",
         manaValue: 6,
         color: "R",
@@ -2911,7 +2638,7 @@ const rawCardList = [
     },
     {
         name: "Walking Furnace",
-        imageName: _164,
+        imageName: "Walking Furnace.jpg",
         cost: "2R",
         manaValue: 3,
         color: "R",
@@ -2926,7 +2653,7 @@ const rawCardList = [
     },
     {
         name: "Wanted Speedster",
-        imageName: _165,
+        imageName: "Wanted Speedster.jpg",
         cost: "1R",
         manaValue: 2,
         color: "R",
@@ -2942,7 +2669,7 @@ const rawCardList = [
     },
     {
         name: "Warapur Company Artillery",
-        imageName: _166,
+        imageName: "Warapur Company Artillery.jpg",
         cost: "2R",
         manaValue: 3,
         color: "R",
@@ -2958,7 +2685,7 @@ const rawCardList = [
     },
     {
         name: "Wild Game Huntmaster",
-        imageName: _167,
+        imageName: "Wild Game Huntmaster.jpg",
         cost: "2R",
         manaValue: 3,
         color: "R",
@@ -2974,7 +2701,7 @@ const rawCardList = [
     },
     {
         name: "Wormcaller’s Assurance",
-        imageName: _168,
+        imageName: "Wormcallers Assurance.jpg",
         cost: "2R",
         manaValue: 3,
         color: "R",
@@ -2990,7 +2717,7 @@ const rawCardList = [
     },
     {
         name: "Wrap in Flames",
-        imageName: _169,
+        imageName: "Wrap in Flames.jpg",
         cost: "3R",
         manaValue: 4,
         color: "R",
@@ -3007,7 +2734,7 @@ const rawCardList = [
     },
     {
         name: "Zhongli Gauss Rifle",
-        imageName: _170,
+        imageName: "Zhongli Gauss Rifle.jpg",
         cost: "1R",
         manaValue: 2,
         color: "R",
@@ -3023,7 +2750,7 @@ const rawCardList = [
     },
     {
         name: "Al Maham Pathfinder",
-        imageName: _171,
+        imageName: "Al Maham Pathfinder.jpg",
         cost: "2G",
         manaValue: 3,
         color: "G",
@@ -3040,7 +2767,7 @@ const rawCardList = [
     },
     {
         name: "Al Maham Traders",
-        imageName: _172,
+        imageName: "Al Maham Traders.jpg",
         cost: "1G",
         manaValue: 2,
         color: "G",
@@ -3056,7 +2783,7 @@ const rawCardList = [
     },
     {
         name: "Angling Constrictor",
-        imageName: _173,
+        imageName: "Angling Constrictor.jpg",
         cost: "2G",
         manaValue: 3,
         color: "G",
@@ -3072,7 +2799,7 @@ const rawCardList = [
     },
     {
         name: "Baljurashi Wanderer",
-        imageName: _174,
+        imageName: "Baljurashi Wanderer.jpg",
         cost: "4G",
         manaValue: 5,
         color: "G",
@@ -3088,7 +2815,7 @@ const rawCardList = [
     },
     {
         name: "Basirah Composite",
-        imageName: _175,
+        imageName: "Basirah Composite.jpg",
         cost: "3G",
         manaValue: 4,
         color: "G",
@@ -3107,7 +2834,7 @@ const rawCardList = [
     },
     {
         name: "Bioarchitect",
-        imageName: _176,
+        imageName: "Bioarchitect.jpg",
         cost: "1G",
         manaValue: 2,
         color: "G",
@@ -3122,7 +2849,7 @@ const rawCardList = [
     },
     {
         name: "Brood Ambush",
-        imageName: _177,
+        imageName: "Brood Ambush.jpg",
         cost: "3G",
         manaValue: 4,
         color: "G",
@@ -3140,7 +2867,7 @@ const rawCardList = [
     },
     {
         name: "Deep into the Subconscious",
-        imageName: _178,
+        imageName: "Deep into the Subconscious.jpg",
         cost: "1G",
         manaValue: 2,
         color: "G",
@@ -3156,7 +2883,7 @@ const rawCardList = [
     },
     {
         name: "Deep Jungle Hunter",
-        imageName: _179,
+        imageName: "Deep Jungle Hunter.jpg",
         cost: "3G",
         manaValue: 4,
         color: "G",
@@ -3172,7 +2899,7 @@ const rawCardList = [
     },
     {
         name: "Ecosystem Collapse",
-        imageName: _180,
+        imageName: "Ecosystem Collapse.jpg",
         cost: "5G",
         manaValue: 6,
         color: "G",
@@ -3188,7 +2915,7 @@ const rawCardList = [
     },
     {
         name: "Escaped Test Subject",
-        imageName: _181,
+        imageName: "Escaped Test Subject.jpg",
         cost: "G",
         manaValue: 1,
         color: "G",
@@ -3203,7 +2930,7 @@ const rawCardList = [
     },
     {
         name: "Experimental Mutagenics",
-        imageName: _182,
+        imageName: "Experimental Mutagenics.jpg",
         cost: "2G",
         manaValue: 3,
         color: "G",
@@ -3218,7 +2945,7 @@ const rawCardList = [
     },
     {
         name: "Frontier Anatomist",
-        imageName: _183,
+        imageName: "Frontier Anatomist.jpg",
         cost: "1G",
         manaValue: 2,
         color: "G",
@@ -3234,7 +2961,7 @@ const rawCardList = [
     },
     {
         name: "Genome Toggle",
-        imageName: _184,
+        imageName: "Genome Toggle.jpg",
         cost: "5G",
         manaValue: 6,
         color: "G",
@@ -3251,7 +2978,7 @@ const rawCardList = [
     },
     {
         name: "Gestation Cycle",
-        imageName: _185,
+        imageName: "Gestation Cycle.jpg",
         cost: "G",
         manaValue: 1,
         color: "G",
@@ -3266,7 +2993,7 @@ const rawCardList = [
     },
     {
         name: "Growth Genetics",
-        imageName: _186,
+        imageName: "Growth Genetics.jpg",
         cost: "6G",
         manaValue: 7,
         color: "G",
@@ -3281,7 +3008,7 @@ const rawCardList = [
     },
     {
         name: "Hunted Coadjulate",
-        imageName: _187,
+        imageName: "Hunted Coadjulate.jpg",
         cost: "2G",
         manaValue: 3,
         color: "G",
@@ -3298,7 +3025,7 @@ const rawCardList = [
     },
     {
         name: "Incubation Hulk",
-        imageName: _188,
+        imageName: "Incubation Hulk.jpg",
         cost: "6G",
         manaValue: 7,
         color: "G",
@@ -3316,7 +3043,7 @@ const rawCardList = [
     },
     {
         name: "The Kishar",
-        imageName: _189,
+        imageName: "The Kishar.jpg",
         cost: "5GG",
         manaValue: 7,
         color: "G",
@@ -3335,7 +3062,7 @@ const rawCardList = [
     },
     {
         name: "Kushak Brood Warden",
-        imageName: _190,
+        imageName: "Kushak Brood Warden.jpg",
         cost: "2G",
         manaValue: 3,
         color: "G",
@@ -3353,7 +3080,7 @@ const rawCardList = [
     },
     {
         name: "Kushak Interference",
-        imageName: _191,
+        imageName: "Kushak Interference.jpg",
         cost: "2G",
         manaValue: 3,
         color: "G",
@@ -3368,7 +3095,7 @@ const rawCardList = [
     },
     {
         name: "Kushak Research Council",
-        imageName: _192,
+        imageName: "Kushak Research Council.jpg",
         cost: "4G",
         manaValue: 5,
         color: "G",
@@ -3385,7 +3112,7 @@ const rawCardList = [
     },
     {
         name: "Kushak Subject Prime",
-        imageName: _193,
+        imageName: "Kushak Subject Prime.jpg",
         cost: "6G",
         manaValue: 7,
         color: "G",
@@ -3403,7 +3130,7 @@ const rawCardList = [
     },
     {
         name: "Lifestrider",
-        imageName: _194,
+        imageName: "Lifestrider.jpg",
         cost: "1G",
         manaValue: 2,
         color: "G",
@@ -3418,7 +3145,7 @@ const rawCardList = [
     },
     {
         name: "The Mistake",
-        imageName: _195,
+        imageName: "The Mistake.jpg",
         cost: "3G",
         manaValue: 4,
         color: "G",
@@ -3433,7 +3160,7 @@ const rawCardList = [
     },
     {
         name: "Myth of Baljurashi",
-        imageName: _196,
+        imageName: "Myth of Baljurashi.jpg",
         cost: "4G",
         manaValue: 5,
         color: "G",
@@ -3450,7 +3177,7 @@ const rawCardList = [
     },
     {
         name: "Radium Tracker",
-        imageName: _197,
+        imageName: "Radium Tracker.jpg",
         cost: "3G",
         manaValue: 4,
         color: "G",
@@ -3465,7 +3192,7 @@ const rawCardList = [
     },
     {
         name: "Rangor Scavengers",
-        imageName: _198,
+        imageName: "Rangor Scavengers.jpg",
         cost: "2G",
         manaValue: 3,
         color: "G",
@@ -3481,7 +3208,7 @@ const rawCardList = [
     },
     {
         name: "Reverse Gravity",
-        imageName: _199,
+        imageName: "Reverse Gravity.jpg",
         cost: "4GG",
         manaValue: 6,
         color: "G",
@@ -3497,7 +3224,7 @@ const rawCardList = [
     },
     {
         name: "Rogue Servitor",
-        imageName: _200,
+        imageName: "Rogue Servitor.jpg",
         cost: "1G",
         manaValue: 2,
         color: "G",
@@ -3513,7 +3240,7 @@ const rawCardList = [
     },
     {
         name: "S.A.M. Team",
-        imageName: _201,
+        imageName: "S.A.M. Team.jpg",
         cost: "2G",
         manaValue: 3,
         color: "G",
@@ -3528,7 +3255,7 @@ const rawCardList = [
     },
     {
         name: "Screeching Terror",
-        imageName: _202,
+        imageName: "Screeching Terror.jpg",
         cost: "4GG",
         manaValue: 6,
         color: "G",
@@ -3544,7 +3271,7 @@ const rawCardList = [
     },
     {
         name: "Sewer Ambush",
-        imageName: _203,
+        imageName: "Sewer Ambush.jpg",
         cost: "2G",
         manaValue: 3,
         color: "G",
@@ -3560,7 +3287,7 @@ const rawCardList = [
     },
     {
         name: "Shisuku Sewer-Dweller",
-        imageName: _204,
+        imageName: "Shisuku Sewer-Dweller.jpg",
         cost: "7GG",
         manaValue: 9,
         color: "G",
@@ -3576,7 +3303,7 @@ const rawCardList = [
     },
     {
         name: "Spawning Site",
-        imageName: _205,
+        imageName: "Spawning Site.jpg",
         cost: "G",
         manaValue: 1,
         color: "G",
@@ -3595,7 +3322,7 @@ const rawCardList = [
     },
     {
         name: "Surge of Fervor",
-        imageName: _206,
+        imageName: "Surge of Fervor.jpg",
         cost: "2G",
         manaValue: 3,
         color: "G",
@@ -3611,7 +3338,7 @@ const rawCardList = [
     },
     {
         name: "Terraforming Works",
-        imageName: _207,
+        imageName: "Terraforming Works.jpg",
         cost: "2G",
         manaValue: 3,
         color: "G",
@@ -3626,7 +3353,7 @@ const rawCardList = [
     },
     {
         name: "Ultramagnetic Interference",
-        imageName: _208,
+        imageName: "Ultramagnetic Interference.jpg",
         cost: "3G",
         manaValue: 4,
         color: "G",
@@ -3641,7 +3368,7 @@ const rawCardList = [
     },
     {
         name: "Umida Biocourier",
-        imageName: _209,
+        imageName: "Umida Biocourier.jpg",
         cost: "3G",
         manaValue: 4,
         color: "G",
@@ -3657,7 +3384,7 @@ const rawCardList = [
     },
     {
         name: "Uncharted Lands",
-        imageName: _210,
+        imageName: "Uncharted Lands.jpg",
         cost: "2G",
         manaValue: 3,
         color: "G",
@@ -3672,7 +3399,7 @@ const rawCardList = [
     },
     {
         name: "Unstable Growth",
-        imageName: _211,
+        imageName: "Unstable Growth.jpg",
         cost: "3G",
         manaValue: 4,
         color: "G",
@@ -3687,7 +3414,7 @@ const rawCardList = [
     },
     {
         name: "Voidspawn Devourer",
-        imageName: _212,
+        imageName: "Voidspawn Devourer.jpg",
         cost: "4GG",
         manaValue: 6,
         color: "G",
@@ -3703,7 +3430,7 @@ const rawCardList = [
     },
     {
         name: "High Judge Zephynius",
-        imageName: _213,
+        imageName: "High Judge Zephynius.jpg",
         cost: "2WU",
         manaValue: 4,
         color: "WU",
@@ -3718,7 +3445,7 @@ const rawCardList = [
     },
     {
         name: "Wings of the Law",
-        imageName: _214,
+        imageName: "Wings of the Law.jpg",
         cost: "2WU",
         manaValue: 4,
         color: "WU",
@@ -3734,7 +3461,7 @@ const rawCardList = [
     },
     {
         name: "Murmur’s Command",
-        imageName: _215,
+        imageName: "Murmurs Command.jpg",
         cost: "XUB",
         manaValue: 2,
         color: "UB",
@@ -3751,7 +3478,7 @@ const rawCardList = [
     },
     {
         name: "Seekerpede",
-        imageName: _216,
+        imageName: "Seekerpede.jpg",
         cost: "2UB",
         manaValue: 4,
         color: "UB",
@@ -3766,7 +3493,7 @@ const rawCardList = [
     },
     {
         name: "Shadowlight Infiltrator",
-        imageName: _217,
+        imageName: "Shadowlight Infiltrator.jpg",
         cost: "1UB",
         manaValue: 3,
         color: "UB",
@@ -3782,7 +3509,7 @@ const rawCardList = [
     },
     {
         name: "Thousand Spares",
-        imageName: _218,
+        imageName: "Thousand Spares.jpg",
         cost: "BR",
         manaValue: 2,
         color: "BR",
@@ -3797,7 +3524,7 @@ const rawCardList = [
     },
     {
         name: "Warapur Company Guard",
-        imageName: _219,
+        imageName: "Warapur Company Guard.jpg",
         cost: "1BR",
         manaValue: 3,
         color: "BR",
@@ -3813,7 +3540,7 @@ const rawCardList = [
     },
     {
         name: "Canyon Skitterer",
-        imageName: _220,
+        imageName: "Canyon Skitterer.jpg",
         cost: "2RG",
         manaValue: 4,
         color: "RG",
@@ -3830,7 +3557,7 @@ const rawCardList = [
     },
     {
         name: "The Honored Wormcaller",
-        imageName: _221,
+        imageName: "The Honored Wormcaller.jpg",
         cost: "4RG",
         manaValue: 6,
         color: "RG",
@@ -3847,7 +3574,7 @@ const rawCardList = [
     },
     {
         name: "Wormcaller’s Command",
-        imageName: _222,
+        imageName: "Wormcallers Command.jpg",
         cost: "XRG",
         manaValue: 2,
         color: "RG",
@@ -3863,7 +3590,7 @@ const rawCardList = [
     },
     {
         name: "Cityscape Misdirector",
-        imageName: _223,
+        imageName: "Cityscape Misdirector.jpg",
         cost: "2GW",
         manaValue: 4,
         color: "GW",
@@ -3881,7 +3608,7 @@ const rawCardList = [
     },
     {
         name: "Ingolf, the Catalyst",
-        imageName: _224,
+        imageName: "Ingolf the Catalyst.jpg",
         cost: "2GW",
         manaValue: 4,
         color: "GW",
@@ -3898,7 +3625,7 @@ const rawCardList = [
     },
     {
         name: "Ingolf’s Command",
-        imageName: _225,
+        imageName: "Ingolfs Command.jpg",
         cost: "XGW",
         manaValue: 2,
         color: "GW",
@@ -3915,7 +3642,7 @@ const rawCardList = [
     },
     {
         name: "Gray Ops Handler",
-        imageName: _226,
+        imageName: "Gray Ops Handler.jpg",
         cost: "1WB",
         manaValue: 3,
         color: "WB",
@@ -3931,7 +3658,7 @@ const rawCardList = [
     },
     {
         name: "Representative Takondwa",
-        imageName: _227,
+        imageName: "Representative Takondwa.jpg",
         cost: "2WB",
         manaValue: 4,
         color: "WB",
@@ -3947,7 +3674,7 @@ const rawCardList = [
     },
     {
         name: "Takondwa’s Command",
-        imageName: _228,
+        imageName: "Takondwas Command.jpg",
         cost: "XWB",
         manaValue: 2,
         color: "WB",
@@ -3962,7 +3689,7 @@ const rawCardList = [
     },
     {
         name: "Matter Redistributor",
-        imageName: _229,
+        imageName: "Matter Redistributor.jpg",
         cost: "UR",
         manaValue: 2,
         color: "UR",
@@ -3977,7 +3704,7 @@ const rawCardList = [
     },
     {
         name: "Neutron Evader",
-        imageName: _230,
+        imageName: "Neutron Evader.jpg",
         cost: "3UR",
         manaValue: 5,
         color: "UR",
@@ -3993,7 +3720,7 @@ const rawCardList = [
     },
     {
         name: "Ntombi’s Command",
-        imageName: _231,
+        imageName: "Ntombis Command.jpg",
         cost: "XUR",
         manaValue: 2,
         color: "UR",
@@ -4009,7 +3736,7 @@ const rawCardList = [
     },
     {
         name: "Sewer Dredgers",
-        imageName: _232,
+        imageName: "Sewer Dredgers.jpg",
         cost: "1BG",
         manaValue: 3,
         color: "BG",
@@ -4024,7 +3751,7 @@ const rawCardList = [
     },
     {
         name: "The Titan of Shisuku Sewers",
-        imageName: _233,
+        imageName: "The Titan of Shisuku Sewers.jpg",
         cost: "4BG",
         manaValue: 6,
         color: "BG",
@@ -4040,7 +3767,7 @@ const rawCardList = [
     },
     {
         name: "Acquisitor Delwani",
-        imageName: _234,
+        imageName: "Acquisitor Delwani.jpg",
         cost: "1RW",
         manaValue: 3,
         color: "RW",
@@ -4060,7 +3787,7 @@ const rawCardList = [
     },
     {
         name: "Rangor Irregulars",
-        imageName: _235,
+        imageName: "Rangor Irregulars.jpg",
         cost: "1RW",
         manaValue: 3,
         color: "RW",
@@ -4077,7 +3804,7 @@ const rawCardList = [
     },
     {
         name: "Maleck, Umida Division Head",
-        imageName: _236,
+        imageName: "Maleck Umida Division Head.jpg",
         cost: "GU",
         manaValue: 2,
         color: "GU",
@@ -4095,7 +3822,7 @@ const rawCardList = [
     },
     {
         name: "Troposphere Drifter",
-        imageName: _237,
+        imageName: "Troposphere Drifter.jpg",
         cost: "3GU",
         manaValue: 5,
         color: "GU",
@@ -4110,7 +3837,7 @@ const rawCardList = [
     },
     {
         name: "Umida Koto",
-        imageName: _238,
+        imageName: "Umida Koto.jpg",
         cost: "XBGU",
         manaValue: 3,
         color: "BGU",
@@ -4125,7 +3852,7 @@ const rawCardList = [
     },
     {
         name: "The Aion",
-        imageName: _239,
+        imageName: "The Aion.jpg",
         cost: "7",
         manaValue: 7,
         color: "",
@@ -4142,7 +3869,7 @@ const rawCardList = [
     },
     {
         name: "Chameleon Suit",
-        imageName: _240,
+        imageName: "Chameleon Suit.jpg",
         cost: "1",
         manaValue: 1,
         color: "",
@@ -4157,7 +3884,7 @@ const rawCardList = [
     },
     {
         name: "Faraday Transmitter",
-        imageName: _241,
+        imageName: "Faraday Transmitter.jpg",
         cost: "2",
         manaValue: 2,
         color: "",
@@ -4173,7 +3900,7 @@ const rawCardList = [
     },
     {
         name: "Formling",
-        imageName: _242,
+        imageName: "Formling.jpg",
         cost: "5",
         manaValue: 5,
         color: "",
@@ -4189,7 +3916,7 @@ const rawCardList = [
     },
     {
         name: "Foundry Analyst",
-        imageName: _243,
+        imageName: "Foundry Analyst.jpg",
         cost: "3",
         manaValue: 3,
         color: "",
@@ -4204,7 +3931,7 @@ const rawCardList = [
     },
     {
         name: "Gravitic Collector",
-        imageName: _244,
+        imageName: "Gravitic Collector.jpg",
         cost: "3",
         manaValue: 3,
         color: "",
@@ -4220,7 +3947,7 @@ const rawCardList = [
     },
     {
         name: "Hexplate Ravager",
-        imageName: _245,
+        imageName: "Hexplate Ravager.jpg",
         cost: "7",
         manaValue: 7,
         color: "",
@@ -4237,7 +3964,7 @@ const rawCardList = [
     },
     {
         name: "Hong Wai Refinery",
-        imageName: _246,
+        imageName: "Hong Wai Refinery.jpg",
         cost: "2",
         manaValue: 2,
         color: "",
@@ -4253,7 +3980,7 @@ const rawCardList = [
     },
     {
         name: "Hoverbike",
-        imageName: _247,
+        imageName: "Hoverbike.jpg",
         cost: "2",
         manaValue: 2,
         color: "",
@@ -4269,7 +3996,7 @@ const rawCardList = [
     },
     {
         name: "Jetpack",
-        imageName: _248,
+        imageName: "Jetpack.jpg",
         cost: "2",
         manaValue: 2,
         color: "",
@@ -4284,7 +4011,7 @@ const rawCardList = [
     },
     {
         name: "Mox Voidstone",
-        imageName: _249,
+        imageName: "Mox Voidstone.jpg",
         cost: "3",
         manaValue: 3,
         color: "",
@@ -4300,7 +4027,7 @@ const rawCardList = [
     },
     {
         name: "Museum of Antiquities",
-        imageName: _250,
+        imageName: "Museum of Antiquities.jpg",
         cost: "3",
         manaValue: 3,
         color: "",
@@ -4315,7 +4042,7 @@ const rawCardList = [
     },
     {
         name: "Mutagenic Serum",
-        imageName: _251,
+        imageName: "Mutagenic Serum.jpg",
         cost: "3",
         manaValue: 3,
         color: "",
@@ -4331,7 +4058,7 @@ const rawCardList = [
     },
     {
         name: "Prophetic Lens",
-        imageName: _252,
+        imageName: "Prophetic Lens.jpg",
         cost: "2",
         manaValue: 2,
         color: "",
@@ -4347,7 +4074,7 @@ const rawCardList = [
     },
     {
         name: "Scrapyard Construct",
-        imageName: _253,
+        imageName: "Scrapyard Construct.jpg",
         cost: "4",
         manaValue: 4,
         color: "",
@@ -4363,7 +4090,7 @@ const rawCardList = [
     },
     {
         name: "Slipstream Snapper",
-        imageName: _254,
+        imageName: "Slipstream Snapper.jpg",
         cost: "2",
         manaValue: 2,
         color: "",
@@ -4378,7 +4105,7 @@ const rawCardList = [
     },
     {
         name: "Subspace Capacitor",
-        imageName: _255,
+        imageName: "Subspace Capacitor.jpg",
         cost: "1",
         manaValue: 1,
         color: "",
@@ -4393,7 +4120,7 @@ const rawCardList = [
     },
     {
         name: "Surveillance Probes",
-        imageName: _256,
+        imageName: "Surveillance Probes.jpg",
         cost: "2",
         manaValue: 2,
         color: "",
@@ -4409,7 +4136,7 @@ const rawCardList = [
     },
     {
         name: "Swallowers of Civilization",
-        imageName: _257,
+        imageName: "Swallowers of Civilization.jpg",
         cost: "2",
         manaValue: 2,
         color: "",
@@ -4424,7 +4151,7 @@ const rawCardList = [
     },
     {
         name: "Trojan Horse",
-        imageName: _258,
+        imageName: "Trojan Horse.jpg",
         cost: "4",
         manaValue: 4,
         color: "",
@@ -4440,7 +4167,7 @@ const rawCardList = [
     },
     {
         name: "Adamantium Mine",
-        imageName: _259,
+        imageName: "Adamantium Mine.jpg",
         cost: "",
         manaValue: 0,
         color: "",
@@ -4459,7 +4186,7 @@ const rawCardList = [
     },
     {
         name: "Amanthoid Mine",
-        imageName: _260,
+        imageName: "Amanthoid Mine.jpg",
         cost: "",
         manaValue: 0,
         color: "",
@@ -4476,7 +4203,7 @@ const rawCardList = [
     },
     {
         name: "Antimatter Mine",
-        imageName: _261,
+        imageName: "Antimatter Mine.jpg",
         cost: "",
         manaValue: 0,
         color: "",
@@ -4493,7 +4220,7 @@ const rawCardList = [
     },
     {
         name: "Distant Colony",
-        imageName: _262,
+        imageName: "Distant Colony.jpg",
         cost: "",
         manaValue: 0,
         color: "",
@@ -4509,7 +4236,7 @@ const rawCardList = [
     },
     {
         name: "Hexaferrum Mine",
-        imageName: _263,
+        imageName: "Hexaferrum Mine.jpg",
         cost: "",
         manaValue: 0,
         color: "",
@@ -4526,7 +4253,7 @@ const rawCardList = [
     },
     {
         name: "Hong Wai Factory",
-        imageName: _264,
+        imageName: "Hong Wai Factory.jpg",
         cost: "",
         manaValue: 0,
         color: "",
@@ -4542,7 +4269,7 @@ const rawCardList = [
     },
     {
         name: "Hydromiel Mine",
-        imageName: _265,
+        imageName: "Hydromiel Mine.jpg",
         cost: "",
         manaValue: 0,
         color: "",
@@ -4559,7 +4286,7 @@ const rawCardList = [
     },
     {
         name: "Hyperium Mine",
-        imageName: _266,
+        imageName: "Hyperium Mine.jpg",
         cost: "",
         manaValue: 0,
         color: "",
@@ -4577,7 +4304,7 @@ const rawCardList = [
     },
     {
         name: "The Martian Lens",
-        imageName: _267,
+        imageName: "The Martian Lens.jpg",
         cost: "",
         manaValue: 0,
         color: "",
@@ -4595,7 +4322,7 @@ const rawCardList = [
     },
     {
         name: "Mercurite Mine",
-        imageName: _268,
+        imageName: "Mercurite Mine.jpg",
         cost: "",
         manaValue: 0,
         color: "",
@@ -4613,7 +4340,7 @@ const rawCardList = [
     },
     {
         name: "Orichalcix Mine",
-        imageName: _269,
+        imageName: "Orichalcix Mine.jpg",
         cost: "",
         manaValue: 0,
         color: "",
@@ -4630,7 +4357,7 @@ const rawCardList = [
     },
     {
         name: "Quadrinix Mine",
-        imageName: _270,
+        imageName: "Quadrinix Mine.jpg",
         cost: "",
         manaValue: 0,
         color: "",
@@ -4647,7 +4374,7 @@ const rawCardList = [
     },
     {
         name: "Siderite Mine",
-        imageName: _271,
+        imageName: "Siderite Mine.jpg",
         cost: "",
         manaValue: 0,
         color: "",
@@ -4666,7 +4393,7 @@ const rawCardList = [
     },
     {
         name: "Spire of Industry",
-        imageName: _272,
+        imageName: "Spire of Industry.jpg",
         cost: "",
         manaValue: 0,
         color: "",

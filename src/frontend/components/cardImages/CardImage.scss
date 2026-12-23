@@ -1,7 +1,8 @@
 @use "../mixins.scss";
 
-.card-lazy-wrapper {
+.card-image-wrapper {
     position: relative;
+    display: inline-block;
 
     .card-image {
         position: absolute;
@@ -9,6 +10,7 @@
         left: 0;
         width: 100%;
         height: 100%;
+        background-size: 100% 100%;
     }
 }
 

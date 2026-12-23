@@ -36,7 +36,7 @@
             margin-right: 1rem;
         }
 
-        .card-lazy-wrapper {
+        .card-image-wrapper {
             @include responsive.responsive(order, 0, 0, 1);
             flex-grow: 0;
             flex-shrink: 0;

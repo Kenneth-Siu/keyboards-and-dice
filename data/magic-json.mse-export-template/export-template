@@ -25,7 +25,7 @@ script:
 	
 	write_non_rules_text := {
 		"        \"name\": \"{card.name}\",\n"
-		+"        \"imageName\": _{cardNumber},\n"
+		+"        \"imageName\": \"{imageNameFilter(card.name)}.jpg\",\n"
 		+"        \"cost\": \"{card.casting_cost}\",\n"
 		+"        \"manaValue\": {card.cmc},\n"
 		+"        \"color\": \"{colorFilter(card.casting_cost)}\",\n"
@@ -47,18 +47,7 @@ script:
 		to_text(for each cardNumber:card in cardList do write_card())
 	}
 	
-	write_card_import := {
-		"import _{cardNumber} from \"./cardImages/{imageNameFilter(card.name)}.jpg\";\n"
-	}
-	
-	write_image_imports := {
-		cardList := filter_list(sort_list(cards, order_by: {input.card_number}), filter: { input.shape != "token" })
-		totalCards := length(cardList)
-		to_text(for each cardNumber:card in cardList do write_card_import())
-	}
-	
-	to_string(write_image_imports()
-		+"const rawCardList = [\n"
+	to_string("const rawCardList = [\n"
 		+write_cards()
 		+"];\n"
 		+"export default rawCardList;\n")

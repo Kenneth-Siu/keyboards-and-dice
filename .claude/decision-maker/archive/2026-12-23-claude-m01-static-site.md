@@ -418,7 +418,7 @@ The layouts already share the parts that matter, `MainNavBar` and `SubNavBar`. W
 **Found while deciding:**
 - Static site step — there are commands to format, lint, test and build, and "Checks" gives them — `docs/roadmap/x-m01-back-online/x-02-static-site.md`, "The checks"
 - Deploy step — a push runs every check, then builds and publishes. The files come from `build/client` after `npm run build` — `docs/roadmap/x-m01-back-online/x-03-deploy-to-github-pages.md`
-- Lighter images step — the original images stay in the repo, and a command makes the smaller ones — `docs/roadmap/m02-up-to-date/01-lighter-images.md`
+- Lighter images step — the original images stay in the repo, and a command makes the smaller ones — `docs/roadmap/m02-up-to-date/x-01-lighter-images.md`
 - The tests — start the build tool directly, with their own output folders, and delete them afterwards — `src/build.test.js:18-30`
 - Timings from a scratch copy, 2026-12-23 — one build 4.5 to 5.2 seconds, all tests about 15 seconds. These ran on Node 22, not the pinned Node 26.
 - Checked with nothing relevant: `principles.md` and `context.md` (both empty), the archive, changelog, git history. The branch has no PR yet.
@@ -530,7 +530,7 @@ If finding 13's tests aren't added, put a short reason after `--` on each except
 - The current build: 48 script files. Scripts per page are 18 on `/`, 14 on `/stc` and 19 on the Space the Convergence gallery and rankings pages. Compressed, they come to about 117–156 KB across the ten pages I measured — `build/client`, measured 2026-12-23
 - Images named in the built pages: about 2.6 MB on `/`, 5.2 MB on `/twoa` and 2 MB on `/darkham` — `build/client`, measured 2026-12-23
 - The old server put one script in every page — `src/backend/renderingRoutes.js` at commit `deccbce`
-- Lighter-images step: its pull request lists how much each of the 17 pages downloads, before and after — `docs/roadmap/m02-up-to-date/01-lighter-images.md:13`
+- Lighter-images step: its pull request lists how much each of the 17 pages downloads, before and after — `docs/roadmap/m02-up-to-date/x-01-lighter-images.md:13`
 - GitHub Pages answered over HTTP/2, which fetches many small files over one connection — `https://kenneth-siu.github.io/darkham-horror-card-images/`, checked 2026-12-23
 - Design rule `yagni`: build only what the current requirement needs — `.claude/skills/code-design/SKILL.md`
 - Checked with nothing relevant: `principles.md` and `context.md` (both empty), the archive, PR (none yet)

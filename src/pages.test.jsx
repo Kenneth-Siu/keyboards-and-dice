@@ -2,6 +2,8 @@ import { cleanup, render, screen, waitFor, within } from "@testing-library/react
 import { renderToString } from "react-dom/server";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { COMMON_RARITY, MYTHIC_RARITY, RARE_RARITY, UNCOMMON_RARITY } from "./config.js";
+import stcCardList from "./shared/cardList.js";
 import cardList from "./shared/darkhamCardList.js";
 import { NOT_FOUND_TITLE, PAGE_TITLES } from "./expectedPageTitles.js";
 import routes from "./routes.js";
@@ -12,13 +14,24 @@ const MAIN_MENU = ["Keyboards & Dice", "Space the Convergence", "Worlds of Andro
 const FIRST_KARN_QUOTE = "“Every act of destruction has a repercussion.”";
 const LAST_KARN_QUOTE = "“Until you have lived as a statue, do not talk to me of pigeons.”";
 const ALMOST_ONE = 0.999999;
+const COPIES_TO_PRINT_BY_RARITY = { [MYTHIC_RARITY]: 1, [RARE_RARITY]: 1, [UNCOMMON_RARITY]: 2, [COMMON_RARITY]: 4 };
 
 describe("pages", () => {
     beforeEach(() => {
         vi.spyOn(console, "error").mockImplementation(() => {});
+        vi.stubGlobal(
+            "IntersectionObserver",
+            class {
+                observe() {}
+                disconnect() {}
+            },
+        );
     });
 
-    afterEach(cleanup);
+    afterEach(() => {
+        cleanup();
+        vi.unstubAllGlobals();
+    });
 
     it.each(Object.entries(PAGE_TITLES))("shows the page at %s without errors", async (address, title) => {
         renderAddress(address);
@@ -89,6 +102,28 @@ describe("pages", () => {
         expect(await screen.findByText(LAST_KARN_QUOTE)).toBeTruthy();
         expect(onRecoverableError).not.toHaveBeenCalled();
     });
+
+    it("prints every copy of every Space the Convergence card from its original file, without waiting for scrolling", () => {
+        const filesToPrint = stcCardList.flatMap((card) =>
+            Array(COPIES_TO_PRINT_BY_RARITY[card.rarity]).fill(`/data/cardImages/${card.imageName}`),
+        );
+
+        renderAddress("/stc/print-and-play");
+
+        const imageFiles = [...document.images].map((image) => decodeURI(image.getAttribute("src") ?? ""));
+        expect(imageFiles.sort()).toEqual(filesToPrint.sort());
+    });
+
+    it.each(["/stc/card-image-gallery", "/stc/rankings"])(
+        "loads the first cards at %s straight away, and the last only once the visitor scrolls near it",
+        (address) => {
+            const { container } = renderAddress(address);
+
+            const cardImages = [...container.querySelectorAll("img.card-image")];
+            expect(cardImages.at(0).hasAttribute("src")).toBe(true);
+            expect(cardImages.at(-1).hasAttribute("src")).toBe(false);
+        },
+    );
 
     it("turns the built scenario print page for four players into the page for two without errors", async () => {
         const builtHtml = renderToString(createPage("/darkham/print-and-play-scenario"));

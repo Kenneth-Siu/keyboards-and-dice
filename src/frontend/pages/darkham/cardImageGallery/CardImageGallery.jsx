@@ -1,4 +1,4 @@
-import darkhamSplash from "../../../../../data/Darkham/darkhamSplash.jpg";
+import darkhamSplash from "../../../../../data/Darkham/darkhamSplash.jpg?backdrop";
 import _1 from "../../../../../data/Darkham/Investigators/Reynauld-de-Châtillon-Front-Face.jpg";
 import _1a from "../../../../../data/Darkham/Investigators/Reynauld-de-Châtillon-Back-Face.jpg";
 import _2 from "../../../../../data/Darkham/Investigators/Audrey-Bourassa-Front-Face.jpg";
@@ -55,6 +55,11 @@ import _47 from "../../../../../data/Darkham/PlayerCards/BasicWeaknesses/Solar-A
 import _48 from "../../../../../data/Darkham/PlayerCards/BasicWeaknesses/Delusions-Front-Face.jpg";
 import "./CardImageGallery.scss";
 import CardImage from "../../../components/cardImages/CardImage.jsx";
+import ResponsiveImage from "../../../components/ResponsiveImage.jsx";
+
+// Wider than drawn: small card text is blurry at the exact width.
+const INVESTIGATOR_SIZES = "(max-width: 659px) 100vw, (max-width: 1007px) 375px, 477px";
+const CARD_SIZES = "(max-width: 659px) 49vw, (max-width: 1007px) 197px, 375px";
 
 export default function Darkham() {
     return (
@@ -62,104 +67,104 @@ export default function Darkham() {
             <title>Player Cards · Darkham Horror · Keyboards &amp; Dice</title>
             <main className="darkham-card-image-gallery">
                 <div className="background-image-container">
-                    <img className="background-image" src={darkhamSplash} />
+                    <ResponsiveImage image={darkhamSplash} className="background-image" />
                 </div>
                 <div className="container">
                     <h1>Player Cards</h1>
                     <h2>Investigators</h2>
                     <section className="investigators">
                         <div className="investigators-grid">
-                            <CardImage src={_1} lazy className="landscape" />
-                            <CardImage src={_1a} lazy />
+                            <CardImage image={_1} sizes={INVESTIGATOR_SIZES} />
+                            <CardImage image={_1a} sizes={INVESTIGATOR_SIZES} />
                         </div>
                         <div className="card-grid">
-                            <CardImage src={_7} lazy />
-                            <CardImage src={_8} lazy />
+                            <CardImage image={_7} sizes={CARD_SIZES} />
+                            <CardImage image={_8} sizes={CARD_SIZES} />
                         </div>
                         <div className="investigators-grid">
-                            <CardImage src={_2} lazy />
-                            <CardImage src={_2a} lazy />
+                            <CardImage image={_2} sizes={INVESTIGATOR_SIZES} lazy />
+                            <CardImage image={_2a} sizes={INVESTIGATOR_SIZES} lazy />
                         </div>
                         <div className="card-grid">
-                            <CardImage src={_9} lazy />
-                            <CardImage src={_10} lazy />
+                            <CardImage image={_9} sizes={CARD_SIZES} lazy />
+                            <CardImage image={_10} sizes={CARD_SIZES} lazy />
                         </div>
                         <div className="investigators-grid">
-                            <CardImage src={_3} lazy />
-                            <CardImage src={_3a} lazy />
+                            <CardImage image={_3} sizes={INVESTIGATOR_SIZES} lazy />
+                            <CardImage image={_3a} sizes={INVESTIGATOR_SIZES} lazy />
                         </div>
                         <div className="card-grid">
-                            <CardImage src={_11} lazy />
-                            <CardImage src={_12} lazy />
+                            <CardImage image={_11} sizes={CARD_SIZES} lazy />
+                            <CardImage image={_12} sizes={CARD_SIZES} lazy />
                         </div>
                         <div className="investigators-grid">
-                            <CardImage src={_4} lazy />
-                            <CardImage src={_4a} lazy />
+                            <CardImage image={_4} sizes={INVESTIGATOR_SIZES} lazy />
+                            <CardImage image={_4a} sizes={INVESTIGATOR_SIZES} lazy />
                         </div>
                         <div className="card-grid">
-                            <CardImage src={_13} lazy />
+                            <CardImage image={_13} sizes={CARD_SIZES} lazy />
                         </div>
                         <div className="investigators-grid">
-                            <CardImage src={_5} lazy />
-                            <CardImage src={_5a} lazy />
-                            <CardImage src={_6} lazy />
-                            <CardImage src={_6a} lazy />
+                            <CardImage image={_5} sizes={INVESTIGATOR_SIZES} lazy />
+                            <CardImage image={_5a} sizes={INVESTIGATOR_SIZES} lazy />
+                            <CardImage image={_6} sizes={INVESTIGATOR_SIZES} lazy />
+                            <CardImage image={_6a} sizes={INVESTIGATOR_SIZES} lazy />
                         </div>
                         <div className="card-grid">
-                            <CardImage src={_14} lazy />
-                            <CardImage src={_15} lazy />
+                            <CardImage image={_14} sizes={CARD_SIZES} lazy />
+                            <CardImage image={_15} sizes={CARD_SIZES} lazy />
                         </div>
                     </section>
                     <h2>Guardian</h2>
                     <section className="card-grid">
-                        <CardImage src={_16} lazy />
-                        <CardImage src={_17} lazy />
-                        <CardImage src={_18} lazy />
-                        <CardImage src={_19} lazy />
-                        <CardImage src={_20} lazy />
-                        <CardImage src={_21} lazy />
+                        <CardImage image={_16} sizes={CARD_SIZES} lazy />
+                        <CardImage image={_17} sizes={CARD_SIZES} lazy />
+                        <CardImage image={_18} sizes={CARD_SIZES} lazy />
+                        <CardImage image={_19} sizes={CARD_SIZES} lazy />
+                        <CardImage image={_20} sizes={CARD_SIZES} lazy />
+                        <CardImage image={_21} sizes={CARD_SIZES} lazy />
                     </section>
                     <h2>Seeker</h2>
                     <section className="card-grid">
-                        <CardImage src={_22} lazy />
-                        <CardImage src={_23} lazy />
-                        <CardImage src={_24} lazy />
-                        <CardImage src={_25} lazy />
-                        <CardImage src={_26} lazy />
-                        <CardImage src={_27} lazy />
-                        <CardImage src={_28} lazy />
+                        <CardImage image={_22} sizes={CARD_SIZES} lazy />
+                        <CardImage image={_23} sizes={CARD_SIZES} lazy />
+                        <CardImage image={_24} sizes={CARD_SIZES} lazy />
+                        <CardImage image={_25} sizes={CARD_SIZES} lazy />
+                        <CardImage image={_26} sizes={CARD_SIZES} lazy />
+                        <CardImage image={_27} sizes={CARD_SIZES} lazy />
+                        <CardImage image={_28} sizes={CARD_SIZES} lazy />
                     </section>
                     <h2>Rogue</h2>
                     <section className="card-grid">
-                        <CardImage src={_29} lazy />
-                        <CardImage src={_30} lazy />
-                        <CardImage src={_31} lazy />
-                        <CardImage src={_32} lazy />
-                        <CardImage src={_33} lazy />
+                        <CardImage image={_29} sizes={CARD_SIZES} lazy />
+                        <CardImage image={_30} sizes={CARD_SIZES} lazy />
+                        <CardImage image={_31} sizes={CARD_SIZES} lazy />
+                        <CardImage image={_32} sizes={CARD_SIZES} lazy />
+                        <CardImage image={_33} sizes={CARD_SIZES} lazy />
                     </section>
                     <h2>Mystic</h2>
                     <section className="card-grid">
-                        <CardImage src={_34} lazy />
-                        <CardImage src={_35} lazy />
-                        <CardImage src={_36} lazy />
-                        <CardImage src={_37} lazy />
-                        <CardImage src={_38} lazy />
+                        <CardImage image={_34} sizes={CARD_SIZES} lazy />
+                        <CardImage image={_35} sizes={CARD_SIZES} lazy />
+                        <CardImage image={_36} sizes={CARD_SIZES} lazy />
+                        <CardImage image={_37} sizes={CARD_SIZES} lazy />
+                        <CardImage image={_38} sizes={CARD_SIZES} lazy />
                     </section>
                     <h2>Survivor</h2>
                     <section className="card-grid">
-                        <CardImage src={_39} lazy />
-                        <CardImage src={_40} lazy />
-                        <CardImage src={_41} lazy />
-                        <CardImage src={_42} lazy />
-                        <CardImage src={_43} lazy />
+                        <CardImage image={_39} sizes={CARD_SIZES} lazy />
+                        <CardImage image={_40} sizes={CARD_SIZES} lazy />
+                        <CardImage image={_41} sizes={CARD_SIZES} lazy />
+                        <CardImage image={_42} sizes={CARD_SIZES} lazy />
+                        <CardImage image={_43} sizes={CARD_SIZES} lazy />
                     </section>
                     <h2>Basic Weaknesses</h2>
                     <section className="card-grid">
-                        <CardImage src={_44} lazy />
-                        <CardImage src={_45} lazy />
-                        <CardImage src={_46} lazy />
-                        <CardImage src={_47} lazy />
-                        <CardImage src={_48} lazy />
+                        <CardImage image={_44} sizes={CARD_SIZES} lazy />
+                        <CardImage image={_45} sizes={CARD_SIZES} lazy />
+                        <CardImage image={_46} sizes={CARD_SIZES} lazy />
+                        <CardImage image={_47} sizes={CARD_SIZES} lazy />
+                        <CardImage image={_48} sizes={CARD_SIZES} lazy />
                     </section>
                 </div>
             </main>

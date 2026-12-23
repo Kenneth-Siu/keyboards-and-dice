@@ -13,7 +13,7 @@ import {
 } from "../../../../config.js";
 import cardList from "../../../../shared/cardList.js";
 import CardImage from "../../../components/cardImages/CardImage.jsx";
-import filterBackground from "../../../../../data/filterBackground.jpg";
+import filterBackground from "../../../../../data/filterBackground.jpg?backdrop";
 import WhiteManaSymbol from "../../../../../data/whiteManaSymbol.svg";
 import BlueManaSymbol from "../../../../../data/blueManaSymbol.svg";
 import BlackManaSymbol from "../../../../../data/blackManaSymbol.svg";
@@ -25,8 +25,12 @@ import CommonSetSymbol from "../../../../../data/commonSetSymbol.svg";
 import UncommonSetSymbol from "../../../../../data/uncommonSetSymbol.svg";
 import RareSetSymbol from "../../../../../data/rareSetSymbol.svg";
 import MythicSetSymbol from "../../../../../data/mythicSetSymbol.svg";
-import stcMainSplash from "../../../../../data/stcMainSplash.jpg";
+import stcMainSplash from "../../../../../data/stcMainSplash.jpg?backdrop";
 import "./Rankings.scss";
+import ResponsiveImage from "../../../components/ResponsiveImage.jsx";
+
+const CARD_SIZES = "(max-width: 659px) 49vw, (max-width: 919px) 33vw, (max-width: 1839px) 295px, 14vw";
+const FIRST_SCREEN_CARD_COUNT = 8;
 
 export default function Rankings() {
     const [whiteFilter, setWhiteFilter] = useState(false);
@@ -101,18 +105,19 @@ export default function Rankings() {
         grade: grade,
         cards: filterCards(cardList).filter((card) => card.grade === grade),
     }));
+    const firstScreenCards = grades.flatMap((grade) => grade.cards).slice(0, FIRST_SCREEN_CARD_COUNT);
 
     return (
         <>
             <title>Rankings · Space the Convergence · Keyboards &amp; Dice</title>
             <main className="rankings-page">
                 <div className="background-image-container">
-                    <img className="background-image" src={stcMainSplash} />
+                    <ResponsiveImage image={stcMainSplash} className="background-image" />
                 </div>
                 <div className="container">
                     <h1>Card Power Rankings</h1>
                     <div className="filter-pane">
-                        <img className="background-image" src={filterBackground} />
+                        <ResponsiveImage image={filterBackground} className="background-image" />
                         <div className="color-filters">
                             <button
                                 onClick={() => setWhiteFilter((state) => !state)}
@@ -210,7 +215,12 @@ export default function Rankings() {
                             </h2>
                             <div className="grade-section-content">
                                 {grade.cards.map((card) => (
-                                    <CardImage key={card.cardId} src={card.imageName} lazy />
+                                    <CardImage
+                                        key={card.cardId}
+                                        image={card.image}
+                                        sizes={CARD_SIZES}
+                                        lazy={!firstScreenCards.includes(card)}
+                                    />
                                 ))}
                                 {grade.cards.length === 0 && <p className="no-cards">None</p>}
                             </div>

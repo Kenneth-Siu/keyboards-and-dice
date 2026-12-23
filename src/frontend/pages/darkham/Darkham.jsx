@@ -1,6 +1,6 @@
-import darkhamSplash from "../../../../data/Darkham/darkhamSplash.jpg";
-import downloadsSplash from "../../../../data/Darkham/downloadsSplash.jpg";
-import playerCardsSplash from "../../../../data/Darkham/playerCardsSplash.jpg";
+import darkhamSplash from "../../../../data/Darkham/darkhamSplash.jpg?backdrop";
+import downloadsSplash from "../../../../data/Darkham/downloadsSplash.jpg?backdrop";
+import playerCardsSplash from "../../../../data/Darkham/playerCardsSplash.jpg?backdrop";
 import abdulAlhazredFront from "../../../../data/Darkham/Abdul-Alhazred-Front-Face.jpg";
 import abdulAlhazredBack from "../../../../data/Darkham/Abdul-Alhazred-Back-Face.jpg";
 import theCollector from "../../../../data/Darkham/The-Collector-Front-Face.jpg";
@@ -15,6 +15,12 @@ import boxTop from "../../../../data/Darkham/BoxTop.jpg";
 import boxSide from "../../../../data/Darkham/BoxSide.jpg";
 import "./Darkham.scss";
 import { Link } from "react-router";
+import ResponsiveImage from "../../components/ResponsiveImage.jsx";
+
+const BOX_SIZES = "(max-width: 639px) 65vw, (max-width: 1007px) 418px, 341px";
+const ENCOUNTER_CARD_SIZES = "(max-width: 639px) 31vw, (max-width: 1007px) 197px, 272px";
+const INVESTIGATOR_SIZES = "(max-width: 639px) 48vw, (max-width: 1007px) 309px, 426px";
+const MENTORS_SKULL_SIZES = "(max-width: 639px) 35vw, (max-width: 1007px) 220px, 304px";
 
 export default function Darkham() {
     return (
@@ -22,7 +28,7 @@ export default function Darkham() {
             <title>Darkham Horror · Keyboards &amp; Dice</title>
             <main className="darkham-page">
                 <section className="overview">
-                    <img className="background-image" src={darkhamSplash} />
+                    <ResponsiveImage image={darkhamSplash} className="background-image" />
                     <div className="container">
                         <h1>The Evil Within</h1>
                         <div className="box-div">
@@ -36,9 +42,9 @@ export default function Darkham() {
                             </div>
                             <div className="box-canvas">
                                 <div className="box-elements">
-                                    <img src={boxCover} className="box-cover" />
-                                    <img src={boxTop} className="box-top" />
-                                    <img src={boxSide} className="box-side" />
+                                    <ResponsiveImage image={boxCover} sizes={BOX_SIZES} className="box-cover" />
+                                    <ResponsiveImage image={boxTop} sizes={BOX_SIZES} className="box-top" />
+                                    <ResponsiveImage image={boxSide} className="box-side" />
                                 </div>
                             </div>
                         </div>
@@ -56,7 +62,7 @@ export default function Darkham() {
                     </div>
                 </section>
                 <section className="downloads">
-                    <img className="background-image" src={downloadsSplash} />
+                    <ResponsiveImage image={downloadsSplash} lazy className="background-image" />
                     <div className="container">
                         <h1>Campaign Expansion</h1>
                         <p>
@@ -65,12 +71,42 @@ export default function Darkham() {
                             you... or perhaps it's just all in your mind?
                         </p>
                         <div className="canvas encounters">
-                            <img src={collected2} className="card collected-2" />
-                            <img src={collected1} className="card collected-1" />
-                            <img src={collected0} className="card collected-0" />
-                            <img src={theCollector} className="card the-collector" />
-                            <img src={pressuresOfTheDark} className="card pressures-of-the-dark" />
-                            <img src={dangersInTheDark} className="card dangers-in-the-dark" />
+                            <ResponsiveImage
+                                image={collected2}
+                                sizes={ENCOUNTER_CARD_SIZES}
+                                lazy
+                                className="card collected-2"
+                            />
+                            <ResponsiveImage
+                                image={collected1}
+                                sizes={ENCOUNTER_CARD_SIZES}
+                                lazy
+                                className="card collected-1"
+                            />
+                            <ResponsiveImage
+                                image={collected0}
+                                sizes={ENCOUNTER_CARD_SIZES}
+                                lazy
+                                className="card collected-0"
+                            />
+                            <ResponsiveImage
+                                image={theCollector}
+                                sizes={ENCOUNTER_CARD_SIZES}
+                                lazy
+                                className="card the-collector"
+                            />
+                            <ResponsiveImage
+                                image={pressuresOfTheDark}
+                                sizes={ENCOUNTER_CARD_SIZES}
+                                lazy
+                                className="card pressures-of-the-dark"
+                            />
+                            <ResponsiveImage
+                                image={dangersInTheDark}
+                                sizes={ENCOUNTER_CARD_SIZES}
+                                lazy
+                                className="card dangers-in-the-dark"
+                            />
                         </div>
                         <p>
                             While delving into the dungeons, you will be fighting against the encroaching darkness with
@@ -85,7 +121,7 @@ export default function Darkham() {
                     </div>
                 </section>
                 <section className="player-cards">
-                    <img className="background-image" src={playerCardsSplash} />
+                    <ResponsiveImage image={playerCardsSplash} lazy className="background-image" />
                     <div className="container">
                         <h1>Investigator Expansion</h1>
                         <p>
@@ -96,9 +132,24 @@ export default function Darkham() {
                             of the same coin.
                         </p>
                         <div className="canvas player-cards">
-                            <img src={abdulAlhazredBack} className="card landscape abdul-alhazred-back" />
-                            <img src={mentorsSkull} className="card mentors-skull" />
-                            <img src={abdulAlhazredFront} className="card landscape abdul-alhazred" />
+                            <ResponsiveImage
+                                image={abdulAlhazredBack}
+                                sizes={INVESTIGATOR_SIZES}
+                                lazy
+                                className="card landscape abdul-alhazred-back"
+                            />
+                            <ResponsiveImage
+                                image={mentorsSkull}
+                                sizes={MENTORS_SKULL_SIZES}
+                                lazy
+                                className="card mentors-skull"
+                            />
+                            <ResponsiveImage
+                                image={abdulAlhazredFront}
+                                sizes={INVESTIGATOR_SIZES}
+                                lazy
+                                className="card landscape abdul-alhazred"
+                            />
                         </div>
                         <p>
                             Abdul Alhazred, the author of the original Necronomicon, is one of the five new

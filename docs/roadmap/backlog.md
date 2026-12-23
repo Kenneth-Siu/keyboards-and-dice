@@ -37,4 +37,4 @@ Features, known bugs and small jobs that don't belong to a milestone yet. Add ea
 ## Questions
 
 - **Make every address on the bare domain work?** GoDaddy sends `keyboardsanddice.com` to `www.keyboardsanddice.com`, but answers any other address there, such as `keyboardsanddice.com/stc`, with a 404. GitHub can redirect the bare domain instead, which should cover every address. [The domain step](x-m01-back-online/x-04-move-the-domain.md) says how, in its advice for when "Enforce HTTPS" is unavailable.
-- **Show the token cards?** `data/cardImages/` has pictures of 12 cards the gallery doesn't show, such as `Soldier.jpg` and `Mech.jpg`. They look like tokens, which cards in the set may make.
+- **Show the token cards?** `data/cardImages/tokens/` has pictures of 12 token cards the gallery doesn't show, such as `Soldier.jpg` and `Mech.jpg`.

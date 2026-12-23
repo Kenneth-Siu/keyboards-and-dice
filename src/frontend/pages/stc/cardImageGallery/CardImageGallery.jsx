@@ -1,7 +1,7 @@
 import { useState } from "react";
 import cardList from "../../../../shared/cardList.js";
-import stcMainSplash from "../../../../../data/stcMainSplash.jpg";
-import filterBackground from "../../../../../data/filterBackground.jpg";
+import stcMainSplash from "../../../../../data/stcMainSplash.jpg?backdrop";
+import filterBackground from "../../../../../data/filterBackground.jpg?backdrop";
 import WhiteManaSymbol from "../../../../../data/whiteManaSymbol.svg";
 import BlueManaSymbol from "../../../../../data/blueManaSymbol.svg";
 import BlackManaSymbol from "../../../../../data/blackManaSymbol.svg";
@@ -26,6 +26,10 @@ import {
     UNCOMMON_RARITY,
     WHITE_COLOR,
 } from "../../../../config.js";
+import ResponsiveImage from "../../../components/ResponsiveImage.jsx";
+
+const CARD_SIZES = "(max-width: 659px) 49vw, (max-width: 919px) 33vw, 242px";
+const FIRST_SCREEN_CARD_COUNT = 8;
 
 export default function CardImageGallery() {
     const [whiteFilter, setWhiteFilter] = useState(false);
@@ -101,18 +105,23 @@ export default function CardImageGallery() {
             <title>Card Image Gallery · Space the Convergence · Keyboards &amp; Dice</title>
             <main className="card-image-gallery-page">
                 <div className="background-image-container">
-                    <img className="background-image" src={stcMainSplash} />
+                    <ResponsiveImage image={stcMainSplash} className="background-image" />
                 </div>
                 <div className="container">
                     <h1>Card Image Gallery</h1>
                     <p className="num-of-cards">{cardList.length} cards</p>
                     <div className="card-grid">
-                        {filterCards(cardList).map((card) => (
-                            <CardImage src={card.imageName} key={card.cardId} lazy />
+                        {filterCards(cardList).map((card, index) => (
+                            <CardImage
+                                key={card.cardId}
+                                image={card.image}
+                                sizes={CARD_SIZES}
+                                lazy={index >= FIRST_SCREEN_CARD_COUNT}
+                            />
                         ))}
                     </div>
                     <div className="filter-pane">
-                        <img className="background-image" src={filterBackground} />
+                        <ResponsiveImage image={filterBackground} className="background-image" />
                         <div className="color-filters">
                             <button
                                 onClick={() => setWhiteFilter((state) => !state)}

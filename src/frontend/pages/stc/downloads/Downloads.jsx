@@ -1,6 +1,7 @@
 import "./Downloads.scss";
-import stcMainSplash from "../../../../../data/stcMainSplash.jpg";
+import stcMainSplash from "../../../../../data/stcMainSplash.jpg?backdrop";
 import { Link } from "react-router";
+import ResponsiveImage from "../../../components/ResponsiveImage.jsx";
 
 export default function Downloads() {
     return (
@@ -8,7 +9,7 @@ export default function Downloads() {
             <title>Downloads · Space the Convergence · Keyboards &amp; Dice</title>
             <main className="downloads-page">
                 <div className="background-image-container">
-                    <img className="background-image" src={stcMainSplash} />
+                    <ResponsiveImage image={stcMainSplash} className="background-image" />
                 </div>
                 <div className="content">
                     <section>

@@ -1,6 +1,7 @@
 import "./Downloads.scss";
-import darkhamSplash from "../../../../../data/Darkham/darkhamSplash.jpg";
+import darkhamSplash from "../../../../../data/Darkham/darkhamSplash.jpg?backdrop";
 import { Link } from "react-router";
+import ResponsiveImage from "../../../components/ResponsiveImage.jsx";
 
 export default function Downloads() {
     return (
@@ -8,7 +9,7 @@ export default function Downloads() {
             <title>Downloads · Darkham Horror · Keyboards &amp; Dice</title>
             <main className="darkham-downloads-page">
                 <div className="background-image-container">
-                    <img className="background-image" src={darkhamSplash} />
+                    <ResponsiveImage image={darkhamSplash} className="background-image" />
                 </div>
                 <div className="content">
                     <section>

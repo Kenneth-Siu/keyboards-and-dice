@@ -1,9 +1,12 @@
+@use "../../../components/mixins.scss";
+
 .print-and-play-page {
     -webkit-print-color-adjust: exact !important;
     line-height: 0;
     background-color: black;
 
-    .card-image {
+    img {
+        @include mixins.card-image-corners;
         width: 62mm;
     }
 }
