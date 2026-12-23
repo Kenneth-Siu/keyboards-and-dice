@@ -35,8 +35,8 @@ This will happen on the very next steps of M1.
 **Found while deciding:**
 - Roadmap rules — a step is finished only when every criterion is checked, and the rename is a small follow-up — docs/roadmap/CLAUDE.md:17
 - `/vibe` — picks the first file, stops for an unfinished earlier step, and stops when there's nothing to build — .claude/skills/vibe/SKILL.md:20, :29, :35
-- Deploy step — two **After merging** criteria — docs/roadmap/m01-back-online/x-03-deploy-to-github-pages.md:7, :12
-- Domain step — five **After merging** criteria, and a last by-hand job that can take a day to become possible — docs/roadmap/m01-back-online/04-move-the-domain.md:7-16
+- Deploy step — two **After merging** criteria — docs/roadmap/x-m01-back-online/x-03-deploy-to-github-pages.md:7, :12
+- Domain step — five **After merging** criteria, and a last by-hand job that can take a day to become possible — docs/roadmap/x-m01-back-online/x-04-move-the-domain.md:7-16
 - Past decision — finding 9 proposed keeping the name so "the next session sees that the live check is still owed". It was auto-accepted, so it shows intent but isn't the user's own call — .claude/decision-maker/archive/2026-12-22-claude-m01-claude-setup.md, entry 9
 - How the user works — cloud work is hands-off and ends as a pull request — .claude/workflow.md, "In a cloud session: hands-off"
 - Checked with nothing relevant: `principles.md` and `context.md` (both empty), changelog, PR 1 (placeholder description, no comments)
@@ -116,7 +116,7 @@ This differs from the suggested fix in two ways:
 - Colours — text colours are white and pale tints — src/frontend/components/colors.scss
 - Rankings page — one text colour is white at 20% strength, a likely contrast failure — src/frontend/pages/stc/rankings/Rankings.scss:111
 - Focus styles — only the filter buttons on the gallery and rankings pages set their own, a blue border in place of the browser's outline — src/frontend/pages/stc/cardImageGallery/CardImageGallery.scss:110, src/frontend/pages/stc/rankings/Rankings.scss:79
-- Static site step — visible differences are fixed, or listed in the pull request with a reason — docs/roadmap/m01-back-online/x-02-static-site.md:18
+- Static site step — visible differences are fixed, or listed in the pull request with a reason — docs/roadmap/x-m01-back-online/x-02-static-site.md:18
 - Checked with nothing relevant: `principles.md` and `context.md` (both empty), PR 1. The archive has nothing on contrast
 
 **Agent confidence:** 76 — the limit follows from what the owner decided. I didn't measure contrast on any page. If a page needs more than a small change, or the owner puts the exact current look above AA contrast, the contrast criterion itself would need to be loosened.

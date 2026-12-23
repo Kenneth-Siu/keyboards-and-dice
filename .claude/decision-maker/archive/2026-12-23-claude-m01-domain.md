@@ -24,7 +24,7 @@ It only matters if HTTPS gets stuck, but that's when the owner most needs clear 
 
 **Proposed:** Put the full instructions in the step, and have the backlog question link to them.
 
-In `04-move-the-domain.md`, replace the "If 'Enforce HTTPS' is still unavailable" bullet with this. It includes the change from finding 6.
+In `x-04-move-the-domain.md`, replace the "If 'Enforce HTTPS' is still unavailable" bullet with this. It includes the change from finding 6.
 
 > - **If "Enforce HTTPS" is still unavailable a day after job 3,** try these in order:
 >   1. Verify the domain first, as the last bullet here says. The next job briefly leaves the address without an owner on GitHub Pages.
@@ -33,14 +33,14 @@ In `04-move-the-domain.md`, replace the "If 'Enforce HTTPS' is still unavailable
 
 In `backlog.md`, shorten the question to this:
 
-> - **Make every address on the bare domain work?** GoDaddy sends `keyboardsanddice.com` to `www.keyboardsanddice.com`, but answers any other address there, such as `keyboardsanddice.com/stc`, with a 404. GitHub can redirect the bare domain instead, which should cover every address. [The domain step](m01-back-online/04-move-the-domain.md) says how, in its advice for when "Enforce HTTPS" is unavailable. Unless that advice calls for it sooner, wait until the step is finished.
+> - **Make every address on the bare domain work?** GoDaddy sends `keyboardsanddice.com` to `www.keyboardsanddice.com`, but answers any other address there, such as `keyboardsanddice.com/stc`, with a 404. GitHub can redirect the bare domain instead, which should cover every address. [The domain step](x-m01-back-online/x-04-move-the-domain.md) says how, in its advice for when "Enforce HTTPS" is unavailable. Unless that advice calls for it sooner, wait until the step is finished.
 
 The owner would then have one set of instructions to follow while stuck. If nothing gets stuck, the bare domain stays as it is and the question waits in the backlog.
 
 **Why:** The roadmap rules say a job only the owner can do goes in the step it belongs to, saying "exactly what to do and when". The docs rules say each fact has one home. The step is the better home because finished steps are kept, while backlog items get removed. Rewording only the backlog would fix the contradiction, but the step would still depend on text that's meant to disappear.
 
 **Found while deciding:**
-- The step, read 2026-12-23 — job 3 says to leave other records and the forwarding alone, and the fallback points to the backlog — `docs/roadmap/m01-back-online/04-move-the-domain.md:17` and `:27`
+- The step, read 2026-12-23 — job 3 says to leave other records and the forwarding alone, and the fallback points to the backlog — `docs/roadmap/x-m01-back-online/x-04-move-the-domain.md:17` and `:27`
 - The backlog — the instructions wait until the domain step "is finished" — `docs/roadmap/backlog.md:38`
 - Roadmap rules — a step is finished only when every criterion and by-hand job is checked. Planned or fixed backlog items are removed. Owner jobs go in their step, with exactly what to do and when — `docs/roadmap/CLAUDE.md`, "Marking work done" and "Splitting a step"
 - Docs rules — give each rule or fact one home and link to it — `.claude/skills/docs-writing/SKILL.md`, "Say each thing once"
@@ -80,7 +80,7 @@ The owner would then have one set of instructions to follow while stuck. If noth
    ```markdown
    # 2026-12-23: The bare domain stays as it is
 
-   [The domain step](../m01-back-online/04-move-the-domain.md) left open whether the setup of `keyboardsanddice.com`, without `www`, needs to change. It doesn't: GoDaddy already sends it to `www.keyboardsanddice.com`, over both `http://` and `https://`. This was decided without asking the owner.
+   [The domain step](../x-m01-back-online/x-04-move-the-domain.md) left open whether the setup of `keyboardsanddice.com`, without `www`, needs to change. It doesn't: GoDaddy already sends it to `www.keyboardsanddice.com`, over both `http://` and `https://`. This was decided without asking the owner.
 
    Only the front page is sent on. Any other address there, such as `keyboardsanddice.com/stc`, gives a 404. The [backlog](../backlog.md) asks the owner whether to fix that.
    ```
@@ -94,7 +94,7 @@ The owner would then have one set of instructions to follow while stuck. If noth
 - `vibe` skill — a recommendation taken without asking goes in both the step and the changelog entry, so the user can find it — `.claude/skills/vibe/SKILL.md:54-56`
 - Deploy step's changelog entry, 2026-12-23 — has a part for a choice "settled by taking the step's recommendation, without asking the owner". That one did answer a marked open question, so the match isn't exact — `docs/roadmap/changelog/2026-12-23-deploy-to-github-pages.md`
 - Static site step's changelog entry, 2026-12-23 — also lists choices made without asking the owner, and those weren't all marked open questions — `docs/roadmap/changelog/2026-12-23-static-site-build.md`
-- The domain step in its first version, 2026-12-22 — already required the bare domain to send people to `www`, with no "Open questions" heading and no recommendation — commit 820148d, `docs/roadmap/m01-back-online/04-move-the-domain.md`
+- The domain step in its first version, 2026-12-22 — already required the bare domain to send people to `www`, with no "Open questions" heading and no recommendation — commit 820148d, `docs/roadmap/x-m01-back-online/x-04-move-the-domain.md`
 - Docs reviewer's rules — a step may repeat what the changelog says — `.claude/agents/docs-reviewer.md:80`
 - Live check, 2026-12-23 — the bare domain redirects to `www` over `http://` and `https://`, and `https://keyboardsanddice.com/stc` gives a 404, as the step says
 - Checked with nothing relevant: `principles.md` (no rules yet), `context.md`, the archive (every past call is `auto-accepted`, so none shows how the user decides). The branch has no PR yet.
@@ -123,7 +123,7 @@ The owner would then have one set of instructions to follow while stuck. If noth
 
 **Proposed:** Keep the new address, as the step requires, and add a short clause:
 
-> The site's address is `https://www.keyboardsanddice.com/`, once [the domain step](docs/roadmap/m01-back-online/04-move-the-domain.md) is finished.
+> The site's address is `https://www.keyboardsanddice.com/`, once [the domain step](docs/roadmap/x-m01-back-online/x-04-move-the-domain.md) is finished.
 
 When the step is renamed with `x-`, cut everything after the address. A session reading `CLAUDE.md` during the move would then know the address may not work yet, and where to look.
 
@@ -132,8 +132,8 @@ Finding 5 edits another line in the same file, so make both edits together.
 **Why:** The docs rules cover this directly: when a doc describes a temporary state, link the step that ends it. Their example is this very move. They also say a wrong instruction is worse than a missing one, because the reader trusts it. The clause adds almost no work later. The step can't be marked finished in this change anyway, because it has "After merging" criteria. The small follow-up that renames it must already search for the old name and fix every link.
 
 **Found while deciding:**
-- Domain step — the root `CLAUDE.md` gives the new address, which the proposed wording still does — `docs/roadmap/m01-back-online/04-move-the-domain.md:8`
-- Domain step — the merge is job 2 and the DNS change is job 3, and the site may not be visible at either address for a while — `docs/roadmap/m01-back-online/04-move-the-domain.md`, "By hand" and "Additional information"
+- Domain step — the root `CLAUDE.md` gives the new address, which the proposed wording still does — `docs/roadmap/x-m01-back-online/x-04-move-the-domain.md:8`
+- Domain step — the merge is job 2 and the DNS change is job 3, and the site may not be visible at either address for a while — `docs/roadmap/x-m01-back-online/x-04-move-the-domain.md`, "By hand" and "Additional information"
 - `docs-writing` skill, "Keep it true" — link the step that ends a temporary state, then fix the link and usually the line when that step is finished — `.claude/skills/docs-writing/SKILL.md`
 - Roadmap rules — a step with "After merging" criteria keeps its name until they're checked, and a rename means fixing every link to it — `docs/roadmap/CLAUDE.md`, "Marking work done"
 - Live check, 2026-12-23 — `https://www.keyboardsanddice.com/` answers 503 with Heroku's error page, and the temporary address works
@@ -171,7 +171,7 @@ Finding 5 edits another line in the same file, so make both edits together.
 2. Keep `SITE_PATH: /` in the workflow.
 3. Add this under "Small jobs" in `docs/roadmap/backlog.md`:
 
-   > - **Remove the setting for the site's path,** once [the domain step](m01-back-online/04-move-the-domain.md) is finished. Only the temporary address needed the site to work from a folder such as `/keyboards-and-dice/`. That covers `SITE_PATH` in the workflow and the root `CLAUDE.md`, `sitePath.js` and its test, `movePagesToTopFolder` in `react-router.config.js`, and the second build in `src/build.test.js`.
+   > - **Remove the setting for the site's path,** once [the domain step](x-m01-back-online/x-04-move-the-domain.md) is finished. Only the temporary address needed the site to work from a folder such as `/keyboards-and-dice/`. That covers `SITE_PATH` in the workflow and the root `CLAUDE.md`, `sitePath.js` and its test, `movePagesToTopFolder` in `react-router.config.js`, and the second build in `src/build.test.js`.
 
 The site would build and publish exactly as this change already makes it. Finding 4 edits the same `CLAUDE.md`, so make both edits together.
 
@@ -181,9 +181,9 @@ The site would build and publish exactly as this change already makes it. Findin
 - After that, it's code with no current use, which the `code-design` skill's `yagni` rule argues against keeping. The backlog is where this repo keeps small clean-ups like this one.
 
 **Found while deciding:**
-- Domain step — the variable the workflow sets is `/` — `docs/roadmap/m01-back-online/04-move-the-domain.md:7`
-- Static site step — one setting must work for `/` and `/keyboards-and-dice/`, because the deploy step needs both — `docs/roadmap/m01-back-online/x-02-static-site.md`, "The pages"
-- Deploy step and its changelog entry, 2026-12-23 — the folder form came first so the site could be checked online, and the domain step changes "that one setting" — `docs/roadmap/m01-back-online/x-03-deploy-to-github-pages.md`, `docs/roadmap/changelog/2026-12-23-deploy-to-github-pages.md`
+- Domain step — the variable the workflow sets is `/` — `docs/roadmap/x-m01-back-online/x-04-move-the-domain.md:7`
+- Static site step — one setting must work for `/` and `/keyboards-and-dice/`, because the deploy step needs both — `docs/roadmap/x-m01-back-online/x-02-static-site.md`, "The pages"
+- Deploy step and its changelog entry, 2026-12-23 — the folder form came first so the site could be checked online, and the domain step changes "that one setting" — `docs/roadmap/x-m01-back-online/x-03-deploy-to-github-pages.md`, `docs/roadmap/changelog/2026-12-23-deploy-to-github-pages.md`
 - The code — an unset or empty value already means `/`, so the workflow setting has no effect now — `sitePath.js:1`
 - The tests — build the whole site once for each form — `src/build.test.js:15-18`
 - `code-design` skill, `yagni` — build only what the current requirement needs — `.claude/skills/code-design/SKILL.md`
@@ -224,7 +224,7 @@ The fallback in finding 1 then starts with verifying. The owner can do the four 
 **Found while deciding:**
 - GitHub's docs on managing a custom domain, read 2026-12-23 — recommends verifying before adding the domain to the repo. Separately, says to add the domain on GitHub before changing DNS — https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site
 - GitHub's docs on verifying — takeovers can happen when a change unlinks the domain while DNS still points at GitHub and it isn't verified. Verifying covers `www` too, needs a TXT record, can take up to 24 hours, and the record must stay — https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages
-- The step — job 1's order is there to prevent a takeover, the fallback uses Remove, and the last note says "at any time" — `docs/roadmap/m01-back-online/04-move-the-domain.md:15`, `:27`, `:28`
+- The step — job 1's order is there to prevent a takeover, the fallback uses Remove, and the last note says "at any time" — `docs/roadmap/x-m01-back-online/x-04-move-the-domain.md:15`, `:27`, `:28`
 - Roadmap rules — by-hand jobs must all be checked before a step is finished — `docs/roadmap/CLAUDE.md`, "Marking work done"
 - Live check, 2026-12-23 — `www` still points at Heroku and answers 503, so the site is down at its real address today
 - Checked with nothing relevant: principles (no rules yet), context, archive, changelog, earlier PRs. This branch has no PR.

@@ -29,7 +29,7 @@ A missing file among those would still be caught. Every lazy image is imported i
 - Built site in `build/client`, 23 December 2026 — I counted the image addresses in the HTML against the image files, which gave the figures above.
 - Trial in a copy outside the repo, 23 December 2026 — I deleted one lazy gallery image, `SunnyLebeau (Back).jpg`. The build failed and named the missing file.
 - Lazy images — the component gives the picture to a lazy-loading package — `src/frontend/components/cardImages/CardImage.jsx:7`
-- Static site step — asks to check that card images with spaces, accents and apostrophes load from the built site. It doesn't ask for an automatic test — `docs/roadmap/m01-back-online/x-02-static-site.md:51`
+- Static site step — asks to check that card images with spaces, accents and apostrophes load from the built site. It doesn't ask for an automatic test — `docs/roadmap/x-m01-back-online/x-02-static-site.md:51`
 - Test guide — a reader should understand a test's purpose from its description alone — `.claude/skills/test-writing/SKILL.md`, "Reliability and style"
 - Checked with nothing relevant: principles and context (both empty), archive, backlog, PR 1. This branch has no PR yet.
 
@@ -79,7 +79,7 @@ The site's code stays the same.
 
 **Found while deciding:**
 - Trial in a copy outside the repo, 23 December 2026 — the test passed on the current code. It failed when the function returned nothing, when the pick could go past the end of the list, and when the page never asked for a quote.
-- Static site step — the quote is picked in the browser after loading and left out of the screenshots, and `lodash` was used only for it — `docs/roadmap/m01-back-online/x-02-static-site.md:47` and `:50`
+- Static site step — the quote is picked in the browser after loading and left out of the screenshots, and `lodash` was used only for it — `docs/roadmap/x-m01-back-online/x-02-static-site.md:47` and `:50`
 - Test guide — what to test, which level to use, and where stand-ins are allowed — `.claude/skills/test-writing/SKILL.md`, steps 2b, 2c and 3
 - The code — `src/frontend/pages/stc/home/karnFlavorTexts.js:21`, `src/frontend/pages/stc/home/Home.jsx:16`
 - Checked with nothing relevant: principles and context (both empty), archive, backlog, git history, PR 1. This branch has no PR yet.
@@ -125,7 +125,7 @@ export const SITE_PATH = sitePath.endsWith("/") ? sitePath : `${sitePath}/`;
 
 **Found while deciding:**
 - Test builds in a scratch copy, 2026-12-23 — without the slash, the build succeeds but styles, scripts, icons and the download get wrong addresses. With the proposed fix, the published files are identical to the `/keyboards-and-dice/` build. These ran on Node 22, not the pinned Node 26 — `sitePath.js:1`, `src/root.jsx:6`, `src/frontend/pages/stc/downloads/Downloads.jsx:25`
-- Static site step — one setting must give working links, images and icons at `/` or `/keyboards-and-dice/` — `docs/roadmap/m01-back-online/x-02-static-site.md`, "The pages"
+- Static site step — one setting must give working links, images and icons at `/` or `/keyboards-and-dice/` — `docs/roadmap/x-m01-back-online/x-02-static-site.md`, "The pages"
 - Changelog, 2026-12-23 — the setting is an environment variable so that a workflow can set it — `docs/roadmap/changelog/2026-12-23-static-site-build.md:12`
 - GitHub's `configure-pages` action — gives `/my-repo` or an empty value as examples of its path output — https://github.com/actions/configure-pages/blob/main/action.yml
 - `code-design` skill, `pull-complexity-down` — a module should pick a default or handle a failure case itself when it can — `.claude/skills/code-design/SKILL.md`
@@ -193,7 +193,7 @@ export const SITE_PATH = sitePath.endsWith("/") ? sitePath : `${sitePath}/`;
 **Found while deciding:**
 - `code-clarity` skill — write the test rather than the comment, and delete when in doubt — `.claude/skills/code-clarity/SKILL.md:94-97`
 - Root `CLAUDE.md` — a page reads `?players=2` after it loads, because the built file can't hold it — `CLAUDE.md:25`
-- Static site step — the file holds four players, and the page applies the number after it loads — `docs/roadmap/m01-back-online/x-02-static-site.md:15`
+- Static site step — the file holds four players, and the page applies the number after it loads — `docs/roadmap/x-m01-back-online/x-02-static-site.md:15`
 - Test in a copy outside the repo, 2026-12-23 — reading the address while drawing passes lint and every existing page test — `src/pages.test.jsx:54-62`
 - Checked with nothing relevant: `principles.md`, `context.md`, the archive, the GitHub API (no PR for this branch)
 
@@ -236,7 +236,7 @@ If the user finds the test too much for one line, the fallback is part 1 alone, 
 **Found while deciding:**
 - Trial in a copy outside the repo, 23 December 2026 — the page tests gave the same results without the stand-in. They also passed with `<ScrollToTop />` deleted. The proposed test passed on the current code. It failed with the line deleted, and also when scrolling happened only on the first load. It took about 25 lines.
 - Git history, commit `eaf1253`, 12 June 2025 — the owner added `ScrollToTop`, with the message "Not the ideal fix to the scrolling issue". So they wanted the behaviour but weren't happy with how it was done — https://github.com/Kenneth-Siu/keyboards-and-dice/commit/eaf12537a43b758f744efca7b554a81f27337068
-- Static site step — each page has to work the same as before — `docs/roadmap/m01-back-online/x-02-static-site.md:18`
+- Static site step — each page has to work the same as before — `docs/roadmap/x-m01-back-online/x-02-static-site.md:18`
 - Test guide — when to check by eye, and when checking a call is right — `.claude/skills/test-writing/SKILL.md:66` and `:87`
 - React Router's testing docs, read 23 December 2026 — what `createRoutesStub` is for and its limits — https://reactrouter.com/start/framework/testing
 - The code — `src/root.jsx:25`, `src/pages.test.jsx:12`, `src/frontend/components/ScrollToTop.js:8`
@@ -279,7 +279,7 @@ The site doesn't change. The tests would fail if either page went back to workin
 **Found while deciding:**
 - `code-clarity` skill — a constraint with no test gets a test, not a comment — `.claude/skills/code-clarity/SKILL.md:97`
 - `test-writing` skill — only cases a browser alone could catch are left to the eye; page tests stay few; randomness may be replaced in a test — `.claude/skills/test-writing/SKILL.md:61`, `:66`, `:100`
-- Static site step — the built file holds four players, the page applies the number after loading, no page shows console errors, and the quote is picked after loading so it doesn't differ from the HTML — `docs/roadmap/m01-back-online/x-02-static-site.md:15`, `:19`, `:47`
+- Static site step — the built file holds four players, the page applies the number after loading, no page shows console errors, and the quote is picked after loading so it doesn't differ from the HTML — `docs/roadmap/x-m01-back-online/x-02-static-site.md:15`, `:19`, `:47`
 - React docs — treat mismatches as bugs and fix them; `onRecoverableError` is called when React recovers from an error by itself — https://react.dev/reference/react-dom/client/hydrateRoot
 - Tests in a copy outside the repo, 2026-12-23, on Node 22 rather than the pinned Node 26 — the players test behaved as described above. A plain quote test passed on today's code and missed the broken version once in seven runs, because both drawings can pick the same quote. My version with `Math.random` set caught the broken page, but its check for one particular quote failed on today's code, because the first drawing never picks a quote. Set the two values as in step 3, and run it on both versions
 - Checked with nothing relevant: `principles.md`, `context.md`, the archive, the GitHub API (no PR for this branch)
@@ -311,7 +311,7 @@ The site doesn't change. The tests would fail if either page went back to workin
 **Why:** The step says icons must work at both paths, and the same change already fixed the web manifest this way. It's a tiny edit, and it saves the next reader from wondering whether this file was missed. Removing the file is a separate choice about dropping old browsers that nobody has asked for. The step says visitors see no difference, so removal doesn't belong here.
 
 **Found while deciding:**
-- Static site step — links, images and icons must work at either path, and visitors see no difference — `docs/roadmap/m01-back-online/x-02-static-site.md`, summary and "The pages"
+- Static site step — links, images and icons must work at either path, and visitors see no difference — `docs/roadmap/x-m01-back-online/x-02-static-site.md`, summary and "The pages"
 - The diff — both icon addresses in the web manifest were made relative — `public/site.webmanifest:6`
 - The file itself — still uses an address starting with `/` — `public/browserconfig.xml:5`
 - Microsoft's reference for this file — relative addresses are read from the file's own folder. Without a tag in the page, IE11 looks for the file only at the top of the server. It also says full addresses give the best results, but a full address would have to change when the domain moves — https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/platform-apis/dn320426(v=vs.85)
@@ -349,7 +349,7 @@ The layouts already share the parts that matter, `MainNavBar` and `SubNavBar`. W
 
 **Found while deciding:**
 - Comment rule: "No tool already stops the bug". If a wrong edit fails a check, drop the comment — `.claude/skills/code-clarity/SKILL.md:97`
-- Static site step: the Page Not Found page shows the main menu with nothing highlighted, at every address — `docs/roadmap/m01-back-online/x-02-static-site.md:17`
+- Static site step: the Page Not Found page shows the main menu with nothing highlighted, at every address — `docs/roadmap/x-m01-back-online/x-02-static-site.md:17`
 - Past decision on that page: main menu only, everywhere. It was accepted without the user looking, so it doesn't show their preference — `.claude/decision-maker/archive/2026-12-22-claude-m01-claude-setup.md`, entry 7
 - Tests: one covers three wrong addresses, another covers the highlight in each section — `src/pages.test.jsx`, "shows the same Page Not Found page at…" and "highlights the section … is in"
 - My trial on 2026-12-23: with `NavLink` back, the tests for `/stc/nope` and `/about/nope` failed, because "Space the Convergence" and "About" were highlighted
@@ -385,7 +385,7 @@ The layouts already share the parts that matter, `MainNavBar` and `SubNavBar`. W
 - The config and its only user — `react-router.config.js:8`, `src/build.test.js:25`
 - `code-clarity` skill, "A comment must name the bug it stops" and "Disqualifiers" — no comments on what a value is for or who uses it — `.claude/skills/code-clarity/SKILL.md`
 - `react-router build --help`, run in a scratch copy of the repo — no option sets the output folder
-- Deploy step — already says the files to publish are in `build/client` after `npm run build` — `docs/roadmap/m01-back-online/x-03-deploy-to-github-pages.md`, "Additional information"
+- Deploy step — already says the files to publish are in `build/client` after `npm run build` — `docs/roadmap/x-m01-back-online/x-03-deploy-to-github-pages.md`, "Additional information"
 - Archive, entry 37 — an earlier run chose a clearer name over a comment for a hard-to-read pattern. The call was auto-accepted, so it only shows what was proposed — `.claude/decision-maker/archive/2026-12-22-claude-m01-claude-setup-2.md`, entry 37
 - Checked with nothing relevant: `principles.md` and `context.md` (both empty), the static site step, changelog. The branch has no PR yet.
 
@@ -416,8 +416,8 @@ The layouts already share the parts that matter, `MainNavBar` and `SubNavBar`. W
 **Why:** The last build isn't a pure repeat. It's the only check that runs the real `npm run build` command with its normal output folder, which is what the deploy step will publish from. The tests start the build tool directly and write to other folders. So a mistake in the command or the folder would show up here and not in the tests. The step also asks for "Checks" to give the build command alongside format, lint and test. Saving about 5 seconds isn't worth losing that.
 
 **Found while deciding:**
-- Static site step — there are commands to format, lint, test and build, and "Checks" gives them — `docs/roadmap/m01-back-online/x-02-static-site.md`, "The checks"
-- Deploy step — a push runs every check, then builds and publishes. The files come from `build/client` after `npm run build` — `docs/roadmap/m01-back-online/x-03-deploy-to-github-pages.md`
+- Static site step — there are commands to format, lint, test and build, and "Checks" gives them — `docs/roadmap/x-m01-back-online/x-02-static-site.md`, "The checks"
+- Deploy step — a push runs every check, then builds and publishes. The files come from `build/client` after `npm run build` — `docs/roadmap/x-m01-back-online/x-03-deploy-to-github-pages.md`
 - Lighter images step — the original images stay in the repo, and a command makes the smaller ones — `docs/roadmap/m02-up-to-date/01-lighter-images.md`
 - The tests — start the build tool directly, with their own output folders, and delete them afterwards — `src/build.test.js:18-30`
 - Timings from a scratch copy, 2026-12-23 — one build 4.5 to 5.2 seconds, all tests about 15 seconds. These ran on Node 22, not the pinned Node 26.
@@ -493,7 +493,7 @@ If finding 13's tests aren't added, put a short reason after `--` on each except
 **Why:** The step asks for both versions to be pinned. `CLAUDE.md` already gives the link between them: npm refuses to run unless its version is the one in `package.json`, and that version comes with the pinned Node. The error also shows the version npm has and the one it needs. A mismatch can't slip through quietly, so another sentence would cost space in every session and prevent nothing.
 
 **Found while deciding:**
-- Static site step: Node is pinned in one file, and "npm's version is pinned too" — `docs/roadmap/m01-back-online/x-02-static-site.md:26`
+- Static site step: Node is pinned in one file, and "npm's version is pinned too" — `docs/roadmap/x-m01-back-online/x-02-static-site.md:26`
 - `CLAUDE.md`, "Checks", first paragraph: already explains the refusal and where the npm version comes from — `CLAUDE.md:32`
 - npm's error, run on this machine: `Invalid semver version "11.21.3" does not match "10.9.9" for "packageManager"`, then the current and required versions — `package.json:12`
 - Node's release list, read 2026-12-23: 26.15.1 comes with npm 11.21.3, so the pins agree. 26.13.1 came with 11.20.0, so even a small Node update can change npm — https://nodejs.org/dist/index.json
@@ -600,7 +600,7 @@ I left out the reviewer's "Keep it at 4 KB or more". A very small placeholder co
 **Found while deciding:**
 - Docs rule: update a doc in the same change that makes it wrong — `.claude/skills/docs-writing/SKILL.md`, "Keep it true"
 - Roadmap rules: the changelog is "a record, not a rule". Nothing says a finished step can't be edited, and they ask for links to be fixed after a rename — `docs/roadmap/CLAUDE.md`
-- This change already updates the first finished step's link — `docs/roadmap/m01-back-online/x-01-bring-in-claude-setup.md:17`
+- This change already updates the first finished step's link — `docs/roadmap/x-m01-back-online/x-01-bring-in-claude-setup.md:17`
 - The old commands are in `CLAUDE.md` at commit `820148d`, which is on `main` — https://github.com/Kenneth-Siu/keyboards-and-dice/blob/820148d/CLAUDE.md
 - Past decision to reword a line in a finished step so it stayed true. It was accepted without the user looking, so it's weak evidence — `.claude/decision-maker/archive/2026-12-22-claude-m01-claude-setup.md`, entry 15
 - Checked with nothing relevant: `principles.md` and `context.md` (both empty), PR (none yet)

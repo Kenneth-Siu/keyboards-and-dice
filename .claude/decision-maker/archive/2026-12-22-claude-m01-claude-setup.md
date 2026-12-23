@@ -27,7 +27,7 @@ The alternative is to show the plain page first and add the project menu and hig
 **Found while deciding:**
 - Page list — "Page Not Found" sits inside each project's section, below that project's menu — src/frontend/pages/App.js:38-75
 - Main menu — highlights the current project from the address — src/frontend/components/navBars/MainNavBar.js:18-33
-- Static site step — pages look the same, differences are fixed or listed with a reason, and the console shows no errors — docs/roadmap/m01-back-online/x-02-static-site.md:16-18
+- Static site step — pages look the same, differences are fixed or listed with a reason, and the console shows no errors — docs/roadmap/x-m01-back-online/x-02-static-site.md:16-18
 - GitHub Pages documentation — describes one custom `404.html` at the root of the published site — https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-custom-404-page-for-your-github-pages-site
 - React documentation — the first draw must match the saved HTML, and mismatches are bugs. Drawing something different afterwards is supported, but can feel jarring — https://react.dev/reference/react-dom/client/hydrateRoot
 - The owner's decision in the changelog — the site keeps its own look, with no redesign. This leans slightly towards keeping the menus — docs/roadmap/changelog/2026-12-22-roadmap-created.md
@@ -64,9 +64,9 @@ The alternative is to show the plain page first and add the project menu and hig
 - Google recommends this kind of note over a "don't list" instruction for choosing between copies of a page. That advice is about copies within one site, so it fits here only roughly.
 
 **Found while deciding:**
-- The owner, passed on by the coordinating session, 22 December 2026 — the domain is owned and kept — also recorded in docs/roadmap/m01-back-online/04-move-the-domain.md:20
+- The owner, passed on by the coordinating session, 22 December 2026 — the domain is owned and kept — also recorded in docs/roadmap/x-m01-back-online/x-04-move-the-domain.md:20
 - Roadmap rules — a step should avoid adding anything a later step will replace or remove — docs/roadmap/CLAUDE.md:50
-- Domain step — the temporary address must send people to the new one — docs/roadmap/m01-back-online/04-move-the-domain.md:10
+- Domain step — the temporary address must send people to the new one — docs/roadmap/x-m01-back-online/x-04-move-the-domain.md:10
 - Google Search documentation — naming the real address is a strong signal, redirects are too, and "noindex" blocks a page from Search completely — https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls
 - Live check, 22 December 2026 — `https://www.keyboardsanddice.com` still answers with a 503 error from Heroku
 - Checked with nothing relevant: principles, context, archive, PR 1 comments. The GitHub Pages page I read on custom domains didn't confirm the redirect from the `github.io` address, so step 4's criterion is what makes sure of it.
@@ -116,8 +116,8 @@ An unfinished deploy step then stays first in the list, so the next session sees
 - Docs reviewer — nothing has `x-` unless its work is finished, and a wrong status is High — .claude/agents/docs-reviewer.md:72-94
 - `vibe` — renames the step before committing, and stops if an earlier step it needs isn't finished — .claude/skills/vibe/SKILL.md:29 and :42-47
 - `open-pr` — marks the step done before pushing, and links to the `x-` name — .claude/skills/open-pr/SKILL.md:50 and :110
-- Deploy step — criteria about the published site — docs/roadmap/m01-back-online/x-03-deploy-to-github-pages.md:11
-- Domain step — merging is job 3 of 4, and the last can take a day — docs/roadmap/m01-back-online/04-move-the-domain.md:12-16
+- Deploy step — criteria about the published site — docs/roadmap/x-m01-back-online/x-03-deploy-to-github-pages.md:11
+- Domain step — merging is job 3 of 4, and the last can take a day — docs/roadmap/x-m01-back-online/x-04-move-the-domain.md:12-16
 - Docs-writing skill — give each rule one home and link to it — .claude/skills/docs-writing/SKILL.md
 - Checked with nothing relevant: principles, context, archive, changelog, PR 1 comments
 
@@ -209,7 +209,7 @@ Also:
 - Review skill — commits after archiving and after recording answers, both through the README — `.claude/skills/review-changes/SKILL.md:235`, `:395`
 - `vibe` — reviews before anything is committed, and hands over to `open-pr` later — `.claude/skills/vibe/SKILL.md:54-58`, `:75`
 - `open-pr` — the check, and the rule to end the run if a secret can't be removed — `.claude/skills/open-pr/SKILL.md:53-71`
-- Roadmap step — nothing in the setup may say anything about the owner or their other projects — `docs/roadmap/m01-back-online/x-01-bring-in-claude-setup.md`
+- Roadmap step — nothing in the setup may say anything about the owner or their other projects — `docs/roadmap/x-m01-back-online/x-01-bring-in-claude-setup.md`
 - Checked with nothing relevant: PR 1's description and comments (https://github.com/Kenneth-Siu/keyboards-and-dice/pull/1), git history, `principles.md`, `context.md`, the archive (all empty)
 
 **Agent confidence:** 85 — the need for a check follows from a written rule. Which of the two fixes to use is my judgement. A wish to have only one push per run would change the call.
@@ -242,8 +242,8 @@ Also:
 
 **Found while deciding:**
 - Coordinating session's facts in the prompt, 22 December 2026 — it sets up the cloud environment itself, after the static site step — no link
-- Finished step — says the environment file waits for step 02 — docs/roadmap/m01-back-online/x-01-bring-in-claude-setup.md:17
-- Step 02 and the backlog — neither mentions the cloud environment. A search of `docs/`, `.claude/` and `CLAUDE.md` found the phrase only in the finished step — docs/roadmap/m01-back-online/x-02-static-site.md, docs/roadmap/backlog.md
+- Finished step — says the environment file waits for step 02 — docs/roadmap/x-m01-back-online/x-01-bring-in-claude-setup.md:17
+- Step 02 and the backlog — neither mentions the cloud environment. A search of `docs/`, `.claude/` and `CLAUDE.md` found the phrase only in the finished step — docs/roadmap/x-m01-back-online/x-02-static-site.md, docs/roadmap/backlog.md
 - Roadmap rules — acceptance criteria must be true once the step is done, and helpful context goes under "Additional information" — docs/roadmap/CLAUDE.md, "Writing a step"
 - Checked with nothing relevant: principles, context, archive (all empty), PR 1 (placeholder description, no comments)
 
@@ -286,7 +286,7 @@ Few people will hit it. The site's only link to the page has no number, so someo
 - Downloads page — the only link to the print page, with no number — src/frontend/pages/darkham/downloads/Downloads.js:81
 - Backlog — says it holds known bugs, with where each one is — docs/roadmap/backlog.md:3
 - Test-writing skill — uses `?players=abc` as its example of bad input, and says to add older bugs to the backlog — .claude/skills/test-writing/SKILL.md:42 and the paragraphs after it
-- Step 02 — each page must work the same as before — docs/roadmap/m01-back-online/x-02-static-site.md:15, :17
+- Step 02 — each page must work the same as before — docs/roadmap/x-m01-back-online/x-02-static-site.md:15, :17
 - Checked with nothing relevant: principles, context, archive (all empty), PR 1
 
 **Agent confidence:** 88 — the rules name the backlog for this. Counting bad values as four is the reviewer's suggestion and my judgement, not something the owner said.
@@ -357,7 +357,7 @@ Few people will hit it. The site's only link to the page has no number, so someo
 **Why:** The need exists already: cloud sessions open pull requests today, and the owner decides whether to merge them. Step 03 is writing a workflow with these same checks, so running them on pull requests is a small addition, and it's free for a public repo. It also removes something the backlog idea is waiting for. Leaving it would be reasonable too, since the backlog records the need and a failed check never reaches the live site.
 
 **Found while deciding:**
-- Deploy step — checks run on a push to `main`, and a failure publishes nothing — docs/roadmap/m01-back-online/x-03-deploy-to-github-pages.md:7
+- Deploy step — checks run on a push to `main`, and a failure publishes nothing — docs/roadmap/x-m01-back-online/x-03-deploy-to-github-pages.md:7
 - Backlog — automatic updates need checks that run on pull requests — docs/roadmap/backlog.md:18
 - How the user works — cloud work happens while they're away and ends as a pull request — .claude/workflow.md, "In a cloud session: hands-off"
 - Open-pr skill — the agent runs the checks and writes the results in the description — .claude/skills/open-pr/SKILL.md:97-112
@@ -583,9 +583,9 @@ An agent changing a filter could test every branch by rendering the page, which 
 **Why:** The step's acceptance criteria say anything the setup names must exist or link to the step that adds it. Rewording beats linking, because a link would need removing once the static site step is done. It also beats deleting the `open-pr` mention, because once a formatter exists its changes do need committing.
 
 **Found while deciding:**
-- Roadmap step 01, acceptance criteria — anything the setup names either exists here or links to the step that adds it — `docs/roadmap/m01-back-online/x-01-bring-in-claude-setup.md:8`
+- Roadmap step 01, acceptance criteria — anything the setup names either exists here or links to the step that adds it — `docs/roadmap/x-m01-back-online/x-01-bring-in-claude-setup.md:8`
 - Root `CLAUDE.md`, "Checks" — there's no formatter or linter yet — `CLAUDE.md:32`
-- Static site step — it adds commands to format and lint, and updates only the places in the setup that name Razzle or that step, so these two lines could be missed — `docs/roadmap/m01-back-online/x-02-static-site.md`
+- Static site step — it adds commands to format and lint, and updates only the places in the setup that name Razzle or that step, so these two lines could be missed — `docs/roadmap/x-m01-back-online/x-02-static-site.md`
 - Search of `.claude/` for format and lint — found no other mention of a formatter or linter as a tool — `.claude/skills/open-pr/SKILL.md:103`, `.claude/skills/code-clarity/SKILL.md:111`
 - Checked with nothing relevant: PR 1's description and comments, principles, context and archive (all empty)
 
@@ -619,7 +619,7 @@ An agent changing a filter could test every branch by rendering the page, which 
 - The installed copy of Razzle — `.bin/razzle` is a link to `../razzle/bin/razzle.js`; under Node 14 on Linux, both paths ran and reported version 4.0.3. I ran only the version command, not a full build, and couldn't test on Windows — `node_modules/razzle/bin/razzle.js`
 - npm's behaviour on Windows — it writes a shell script and a `.cmd` file rather than a link. This is from general knowledge; I didn't look it up in npm's docs
 - `workflow.md` — the user also works in local sessions on their own computer, and runs "Checks" before each push — `.claude/workflow.md`
-- Static site step — the old site's build is needed for the screenshots before Razzle is removed — `docs/roadmap/m01-back-online/x-02-static-site.md`
+- Static site step — the old site's build is needed for the screenshots before Razzle is removed — `docs/roadmap/x-m01-back-online/x-02-static-site.md`
 - Checked with nothing relevant: PR 1's description and comments, principles, context and archive (all empty)
 
 **Agent confidence:** 85 — The new path is confirmed to run on Linux. If the owner never builds on Windows, the change is unneeded but harmless.
@@ -688,7 +688,7 @@ This needs no JSON parser, so the hook gains no dependency on `jq`. A plan with 
 **Found while deciding:**
 - The hook — a plain text search over the whole input — `.claude/hooks/check-plan-format.sh:7-8`
 - The `write-plan` skill — a hook rejects a plan with no `## Decisions` or `## Shape` heading — `.claude/skills/write-plan/SKILL.md`
-- The roadmap step — asks for a "plan format check", without saying how strict — `docs/roadmap/m01-back-online/x-01-bring-in-claude-setup.md`
+- The roadmap step — asks for a "plan format check", without saying how strict — `docs/roadmap/x-m01-back-online/x-01-bring-in-claude-setup.md`
 - Tests, 2026-12-22 — the current hook let the bad plan through. I tested the proposed pattern on its own, not inside the edited hook. It accepted correct plans, including one with Windows line endings and one with a title first. It rejected `### Decisions`, `### Shape`, and the text used or quoted mid-sentence. I used made-up inputs, not one captured from a real plan
 - Checked with nothing relevant: the decision-maker's memory (empty), the commit messages, PR 1's description and comments
 
