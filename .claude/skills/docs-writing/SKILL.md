@@ -68,7 +68,7 @@ A pattern that works well for a cross-cutting rule:
 
 - When a change makes a doc claim wrong, update the doc in the same change. A wrong instruction is worse than a missing one, because the reader trusts it.
 - Editing a doc usually means deleting, not only adding. When a change removes a reason, a limit or a special case, take out every line that existed to explain it.
-- When a doc describes a temporary state, link the roadmap step that ends it, such as "The site is at a temporary address. [Move the domain](../../../docs/roadmap/m01-back-online/04-move-the-domain.md) changes that." The link tells the reader when to stop trusting the line. When the step is finished, it's renamed with `x-` in front, so fix the link then, and usually the line too.
+- When a doc describes a temporary state, link the roadmap step that ends it, such as "The Steam links on the downloads pages are dead. [Fix the links and downloads](../../../docs/roadmap/m02-up-to-date/02-links-and-downloads.md) changes that." The link tells the reader when to stop trusting the line. When the step is finished, it's renamed with `x-` in front, so fix the link then, and usually the line too.
 - When a doc names a file, module or folder, check it exists.
 
 ## How to write it
