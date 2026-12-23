@@ -140,6 +140,20 @@ describe("pages", () => {
         expect(findNames(gallery, "img.card-image")).toEqual(findNames(printPage, "img:not(.investigator-token)"));
     });
 
+    it.each([
+        ["/", 'section:has(h2 a[href="/darkham"]) .canvas img'],
+        ["/darkham", ".canvas.encounters img, .canvas.player-cards img"],
+    ])("calls each Darkham Horror card at %s the same as on the print pages", (address, cardSelector) => {
+        const printedNames = ["/darkham/print-and-play-player", "/darkham/print-and-play-scenario"].flatMap(
+            (printAddress) => findNames(renderAddress(printAddress).container, "img"),
+        );
+
+        const names = findNames(renderAddress(address).container, cardSelector);
+
+        expect(names).not.toEqual([]);
+        expect(names.filter((name) => !printedNames.includes(name))).toEqual([]);
+    });
+
     it("calls each Arkham Horror card the same on every page that shows it", () => {
         letEveryImageLoad();
 

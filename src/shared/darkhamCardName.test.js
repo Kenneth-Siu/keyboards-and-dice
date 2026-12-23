@@ -15,6 +15,7 @@ describe("getDarkhamCardName", () => {
         ["01x Orb-Reliquary3.jpg", "Orb Reliquary"],
         ["01x Cerebral-Forest1-Back-Face1.jpg", "Cerebral Forest (back)"],
         ["01x Partner-In-Crime-3-Front-Face.jpg", "Partner In Crime, level 3"],
+        ["01x Devil-Collector-Front-Face.jpg", '"Devil" Collector'],
         ["01x Brigand-12-Pounder-Front-Face.jpg", "Brigand 12-Pounder"],
         ["01x The-Formless-Flesh-the-back-Front-Face.jpg", "The Formless Flesh, The Back"],
         ["01x Narrow-Steps-q-Front-Face.jpg", "Narrow Steps"],
