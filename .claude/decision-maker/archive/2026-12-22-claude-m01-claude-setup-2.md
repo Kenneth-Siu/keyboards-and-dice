@@ -116,7 +116,7 @@ This differs from the suggested fix in two ways:
 - Colours — text colours are white and pale tints — src/frontend/components/colors.scss
 - Rankings page — one text colour is white at 20% strength, a likely contrast failure — src/frontend/pages/stc/rankings/Rankings.scss:111
 - Focus styles — only the filter buttons on the gallery and rankings pages set their own, a blue border in place of the browser's outline — src/frontend/pages/stc/cardImageGallery/CardImageGallery.scss:110, src/frontend/pages/stc/rankings/Rankings.scss:79
-- Static site step — visible differences are fixed, or listed in the pull request with a reason — docs/roadmap/m01-back-online/02-static-site.md:18
+- Static site step — visible differences are fixed, or listed in the pull request with a reason — docs/roadmap/m01-back-online/x-02-static-site.md:18
 - Checked with nothing relevant: `principles.md` and `context.md` (both empty), PR 1. The archive has nothing on contrast
 
 **Agent confidence:** 76 — the limit follows from what the owner decided. I didn't measure contrast on any page. If a page needs more than a small change, or the owner puts the exact current look above AA contrast, the contrast criterion itself would need to be loosened.

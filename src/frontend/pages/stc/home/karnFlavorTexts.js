@@ -1,5 +1,3 @@
-import { sample } from "lodash";
-
 const flavorTexts = [
     "“Every act of destruction has a repercussion.”",
     "“An innocent man died because of my anger. That knowledge will haunt me for all eternity.”",
@@ -20,5 +18,5 @@ const flavorTexts = [
 ];
 
 export function getRandomKarnFlavorText() {
-    return sample(flavorTexts);
+    return flavorTexts[Math.floor(Math.random() * flavorTexts.length)];
 }

@@ -1,20 +1,26 @@
-@import "../../../components/responsive.scss";
-@import "../../../components/colors.scss";
-@import "../../../components/mixins.scss";
-@import "../../../components/navBars/SubNavBar.scss";
+@use "sass:color";
+@use "../../../components/responsive.scss";
+@use "../../../components/colors.scss";
+@use "../../../components/mixins.scss";
+@use "../../../components/navBars/SubNavBar.scss";
 
 .darkham-downloads-page {
-    @include blurred-page-background(0.25);
+    @include mixins.blurred-page-background(0.25);
 
     .content {
-        @include container;
+        @include responsive.container;
         line-height: 1.2;
-        @include responsive(padding-top, $sub-navbar-small-height, $sub-navbar-medium-height, $sub-navbar-large-height);
+        @include responsive.responsive(
+            padding-top,
+            SubNavBar.$sub-navbar-small-height,
+            SubNavBar.$sub-navbar-medium-height,
+            SubNavBar.$sub-navbar-large-height
+        );
         padding-right: 0.5rem;
         padding-left: 0.5rem;
         padding-bottom: 0.5rem;
         position: relative;
-        color: $color-1;
+        color: colors.$color-1;
     }
 
     section {
@@ -24,7 +30,7 @@
     blockquote {
         margin: 1rem;
         padding: 0.5rem 1rem;
-        background-color: scale-color($color-4-light, $alpha: -80%);
+        background-color: color.scale(colors.$color-4-light, $alpha: -80%);
     }
 
     ol {
@@ -54,7 +60,7 @@
 
     a {
         font-weight: 600;
-        color: $color-1;
+        color: colors.$color-1;
     }
 
     li {

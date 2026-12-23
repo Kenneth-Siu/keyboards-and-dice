@@ -94,9 +94,9 @@ A rules file is guidance that loads when an agent reads a file its `paths` match
 Suppose a folder's `CLAUDE.md` opens with this table:
 
 ```md
-| Component   | Defined in     | What it shows            |
-| ----------- | -------------- | ------------------------ |
-| `CardImage` | `CardImage.js` | One card, loaded lazily… |
+| Component   | Defined in      | What it shows            |
+| ----------- | --------------- | ------------------------ |
+| `CardImage` | `CardImage.jsx` | One card, loaded lazily… |
 ```
 
 It goes on with a full code example of using `CardImage`, a section on how searching the cards will work although that isn't planned yet, and the rule that every page keeps its address.

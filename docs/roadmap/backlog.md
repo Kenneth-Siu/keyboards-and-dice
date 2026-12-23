@@ -8,7 +8,7 @@ Features, known bugs and small jobs that don't belong to a milestone yet. Add ea
   - The home page says "I'm currently looking for work as an Engineering Manager".
   - The About page has the typo "I grew up solve puzzles".
   - The About page says "9+ years of experience", which goes out of date each year. A start year wouldn't.
-  - The words are in `src/frontend/pages/about/About.js` and the last section of `src/frontend/pages/home/Home.js`. Both places need to agree.
+  - The words are in `src/frontend/pages/about/About.jsx` and the last section of `src/frontend/pages/home/Home.jsx`. Both places need to agree.
   - The owner reads the final words before they're published.
   - The owner confirms they still want to show the profile picture and the LinkedIn, GitHub and Discord links.
 
@@ -17,11 +17,11 @@ Features, known bugs and small jobs that don't belong to a milestone yet. Add ea
 - **Search and filters in the card galleries.** Search by a card's name or words, and filter the two Arkham Horror galleries, which have no filters today. The Space the Convergence gallery already filters by colour and rarity.
 - **Open a card at full size** from a gallery, with its name, and a link that can be shared.
 - **Links to single questions in the rules FAQ,** so someone can share one answer.
-- **Automatic updates for packages.** Pull requests that raise package versions by themselves, with the checks run on each one, so the site doesn't fall years behind again. It needs [the static site step](m01-back-online/02-static-site.md) and [the deploy step](m01-back-online/03-deploy-to-github-pages.md) first, because the deploy step adds the checks on pull requests.
+- **Automatic updates for packages.** Pull requests that raise package versions by themselves, with the checks run on each one, so the site doesn't fall years behind again. It needs [the deploy step](m01-back-online/03-deploy-to-github-pages.md) first, which adds the checks on pull requests.
 
 ## Bugs
 
-- **A bad number of players breaks the Darkham Horror scenario print page.** `?players=abc`, `-1` or `1.5` shows an error instead of the cards, and `0` leaves some supply cards out. Anything but a whole number from one to four should count as four, as no number does today. It's in `src/frontend/pages/darkham/printAndPlay/PrintAndPlayScenario.js`.
+- **A bad number of players breaks the Darkham Horror scenario print page.** `?players=abc`, `-1` or `1.5` shows an error instead of the cards, `0` leaves some supply cards out, and `5` prints supply cards for five players. Tests marked `it.fails` in `src/pages.test.jsx` cover it. Anything but a whole number from one to four should count as four, as no number does today. It's in `src/frontend/pages/darkham/printAndPlay/PrintAndPlayScenario.jsx`.
 
 ## Small jobs
 

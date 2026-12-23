@@ -53,7 +53,7 @@ Anyone printing the campaign gets a deck with one card missing from every encoun
 ✅ **Fixed** — the page now prints every card in each group.
 
 Details:
-- `src/frontend/pages/darkham/printAndPlay/PrintAndPlayScenario.js:132` — the page's functions that turn card lists into images
+- `src/frontend/pages/darkham/printAndPlay/PrintAndPlayScenario.jsx:132` — the page's functions that turn card lists into images
 - `getCardImages` — the function that picks the images for one group of cards
 - A group's `endIndex` is already one past its last card, and `getCardImages` takes one off it again. Remove the extra subtraction.
 
@@ -78,7 +78,7 @@ Details:
 - **Context:** The downloads page links here without a number of players. A group of three or four would find cards missing after they'd printed and cut the deck.
 
 Details:
-- `src/frontend/pages/darkham/printAndPlay/PrintAndPlayScenario.js:7` — the line that reads the number of players from the address
+- `src/frontend/pages/darkham/printAndPlay/PrintAndPlayScenario.jsx:7` — the line that reads the number of players from the address
 - The decision-maker's question: how many players should the page assume when the address doesn't say?
 - The decision-maker's issue: the default changed from 4 to 2, and nothing in the code or the roadmap step explains it.
 - The decision-maker's proposal: change the default back to 4.
@@ -106,7 +106,7 @@ Details:
 - The decision-maker's proposal: rename `listImages` to `listCardFronts` and update its two callers.
 
 **Found while deciding:**
-- Code: both callers expect only fronts — `src/frontend/pages/darkham/printAndPlay/PrintAndPlayPlayer.js:20`
+- Code: both callers expect only fronts — `src/frontend/pages/darkham/printAndPlay/PrintAndPlayPlayer.jsx:20`
 
 **Confidence:** 84 — a caller that wants the backs too would change the call.
 
@@ -132,7 +132,7 @@ Details:
 ## ⚪ Nitpicks
 
 7. ✅ [clarity] A helper that sorts cards by rarity changes the array it's given, which can surprise the code that calls it. Details: `src/shared/cardList.js:33` — `sortByRarity` sorts its input array in place; use `toSorted` instead. Decided automatically (confidence 92): the repo's principles say helpers don't change their inputs, from `.claude/decision-maker/principles.md`
-8. [tests] A test's name describes a different behaviour from the one it checks. Details: `src/frontend/pages/App.test.js:12` — the name says "sorts" but it checks filtering. **Not fixed** — the test checks sorting as well as filtering, so the code doesn't match what the finding describes
+8. [tests] A test's name describes a different behaviour from the one it checks. Details: `src/pages.test.jsx:12` — the name says "sorts" but it checks filtering. **Not fixed** — the test checks sorting as well as filtering, so the code doesn't match what the finding describes
 
 [The nitpicks left after Section 4, one line each: the reviewer tag, the summary, then "Details:" with the file and the code-level fix. Put the fixed ones first, each starting with ✅, then the ones Section 5 stopped on, each ending "**Not fixed** — <why>". Omit the section if empty.]
 
@@ -141,7 +141,7 @@ Details:
 ## Checks after fixing
 
 - The tests — no test covers `src/shared/cardList.js`
-- The build — couldn't run, because this machine has no network to fetch Node 14
+- The build — couldn't run, because this machine has no network to install the packages
 - The working tree already had uncommitted changes, so the fixes are mixed in with them.
 
 [Only what's out of the ordinary: a check that failed or couldn't run, with why; "no related tests" for changed code; and uncommitted changes from before the review. Omit the section when there's nothing to list.]

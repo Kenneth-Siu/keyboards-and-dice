@@ -129,3 +129,6 @@ public/static
 *.code-workspace
 
 # End of https://www.toptal.com/developers/gitignore/api/node,vscode
+
+# React Router
+.react-router/

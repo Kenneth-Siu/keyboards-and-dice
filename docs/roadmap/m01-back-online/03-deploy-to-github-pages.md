@@ -17,9 +17,10 @@ Put the site online at `https://kenneth-siu.github.io/keyboards-and-dice/`, and 
 ## Additional information
 
 - GitHub Pages is free for a public repo. It allows sites up to 1 GB, and suggests a limit of 100 GB of traffic a month. The site is about 52 MB today, nearly all images.
+- The files to publish are in `build/client` after `npm run build`. `.nvmrc` holds the Node version for GitHub Actions to read.
 - Firebase Hosting was ruled out, because its free plan allows only about 10 GB of traffic a month. Hosting has to stay free.
 
 ## Open questions
 
 - **Is the home page's "I'm currently looking for work as an Engineering Manager" still true?** Only the owner knows. Recommended: ask before the first deploy, and leave the sentence as it is unless they say it's out of date. If it is, cut that part and leave the rest for the "Refresh the bio" milestone.
-- **How does the site work at `/keyboards-and-dice/` now, and at `/` once the domain moves?** Recommended: build it with the path setting from [the static site step](02-static-site.md) set to `/keyboards-and-dice/`, and change that one setting in [the domain step](04-move-the-domain.md). The other way is to move the domain in this step, so the site is only ever served from `/`. That leaves no chance to check it online first.
+- **How does the site work at `/keyboards-and-dice/` now, and at `/` once the domain moves?** Recommended: build it with the `SITE_PATH` environment variable from [the static site step](x-02-static-site.md) set to `/keyboards-and-dice/`, and change that one setting in [the domain step](04-move-the-domain.md). The other way is to move the domain in this step, so the site is only ever served from `/`. That leaves no chance to check it online first.
