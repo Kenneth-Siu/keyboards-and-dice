@@ -1,8 +1,8 @@
 import { Link } from "react-router";
-import stcSplash from "../../../../data/stcMainSplash.jpg";
-import darkhamSplash from "../../../../data/Darkham/darkhamSplash.jpg";
-import twoaSplash from "../../../../data/twoa/twoaSplash.jpg";
-import aboutSplash from "../../../../data/aboutSplash.jpg";
+import stcSplash from "../../../../data/stcMainSplash.jpg?backdrop";
+import darkhamSplash from "../../../../data/Darkham/darkhamSplash.jpg?backdrop";
+import twoaSplash from "../../../../data/twoa/twoaSplash.jpg?backdrop";
+import aboutSplash from "../../../../data/aboutSplash.jpg?backdrop";
 import theChronos from "../../../../data/cardImages/The Chronos.jpg";
 import cruxOfSpaceTime from "../../../../data/cardImages/Crux of Space-Time.jpg";
 import rangorIrregulars from "../../../../data/cardImages/Rangor Irregulars.jpg";
@@ -15,7 +15,11 @@ import reynauldDeChatillon from "../../../../data/Darkham/Investigators/Reynauld
 import dangersInTheDark from "../../../../data/Darkham/Dangers-in-the-Dark-Front-Face.jpg";
 import theCollector from "../../../../data/Darkham/The-Collector-Front-Face.jpg";
 import evilWithin from "../../../../data/Darkham/Evil-Within-Front-Face.jpg";
+import ResponsiveImage from "../../components/ResponsiveImage.jsx";
 import "./Home.scss";
+
+const CARD_SIZES = "(max-width: 639px) 31vw, 197px";
+const LANDSCAPE_CARD_SIZES = "(max-width: 639px) 43vw, 276px";
 
 export default function Home() {
     return (
@@ -23,7 +27,7 @@ export default function Home() {
             <title>Keyboards &amp; Dice</title>
             <main className="home-page">
                 <section className="stc">
-                    <img className="background-image" src={stcSplash} />
+                    <ResponsiveImage image={stcSplash} className="background-image" />
                     <div className="content">
                         <div className="headings">
                             <h1>Magic: The Gathering</h1>
@@ -32,10 +36,10 @@ export default function Home() {
                             </h2>
                         </div>
                         <div className="canvas mtg">
-                            <img src={shisukuSewerDweller} />
-                            <img src={rangorIrregulars} />
-                            <img src={cruxOfSpaceTime} />
-                            <img src={theChronos} />
+                            <ResponsiveImage image={shisukuSewerDweller} sizes={CARD_SIZES} />
+                            <ResponsiveImage image={rangorIrregulars} sizes={CARD_SIZES} />
+                            <ResponsiveImage image={cruxOfSpaceTime} sizes={CARD_SIZES} />
+                            <ResponsiveImage image={theChronos} sizes={CARD_SIZES} />
                         </div>
                         <div className="blurb">
                             <p>
@@ -55,7 +59,7 @@ export default function Home() {
                 </section>
 
                 <section className="twoa">
-                    <img className="background-image" src={twoaSplash} />
+                    <ResponsiveImage image={twoaSplash} className="background-image" />
                     <div className="content">
                         <div className="headings">
                             <h1>Arkham Horror: The Card Game</h1>
@@ -64,10 +68,14 @@ export default function Home() {
                             </h2>
                         </div>
                         <div className="canvas arkham">
-                            <img src={edgeOfTheNetwork} />
-                            <img src={cobra} />
-                            <img src={brainMachineInterface} />
-                            <img src={gabrielSantiago} className="landscape" />
+                            <ResponsiveImage image={edgeOfTheNetwork} sizes={CARD_SIZES} />
+                            <ResponsiveImage image={cobra} sizes={CARD_SIZES} />
+                            <ResponsiveImage image={brainMachineInterface} sizes={CARD_SIZES} />
+                            <ResponsiveImage
+                                image={gabrielSantiago}
+                                sizes={LANDSCAPE_CARD_SIZES}
+                                className="landscape"
+                            />
                         </div>
                         <div className="blurb">
                             <p>
@@ -87,7 +95,7 @@ export default function Home() {
                 </section>
 
                 <section className="darkham">
-                    <img className="background-image" src={darkhamSplash} />
+                    <ResponsiveImage image={darkhamSplash} lazy className="background-image" />
                     <div className="content">
                         <div className="headings">
                             <h1>Arkham Horror: The Card Game</h1>
@@ -96,10 +104,15 @@ export default function Home() {
                             </h2>
                         </div>
                         <div className="canvas arkham">
-                            <img src={evilWithin} />
-                            <img src={theCollector} />
-                            <img src={dangersInTheDark} />
-                            <img src={reynauldDeChatillon} className="landscape" />
+                            <ResponsiveImage image={evilWithin} sizes={CARD_SIZES} lazy />
+                            <ResponsiveImage image={theCollector} sizes={CARD_SIZES} lazy />
+                            <ResponsiveImage image={dangersInTheDark} sizes={CARD_SIZES} lazy />
+                            <ResponsiveImage
+                                image={reynauldDeChatillon}
+                                sizes={LANDSCAPE_CARD_SIZES}
+                                lazy
+                                className="landscape"
+                            />
                         </div>
                         <div className="blurb">
                             <p>
@@ -119,7 +132,7 @@ export default function Home() {
                 </section>
 
                 <section className="about">
-                    <img className="background-image" src={aboutSplash} />
+                    <ResponsiveImage image={aboutSplash} lazy className="background-image" />
                     <div className="content">
                         <div className="headings">
                             <h2>

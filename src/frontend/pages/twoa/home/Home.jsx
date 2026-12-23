@@ -1,6 +1,6 @@
-import twoaSplash from "../../../../../data/twoa/twoaSplash.jpg";
-import downloadsSplash from "../../../../../data/twoa/downloadsSplash.jpg";
-import playerCardsSplash from "../../../../../data/twoa/playerCardsSplash.jpg";
+import twoaSplash from "../../../../../data/twoa/twoaSplash.jpg?backdrop";
+import downloadsSplash from "../../../../../data/twoa/downloadsSplash.jpg?backdrop";
+import playerCardsSplash from "../../../../../data/twoa/playerCardsSplash.jpg?backdrop";
 import boxCover from "../../../../../data/twoa/netrunnerBoxArt.jpg";
 import boxTop from "../../../../../data/twoa/BoxTop.jpg";
 import boxSide from "../../../../../data/twoa/BoxSide.jpg";
@@ -23,6 +23,11 @@ import taoSalonga from "../../../../../data/twoa/investigators/TaoSalonga.jpg";
 import zahyaSadeghi from "../../../../../data/twoa/investigators/ZahyaSadeghi.jpg";
 import "./Home.scss";
 import { Link } from "react-router";
+import ResponsiveImage from "../../../components/ResponsiveImage.jsx";
+
+const BOX_SIZES = "(max-width: 639px) 70vw, (max-width: 1007px) 452px, 370px";
+const ENCOUNTER_CARD_SIZES = "(max-width: 639px) 31vw, (max-width: 1007px) 197px, 272px";
+const INVESTIGATOR_SIZES = "(max-width: 639px) 33vw, (max-width: 1007px) 211px, 291px";
 
 export default function Home() {
     return (
@@ -30,7 +35,7 @@ export default function Home() {
             <title>The Worlds of Android · Keyboards &amp; Dice</title>
             <main className="twoa-page">
                 <section className="overview">
-                    <img className="background-image" src={twoaSplash} />
+                    <ResponsiveImage image={twoaSplash} className="background-image" />
                     <div className="container">
                         <h1>A New Way of Seeing</h1>
                         <div className="box-div">
@@ -44,9 +49,9 @@ export default function Home() {
                             </div>
                             <div className="box-canvas">
                                 <div className="box-elements">
-                                    <img src={boxCover} className="box-cover" />
-                                    <img src={boxTop} className="box-top" />
-                                    <img src={boxSide} className="box-side" />
+                                    <ResponsiveImage image={boxCover} sizes={BOX_SIZES} className="box-cover" />
+                                    <ResponsiveImage image={boxTop} sizes={BOX_SIZES} className="box-top" />
+                                    <ResponsiveImage image={boxSide} className="box-side" />
                                 </div>
                             </div>
                         </div>
@@ -65,7 +70,7 @@ export default function Home() {
                     </div>
                 </section>
                 <section className="downloads">
-                    <img className="background-image" src={downloadsSplash} />
+                    <ResponsiveImage image={downloadsSplash} lazy className="background-image" />
                     <div className="container">
                         <h1>Campaign Expansion</h1>
                         <p>
@@ -74,11 +79,31 @@ export default function Home() {
                             simply being short-sighted in overzealously defending their interests?
                         </p>
                         <div className="canvas encounters">
-                            <img src={edgeOfTheNetwork} className="card edge-of-the-network" />
-                            <img src={cobra} className="card cobra" />
-                            <img src={brainMachineInterface} className="card brain-machine-interface" />
-                            <img src={arEnhancedSecurity} className="card ar-enhanced-security" />
-                            <img src={postedBounty} className="card posted-bounty" />
+                            <ResponsiveImage
+                                image={edgeOfTheNetwork}
+                                sizes={ENCOUNTER_CARD_SIZES}
+                                lazy
+                                className="card edge-of-the-network"
+                            />
+                            <ResponsiveImage image={cobra} sizes={ENCOUNTER_CARD_SIZES} lazy className="card cobra" />
+                            <ResponsiveImage
+                                image={brainMachineInterface}
+                                sizes={ENCOUNTER_CARD_SIZES}
+                                lazy
+                                className="card brain-machine-interface"
+                            />
+                            <ResponsiveImage
+                                image={arEnhancedSecurity}
+                                sizes={ENCOUNTER_CARD_SIZES}
+                                lazy
+                                className="card ar-enhanced-security"
+                            />
+                            <ResponsiveImage
+                                image={postedBounty}
+                                sizes={ENCOUNTER_CARD_SIZES}
+                                lazy
+                                className="card posted-bounty"
+                            />
                         </div>
                         <p>
                             In your investigations, you will uncover the darkest mysteries of the Network thanks to your
@@ -93,7 +118,7 @@ export default function Home() {
                     </div>
                 </section>
                 <section className="player-cards">
-                    <img className="background-image" src={playerCardsSplash} />
+                    <ResponsiveImage image={playerCardsSplash} lazy className="background-image" />
                     <div className="container">
                         <h1>Investigator Expansion</h1>
                         <p>
@@ -104,18 +129,73 @@ export default function Home() {
                             <em>Arkham Horror</em>.
                         </p>
                         <div className="canvas player-cards">
-                            <img src={gabrielSantiago} className="card landscape" />
-                            <img src={hoshikoShiro} className="card landscape" />
-                            <img src={quetzal} className="card landscape" />
-                            <img src={reinaRoja} className="card landscape" />
-                            <img src={fenris} className="card landscape" />
-                            <img src={hayleyKaplan} className="card landscape" />
-                            <img src={sunnyLebeau} className="card landscape" />
-                            <img src={maxx} className="card landscape" />
-                            <img src={rielleKitPeddler} className="card landscape" />
-                            <img src={armandGeistWalker} className="card landscape" />
-                            <img src={taoSalonga} className="card landscape" />
-                            <img src={zahyaSadeghi} className="card landscape" />
+                            <ResponsiveImage
+                                image={gabrielSantiago}
+                                sizes={INVESTIGATOR_SIZES}
+                                lazy
+                                className="card landscape"
+                            />
+                            <ResponsiveImage
+                                image={hoshikoShiro}
+                                sizes={INVESTIGATOR_SIZES}
+                                lazy
+                                className="card landscape"
+                            />
+                            <ResponsiveImage
+                                image={quetzal}
+                                sizes={INVESTIGATOR_SIZES}
+                                lazy
+                                className="card landscape"
+                            />
+                            <ResponsiveImage
+                                image={reinaRoja}
+                                sizes={INVESTIGATOR_SIZES}
+                                lazy
+                                className="card landscape"
+                            />
+                            <ResponsiveImage
+                                image={fenris}
+                                sizes={INVESTIGATOR_SIZES}
+                                lazy
+                                className="card landscape"
+                            />
+                            <ResponsiveImage
+                                image={hayleyKaplan}
+                                sizes={INVESTIGATOR_SIZES}
+                                lazy
+                                className="card landscape"
+                            />
+                            <ResponsiveImage
+                                image={sunnyLebeau}
+                                sizes={INVESTIGATOR_SIZES}
+                                lazy
+                                className="card landscape"
+                            />
+                            <ResponsiveImage image={maxx} sizes={INVESTIGATOR_SIZES} lazy className="card landscape" />
+                            <ResponsiveImage
+                                image={rielleKitPeddler}
+                                sizes={INVESTIGATOR_SIZES}
+                                lazy
+                                className="card landscape"
+                            />
+                            <ResponsiveImage
+                                image={armandGeistWalker}
+                                sizes={INVESTIGATOR_SIZES}
+                                lazy
+                                className="card landscape"
+                            />
+                            <ResponsiveImage
+                                image={taoSalonga}
+                                sizes={INVESTIGATOR_SIZES}
+                                lazy
+                                className="card landscape"
+                            />
+                            <ResponsiveImage
+                                image={zahyaSadeghi}
+                                sizes={INVESTIGATOR_SIZES}
+                                lazy
+                                className="card landscape"
+                            />
                         </div>
                         <p>
                             From Gabriel Santiago to Zahya Sadeghi, runners both old and new make appearances across the

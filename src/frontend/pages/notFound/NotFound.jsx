@@ -1,14 +1,15 @@
 import { Link } from "react-router";
 import StcSymbol from "../../../../data/stcSymbol.svg";
-import notFoundSplash from "../../../../data/notFoundSplash.jpg";
+import notFoundSplash from "../../../../data/notFoundSplash.jpg?backdrop";
 import "./NotFound.scss";
+import ResponsiveImage from "../../components/ResponsiveImage.jsx";
 
 export default function NotFound() {
     return (
         <>
             <title>Page Not Found · Keyboards &amp; Dice</title>
             <main className="not-found-page">
-                <img className="background-image" src={notFoundSplash} />
+                <ResponsiveImage image={notFoundSplash} className="background-image" />
                 <div className="container">
                     <StcSymbol />
                     <h1>Whoops! There's nothing here...</h1>

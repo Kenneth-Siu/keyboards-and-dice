@@ -41,3 +41,9 @@ b {
 em {
     font-style: italic;
 }
+
+// Don't delete this: the width and height attributes would then set the drawn size, and stretch images styled by width alone.
+img {
+    width: auto;
+    height: auto;
+}

@@ -1,8 +1,14 @@
 import React from "react";
 import { COMMON_RARITY, MYTHIC_RARITY, RARE_RARITY, UNCOMMON_RARITY } from "../../../../config.js";
 import cardList from "../../../../shared/cardList.js";
-import CardImage from "../../../components/cardImages/CardImage.jsx";
 import "./PrintAndPlay.scss";
+
+const IMAGE_FOLDER = "../../../../../data/cardImages";
+const originalImageUrlsByPath = import.meta.glob("../../../../../data/cardImages/*.jpg", {
+    eager: true,
+    import: "default",
+    query: "?url",
+});
 
 export default function Rankings() {
     return (
@@ -18,24 +24,34 @@ export default function Rankings() {
                     if (card.rarity === COMMON_RARITY) {
                         return (
                             <React.Fragment key={card.cardId}>
-                                <CardImage src={card.imageName} />
-                                <CardImage src={card.imageName} />
-                                <CardImage src={card.imageName} />
-                                <CardImage src={card.imageName} />
+                                <OriginalCardImage card={card} />
+                                <OriginalCardImage card={card} />
+                                <OriginalCardImage card={card} />
+                                <OriginalCardImage card={card} />
                             </React.Fragment>
                         );
                     }
                     if (card.rarity === UNCOMMON_RARITY) {
                         return (
                             <React.Fragment key={card.cardId}>
-                                <CardImage src={card.imageName} />
-                                <CardImage src={card.imageName} />
+                                <OriginalCardImage card={card} />
+                                <OriginalCardImage card={card} />
                             </React.Fragment>
                         );
                     }
-                    return <CardImage key={card.cardId} src={card.imageName} />;
+                    return <OriginalCardImage key={card.cardId} card={card} />;
                 })}
             </main>
         </>
+    );
+}
+
+function OriginalCardImage({ card }) {
+    return (
+        <img
+            src={originalImageUrlsByPath[`${IMAGE_FOLDER}/${card.imageName}`]}
+            width={card.image.w}
+            height={card.image.h}
+        />
     );
 }

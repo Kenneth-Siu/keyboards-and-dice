@@ -1,12 +1,13 @@
 import { Link } from "react-router";
-import keyboardsAndDiceSplash from "../../../../data/keyboardsAndDiceSplash.jpg";
+import keyboardsAndDiceSplash from "../../../../data/keyboardsAndDiceSplash.jpg?backdrop";
 import KndLogo from "../../../../data/kndLogo.svg";
 import "./MainNavBar.scss";
+import ResponsiveImage from "../ResponsiveImage.jsx";
 
 export default function MainNavBar({ currentSection }) {
     return (
         <nav className="main-nav-bar">
-            <img className="background-image" src={keyboardsAndDiceSplash} />
+            <ResponsiveImage image={keyboardsAndDiceSplash} className="background-image" />
             <ul>
                 <li className="home">
                     <Link to="/">

@@ -33,7 +33,7 @@
         .investigators-grid {
             text-align: center;
 
-            .card-lazy-wrapper {
+            .card-image-wrapper {
                 @media (max-width: 659px) {
                     width: 100%;
                     padding-bottom: 100% * math.div(1, mixins.$card-height-width-ratio);
@@ -58,7 +58,7 @@
         .card-grid {
             text-align: center;
 
-            .card-lazy-wrapper {
+            .card-image-wrapper {
                 @media (max-width: 659px) {
                     margin-right: 1.5%;
                     margin-bottom: 1.5%;
@@ -75,7 +75,7 @@
     }
 
     .card-grid {
-        .card-lazy-wrapper {
+        .card-image-wrapper {
             @media (max-width: 659px) {
                 width: 49.25%;
                 padding-bottom: 49.25% * mixins.$card-height-width-ratio;

@@ -69,7 +69,7 @@ describe.each([
         expect(document.querySelectorAll("img[src*='Food']")).toHaveLength(4);
     });
 
-    it("points every local href and src in the built HTML at a file that exists", () => {
+    it("points every local href, src and srcset in the built HTML at a file that exists", () => {
         const htmlFiles = globSync("**/*.html", { cwd: publishedFolder });
         const localAddresses = new Set(
             htmlFiles.flatMap((htmlFile) =>
@@ -107,8 +107,17 @@ function findCanonicalAddresses(document) {
 }
 
 function findLocalAddresses(document, pageUrl) {
-    return [...document.querySelectorAll("[href], [src]")]
-        .map((element) => new URL(element.getAttribute("href") ?? element.getAttribute("src"), pageUrl))
+    const linkedAddresses = [...document.querySelectorAll("[href], [src]")].map(
+        (element) => element.getAttribute("href") ?? element.getAttribute("src"),
+    );
+    const srcsetAddresses = [...document.querySelectorAll("[srcset]")].flatMap((element) =>
+        element
+            .getAttribute("srcset")
+            .split(", ")
+            .map((candidate) => candidate.split(" ")[0]),
+    );
+    return [...linkedAddresses, ...srcsetAddresses]
+        .map((address) => new URL(address, pageUrl))
         .filter((url) => url.origin === SITE_ORIGIN)
         .map((url) => url.pathname);
 }

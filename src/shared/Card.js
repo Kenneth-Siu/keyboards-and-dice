@@ -1,8 +1,9 @@
 export default class Card {
-    constructor(rawCard) {
+    constructor(rawCard, image) {
         this.cardId = rawCard.cardId;
         this.name = rawCard.name;
         this.imageName = rawCard.imageName;
+        this.image = image;
         this.cost = rawCard.cost;
         this.manaValue = rawCard.manaValue;
         this.color = rawCard.color;

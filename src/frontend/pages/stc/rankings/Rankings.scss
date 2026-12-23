@@ -136,7 +136,7 @@
         justify-content: flex-start;
         align-items: center;
 
-        .card-lazy-wrapper {
+        .card-image-wrapper {
             @media (max-width: 659px) {
                 width: 49.25%;
                 padding-bottom: 49.25% * mixins.$card-height-width-ratio;

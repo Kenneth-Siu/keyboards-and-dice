@@ -1,5 +1,6 @@
 import "./Downloads.scss";
-import twoaSplash from "../../../../../data/twoa/twoaSplash.jpg";
+import twoaSplash from "../../../../../data/twoa/twoaSplash.jpg?backdrop";
+import ResponsiveImage from "../../../components/ResponsiveImage.jsx";
 
 export default function Downloads() {
     return (
@@ -7,7 +8,7 @@ export default function Downloads() {
             <title>Downloads · The Worlds of Android · Keyboards &amp; Dice</title>
             <main className="twoa-downloads-page">
                 <div className="background-image-container">
-                    <img className="background-image" src={twoaSplash} />
+                    <ResponsiveImage image={twoaSplash} className="background-image" />
                 </div>
                 <div className="content">
                     <section>

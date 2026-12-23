@@ -4,8 +4,9 @@ import BlueManaSymbol from "../../../../../data/blueManaSymbol.svg";
 import BlackManaSymbol from "../../../../../data/blackManaSymbol.svg";
 import RedManaSymbol from "../../../../../data/redManaSymbol.svg";
 import GreenManaSymbol from "../../../../../data/greenManaSymbol.svg";
-import stcMainSplash from "../../../../../data/stcMainSplash.jpg";
+import stcMainSplash from "../../../../../data/stcMainSplash.jpg?backdrop";
 import "./Archetypes.scss";
+import ResponsiveImage from "../../../components/ResponsiveImage.jsx";
 
 export default function Rankings() {
     const [wuExpanded, setWuExpanded] = useState(false);
@@ -182,7 +183,7 @@ export default function Rankings() {
             <title>Archetypes · Space the Convergence · Keyboards &amp; Dice</title>
             <main className="archetypes-page">
                 <div className="background-image-container">
-                    <img className="background-image" src={stcMainSplash} />
+                    <ResponsiveImage image={stcMainSplash} className="background-image" />
                 </div>
                 <div className="container">
                     <h1>Archetypes</h1>

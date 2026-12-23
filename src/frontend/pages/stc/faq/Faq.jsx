@@ -26,7 +26,10 @@ import trojanHorse from "../../../../../data/cardImages/Trojan Horse.jpg";
 import theMartianLens from "../../../../../data/cardImages/The Martian Lens.jpg";
 import "./Faq.scss";
 import CardImage from "../../../components/cardImages/CardImage.jsx";
-import stcMainSplash from "../../../../../data/stcMainSplash.jpg";
+import stcMainSplash from "../../../../../data/stcMainSplash.jpg?backdrop";
+import ResponsiveImage from "../../../components/ResponsiveImage.jsx";
+
+const CARD_SIZES = "(max-width: 639px) min(90vw, 375px), (max-width: 1007px) 375px, 250px";
 
 export default function Faq() {
     return (
@@ -34,12 +37,12 @@ export default function Faq() {
             <title>Rules FAQ · Space the Convergence · Keyboards &amp; Dice</title>
             <main className="faq-page">
                 <div className="background-image-container">
-                    <img className="background-image" src={stcMainSplash} />
+                    <ResponsiveImage image={stcMainSplash} className="background-image" />
                 </div>
                 <div className="container">
                     <h1>Rules FAQ</h1>
                     <section>
-                        <CardImage src={cacheMapper} lazy />
+                        <CardImage image={cacheMapper} sizes={CARD_SIZES} />
                         <div className="section-content">
                             <h2>Arm</h2>
                             <blockquote>
@@ -72,7 +75,7 @@ export default function Faq() {
                         </div>
                     </section>
                     <section>
-                        <CardImage src={boardroomKeeper} lazy />
+                        <CardImage image={boardroomKeeper} sizes={CARD_SIZES} />
                         <div className="section-content">
                             <h2>Infiltrate</h2>
                             <blockquote>
@@ -100,7 +103,7 @@ export default function Faq() {
                         </div>
                     </section>
                     <section>
-                        <CardImage src={radiumTracker} lazy />
+                        <CardImage image={radiumTracker} sizes={CARD_SIZES} lazy />
                         <div className="section-content">
                             <h2>Reconstitute</h2>
                             <blockquote>
@@ -127,7 +130,7 @@ export default function Faq() {
                         </div>
                     </section>
                     <section>
-                        <CardImage src={plasmaReclaimer} lazy />
+                        <CardImage image={plasmaReclaimer} sizes={CARD_SIZES} lazy />
                         <div className="section-content">
                             <h2>Teleport</h2>
                             <blockquote>
@@ -229,7 +232,7 @@ export default function Faq() {
                     </section>
                     <h2>Individual Card FAQs</h2>
                     <section>
-                        <CardImage src={karnThePenitent} lazy />
+                        <CardImage image={karnThePenitent} sizes={CARD_SIZES} lazy />
                         <div className="section-content">
                             <h3>Karn the Penitent</h3>
                             <ul>
@@ -238,7 +241,7 @@ export default function Faq() {
                         </div>
                     </section>
                     <section>
-                        <CardImage src={suspensionSquad} lazy />
+                        <CardImage image={suspensionSquad} sizes={CARD_SIZES} lazy />
                         <div className="section-content">
                             <h3>Suspension Squad</h3>
                             <ul>
@@ -251,7 +254,7 @@ export default function Faq() {
                         </div>
                     </section>
                     <section>
-                        <CardImage src={triphibiousDropship} lazy />
+                        <CardImage image={triphibiousDropship} sizes={CARD_SIZES} lazy />
                         <div className="section-content">
                             <h3>Triphibious Dropship</h3>
                             <ul>
@@ -264,7 +267,7 @@ export default function Faq() {
                         </div>
                     </section>
                     <section>
-                        <CardImage src={turnTheTideOfBattle} lazy />
+                        <CardImage image={turnTheTideOfBattle} sizes={CARD_SIZES} lazy />
                         <div className="section-content">
                             <h3>Turn the Tide of Battle</h3>
                             <ul>
@@ -273,7 +276,7 @@ export default function Faq() {
                         </div>
                     </section>
                     <section>
-                        <CardImage src={coordinateScrambler} lazy />
+                        <CardImage image={coordinateScrambler} sizes={CARD_SIZES} lazy />
                         <div className="section-content">
                             <h3>Coordinate Scrambler</h3>
                             <ul>
@@ -295,7 +298,7 @@ export default function Faq() {
                         </div>
                     </section>
                     <section>
-                        <CardImage src={futureInsight} lazy />
+                        <CardImage image={futureInsight} sizes={CARD_SIZES} lazy />
                         <div className="section-content">
                             <h3>Future Insight</h3>
                             <ul>
@@ -307,7 +310,7 @@ export default function Faq() {
                         </div>
                     </section>
                     <section>
-                        <CardImage src={neutronFlow} lazy />
+                        <CardImage image={neutronFlow} sizes={CARD_SIZES} lazy />
                         <div className="section-content">
                             <h3>Neutron Flow</h3>
                             <ul>
@@ -319,7 +322,7 @@ export default function Faq() {
                         </div>
                     </section>
                     <section>
-                        <CardImage src={cloningVats} lazy />
+                        <CardImage image={cloningVats} sizes={CARD_SIZES} lazy />
                         <div className="section-content">
                             <h3>Cloning Vats</h3>
                             <ul>
@@ -331,7 +334,7 @@ export default function Faq() {
                         </div>
                     </section>
                     <section>
-                        <CardImage src={murmurTheCleaner} lazy />
+                        <CardImage image={murmurTheCleaner} sizes={CARD_SIZES} lazy />
                         <div className="section-content">
                             <h3>Murmur, the Cleaner</h3>
                             <ul>
@@ -362,7 +365,7 @@ export default function Faq() {
                         </div>
                     </section>
                     <section>
-                        <CardImage src={mysticOfTheUnder} lazy />
+                        <CardImage image={mysticOfTheUnder} sizes={CARD_SIZES} lazy />
                         <div className="section-content">
                             <h3>Mystic of the Under</h3>
                             <ul>
@@ -374,7 +377,7 @@ export default function Faq() {
                         </div>
                     </section>
                     <section>
-                        <CardImage src={theMoirai} lazy />
+                        <CardImage image={theMoirai} sizes={CARD_SIZES} lazy />
                         <div className="section-content">
                             <h3>The Moirai</h3>
                             <ul>
@@ -386,7 +389,7 @@ export default function Faq() {
                         </div>
                     </section>
                     <section>
-                        <CardImage src={wantedSpeedster} lazy />
+                        <CardImage image={wantedSpeedster} sizes={CARD_SIZES} lazy />
                         <div className="section-content">
                             <h3>Wanted Speedster</h3>
                             <ul>
@@ -399,7 +402,7 @@ export default function Faq() {
                         </div>
                     </section>
                     <section>
-                        <CardImage src={bioarchitect} lazy />
+                        <CardImage image={bioarchitect} sizes={CARD_SIZES} lazy />
                         <div className="section-content">
                             <h3>Bioarchitect</h3>
                             <ul>
@@ -411,7 +414,7 @@ export default function Faq() {
                         </div>
                     </section>
                     <section>
-                        <CardImage src={ingolfsCommand} lazy />
+                        <CardImage image={ingolfsCommand} sizes={CARD_SIZES} lazy />
                         <div className="section-content">
                             <h3>
                                 Murmur's Command, Wormcaller's Command, Ingolf's Command, Vuissance's Command, Ntombi's
@@ -446,7 +449,7 @@ export default function Faq() {
                         </div>
                     </section>
                     <section>
-                        <CardImage src={matterRedistributor} lazy />
+                        <CardImage image={matterRedistributor} sizes={CARD_SIZES} lazy />
                         <div className="section-content">
                             <h3>Matter Redistributor</h3>
                             <ul>
@@ -458,7 +461,7 @@ export default function Faq() {
                         </div>
                     </section>
                     <section>
-                        <CardImage src={acquisitorDelwani} lazy />
+                        <CardImage image={acquisitorDelwani} sizes={CARD_SIZES} lazy />
                         <div className="section-content">
                             <h3>Acquisitor Delwani</h3>
                             <ul>
@@ -471,7 +474,7 @@ export default function Faq() {
                         </div>
                     </section>
                     <section>
-                        <CardImage src={umidaKoto} lazy />
+                        <CardImage image={umidaKoto} sizes={CARD_SIZES} lazy />
                         <div className="section-content">
                             <h3>Umida Koto</h3>
                             <ul>
@@ -497,7 +500,7 @@ export default function Faq() {
                         </div>
                     </section>
                     <section>
-                        <CardImage src={theAion} lazy />
+                        <CardImage image={theAion} sizes={CARD_SIZES} lazy />
                         <div className="section-content">
                             <h3>The Aion</h3>
                             <ul>
@@ -510,7 +513,7 @@ export default function Faq() {
                         </div>
                     </section>
                     <section>
-                        <CardImage src={formling} lazy />
+                        <CardImage image={formling} sizes={CARD_SIZES} lazy />
                         <div className="section-content">
                             <h3>Formling</h3>
                             <ul>
@@ -529,7 +532,7 @@ export default function Faq() {
                         </div>
                     </section>
                     <section>
-                        <CardImage src={mutagenicSerum} lazy />
+                        <CardImage image={mutagenicSerum} sizes={CARD_SIZES} lazy />
                         <div className="section-content">
                             <h3>Mutagenic Serum</h3>
                             <ul>
@@ -538,7 +541,7 @@ export default function Faq() {
                         </div>
                     </section>
                     <section>
-                        <CardImage src={trojanHorse} lazy />
+                        <CardImage image={trojanHorse} sizes={CARD_SIZES} lazy />
                         <div className="section-content">
                             <h3>Trojan Horse</h3>
                             <ul>
@@ -552,7 +555,7 @@ export default function Faq() {
                         </div>
                     </section>
                     <section>
-                        <CardImage src={theMartianLens} lazy />
+                        <CardImage image={theMartianLens} sizes={CARD_SIZES} lazy />
                         <div className="section-content">
                             <h3>The Martian Lens</h3>
                             <ul>

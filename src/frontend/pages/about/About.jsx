@@ -1,7 +1,10 @@
 import "./About.scss";
-import aboutSplash from "../../../../data/aboutSplash.jpg";
+import aboutSplash from "../../../../data/aboutSplash.jpg?backdrop";
 import profilePicture from "../../../../data/profilePicture.jpg";
 import theGreatRaven from "../../../../data/The Great Raven.jpg";
+import ResponsiveImage from "../../components/ResponsiveImage.jsx";
+
+const PICTURE_SIZES = "300px";
 
 export default function About() {
     return (
@@ -9,11 +12,11 @@ export default function About() {
             <title>About · Keyboards &amp; Dice</title>
             <main className="about-page">
                 <div className="background-image-container">
-                    <img className="background-image" src={aboutSplash} />
+                    <ResponsiveImage image={aboutSplash} className="background-image" />
                 </div>
                 <div className="content">
                     <h1 className="page-heading">About me</h1>
-                    <img src={profilePicture} className="profile" />
+                    <ResponsiveImage image={profilePicture} sizes={PICTURE_SIZES} className="profile" />
                     <div className="work">
                         <p>
                             Hi! I'm Kenny. Like all people, I contain multitudes. Here are two of them: work and games.
@@ -70,7 +73,7 @@ export default function About() {
                             </li>
                         </ul>
                     </div>
-                    <img src={theGreatRaven} className="raven" />
+                    <ResponsiveImage image={theGreatRaven} sizes={PICTURE_SIZES} lazy className="raven" />
                 </div>
             </main>
         </>
