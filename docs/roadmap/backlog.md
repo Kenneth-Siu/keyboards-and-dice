@@ -32,7 +32,9 @@ Features, known bugs and small jobs that don't belong to a milestone yet. Add ea
 - **Share one copy of the card filters.** The gallery and the rankings page each have their own copy of the same colour and rarity filters, in `src/frontend/pages/stc/`.
 - **Remove code nothing uses,** such as `getCard` in `src/shared/cardList.js` and the `basePower` that `src/shared/Card.js` works out for each card. They're left over from drafting, which is already gone.
 - **Name each page's component after the page.** The components for the Space the Convergence print page and archetypes page are both called `Rankings`, and the Darkham Horror gallery's is called `Darkham`.
+- **Remove the setting for the site's path,** once [the domain step](m01-back-online/04-move-the-domain.md) is finished. Only the temporary address needed the site to work from a folder such as `/keyboards-and-dice/`. That covers `SITE_PATH` in the workflow and the root `CLAUDE.md`, `sitePath.js` and its test, `movePagesToTopFolder` in `react-router.config.js`, and the second build in `src/build.test.js`.
 
 ## Questions
 
+- **Make every address on the bare domain work?** GoDaddy sends `keyboardsanddice.com` to `www.keyboardsanddice.com`, but answers any other address there, such as `keyboardsanddice.com/stc`, with a 404. GitHub can redirect the bare domain instead, which should cover every address. [The domain step](m01-back-online/04-move-the-domain.md) says how, in its advice for when "Enforce HTTPS" is unavailable. Unless that advice calls for it sooner, wait until the step is finished.
 - **Show the token cards?** `data/cardImages/` has pictures of 12 cards the gallery doesn't show, such as `Soldier.jpg` and `Mech.jpg`. They look like tokens, which cards in the set may make.

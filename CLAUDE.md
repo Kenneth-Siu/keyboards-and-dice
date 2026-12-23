@@ -8,7 +8,7 @@ The website for three fan-made card game projects:
 
 There's also a home page and an About page. `src/routes.js` lists every page.
 
-It's built with React and React Router, which writes each page to its own HTML file. The site is online at `https://kenneth-siu.github.io/keyboards-and-dice/`, until [the domain step](docs/roadmap/m01-back-online/04-move-the-domain.md) moves it to `www.keyboardsanddice.com`. A push to `main` publishes it, once the checks pass: see `.github/workflows/check-and-deploy.yml`. The plan for the site is in [docs/roadmap/](docs/roadmap/README.md): one folder per milestone, one file per step. When asked to work on a step, find it there.
+It's built with React and React Router, which writes each page to its own HTML file. The site's address is `https://www.keyboardsanddice.com/`, once [the domain step](docs/roadmap/m01-back-online/04-move-the-domain.md) is finished. A push to `main` publishes it, once the checks pass: see `.github/workflows/check-and-deploy.yml`. The plan for the site is in [docs/roadmap/](docs/roadmap/README.md): one folder per milestone, one file per step. When asked to work on a step, find it there.
 
 ## This repo is public
 
@@ -47,7 +47,7 @@ npm run build
 - `.github/workflows/check-and-deploy.yml` runs the same commands on every pull request and before every deploy. When you change them here, change them there too.
 - `npm run format` fixes what the format check finds.
 - `npm run dev` shows the site while you work on it. To look at the built site, run `npx serve build/client`. It shows `404.html` for an address that doesn't exist, as GitHub Pages does.
-- The `SITE_PATH` environment variable is the path the site is served from. It's `/` when it isn't set, and the workflow sets it for the published site.
+- The `SITE_PATH` environment variable is the path the site is served from. It's `/` when it isn't set, and the workflow sets it to `/` for the published site too.
 
 A change that only touches `docs/`, `.claude/` or markdown files has nothing to run.
 
