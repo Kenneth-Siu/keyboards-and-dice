@@ -16,5 +16,5 @@ Examples from this repo's plan of the step rules in [CLAUDE.md](CLAUDE.md). Use 
 
 - **A clean dividing line:** deploying and moving the domain are two steps. The site can be checked at its GitHub address before the real one points to it.
 - **Nothing to replace later:** the images are made lighter after the new build tool is in, so nothing is set up for the old one and then redone.
-- **Brought in when first used:** the workflow that publishes the site comes with [the deploy step](m01-back-online/03-deploy-to-github-pages.md), not with the static site step before it.
+- **Brought in when first used:** the workflow that publishes the site comes with [the deploy step](m01-back-online/x-03-deploy-to-github-pages.md), not with the static site step before it.
 - **A deliberate break from the rule:** [the static site step](m01-back-online/x-02-static-site.md) was large, because React, the router, the build tool and the server all depended on each other's versions. Changing one at a time would have meant making each work with old packages that the next change removes.

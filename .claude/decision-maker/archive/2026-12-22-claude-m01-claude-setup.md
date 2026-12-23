@@ -116,7 +116,7 @@ An unfinished deploy step then stays first in the list, so the next session sees
 - Docs reviewer — nothing has `x-` unless its work is finished, and a wrong status is High — .claude/agents/docs-reviewer.md:72-94
 - `vibe` — renames the step before committing, and stops if an earlier step it needs isn't finished — .claude/skills/vibe/SKILL.md:29 and :42-47
 - `open-pr` — marks the step done before pushing, and links to the `x-` name — .claude/skills/open-pr/SKILL.md:50 and :110
-- Deploy step — criteria about the published site — docs/roadmap/m01-back-online/03-deploy-to-github-pages.md:11
+- Deploy step — criteria about the published site — docs/roadmap/m01-back-online/x-03-deploy-to-github-pages.md:11
 - Domain step — merging is job 3 of 4, and the last can take a day — docs/roadmap/m01-back-online/04-move-the-domain.md:12-16
 - Docs-writing skill — give each rule one home and link to it — .claude/skills/docs-writing/SKILL.md
 - Checked with nothing relevant: principles, context, archive, changelog, PR 1 comments
@@ -314,7 +314,7 @@ Few people will hit it. The site's only link to the page has no number, so someo
 **Proposed:** Ask the owner now: "Is 'I'm currently looking for work as an Engineering Manager' still true?" Then:
 - **Still true:** leave the sentence and add nothing to step 03.
 - **Not true:** add a criterion to step 03 that the sentence ends at "By day, I work in tech." before the first deploy. The rest of the bio still waits.
-- **No answer yet:** add this open question to `03-deploy-to-github-pages.md`: "**Is the home page's "I'm currently looking for work as an Engineering Manager" still true?** Only the owner knows. Recommended: ask before the first deploy, and leave the sentence as it is unless they say it's out of date. If it is, cut that part and leave the rest for the bio milestone."
+- **No answer yet:** add this open question to `x-03-deploy-to-github-pages.md`: "**Is the home page's "I'm currently looking for work as an Engineering Manager" still true?** Only the owner knows. Recommended: ask before the first deploy, and leave the sentence as it is unless they say it's out of date. If it is, cut that part and leave the rest for the bio milestone."
 
 **Why:** Only the owner can answer, and it's a yes or no that doesn't need the new bio. The question affects the deploy step, and the roadmap rules put a question in the step it affects. The recommendation should be to leave the words alone, because `/vibe simple` takes the recommended answer without asking. Recommending removal could let an agent edit the owner's description of themselves without their say.
 
@@ -350,14 +350,14 @@ Few people will hit it. The site's only link to the page has no number, so someo
 **Kind:** engineering
 
 **Proposed:**
-- Add a criterion to `03-deploy-to-github-pages.md`: "A pull request into `main` runs the same checks and builds the site, but publishes nothing. The result shows on the pull request, and these runs don't hold up a deploy."
+- Add a criterion to `x-03-deploy-to-github-pages.md`: "A pull request into `main` runs the same checks and builds the site, but publishes nothing. The result shows on the pull request, and these runs don't hold up a deploy."
 - In the backlog's "Automatic updates for packages", change the last sentence to say it needs the static site step and the deploy step first, because the deploy step adds checks on pull requests.
 - Don't make the checks a required rule for merging. Nobody has asked for that.
 
 **Why:** The need exists already: cloud sessions open pull requests today, and the owner decides whether to merge them. Step 03 is writing a workflow with these same checks, so running them on pull requests is a small addition, and it's free for a public repo. It also removes something the backlog idea is waiting for. Leaving it would be reasonable too, since the backlog records the need and a failed check never reaches the live site.
 
 **Found while deciding:**
-- Deploy step — checks run on a push to `main`, and a failure publishes nothing — docs/roadmap/m01-back-online/03-deploy-to-github-pages.md:7
+- Deploy step — checks run on a push to `main`, and a failure publishes nothing — docs/roadmap/m01-back-online/x-03-deploy-to-github-pages.md:7
 - Backlog — automatic updates need checks that run on pull requests — docs/roadmap/backlog.md:18
 - How the user works — cloud work happens while they're away and ends as a pull request — .claude/workflow.md, "In a cloud session: hands-off"
 - Open-pr skill — the agent runs the checks and writes the results in the description — .claude/skills/open-pr/SKILL.md:97-112

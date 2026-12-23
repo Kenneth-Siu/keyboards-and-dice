@@ -385,7 +385,7 @@ The layouts already share the parts that matter, `MainNavBar` and `SubNavBar`. W
 - The config and its only user — `react-router.config.js:8`, `src/build.test.js:25`
 - `code-clarity` skill, "A comment must name the bug it stops" and "Disqualifiers" — no comments on what a value is for or who uses it — `.claude/skills/code-clarity/SKILL.md`
 - `react-router build --help`, run in a scratch copy of the repo — no option sets the output folder
-- Deploy step — already says the files to publish are in `build/client` after `npm run build` — `docs/roadmap/m01-back-online/03-deploy-to-github-pages.md`, "Additional information"
+- Deploy step — already says the files to publish are in `build/client` after `npm run build` — `docs/roadmap/m01-back-online/x-03-deploy-to-github-pages.md`, "Additional information"
 - Archive, entry 37 — an earlier run chose a clearer name over a comment for a hard-to-read pattern. The call was auto-accepted, so it only shows what was proposed — `.claude/decision-maker/archive/2026-12-22-claude-m01-claude-setup-2.md`, entry 37
 - Checked with nothing relevant: `principles.md` and `context.md` (both empty), the static site step, changelog. The branch has no PR yet.
 
@@ -417,7 +417,7 @@ The layouts already share the parts that matter, `MainNavBar` and `SubNavBar`. W
 
 **Found while deciding:**
 - Static site step — there are commands to format, lint, test and build, and "Checks" gives them — `docs/roadmap/m01-back-online/x-02-static-site.md`, "The checks"
-- Deploy step — a push runs every check, then builds and publishes. The files come from `build/client` after `npm run build` — `docs/roadmap/m01-back-online/03-deploy-to-github-pages.md`
+- Deploy step — a push runs every check, then builds and publishes. The files come from `build/client` after `npm run build` — `docs/roadmap/m01-back-online/x-03-deploy-to-github-pages.md`
 - Lighter images step — the original images stay in the repo, and a command makes the smaller ones — `docs/roadmap/m02-up-to-date/01-lighter-images.md`
 - The tests — start the build tool directly, with their own output folders, and delete them afterwards — `src/build.test.js:18-30`
 - Timings from a scratch copy, 2026-12-23 — one build 4.5 to 5.2 seconds, all tests about 15 seconds. These ran on Node 22, not the pinned Node 26.
