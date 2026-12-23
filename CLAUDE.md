@@ -8,7 +8,7 @@ The website for three fan-made card game projects:
 
 There's also a home page and an About page. `src/routes.js` lists every page.
 
-It's built with React and React Router, which writes each page to its own HTML file. The site isn't online: its old hosting is switched off. The plan to bring it back is in [docs/roadmap/](docs/roadmap/README.md): one folder per milestone, one file per step. When asked to work on a step, find it there.
+It's built with React and React Router, which writes each page to its own HTML file. The site is online at `https://kenneth-siu.github.io/keyboards-and-dice/`, until [the domain step](docs/roadmap/m01-back-online/04-move-the-domain.md) moves it to `www.keyboardsanddice.com`. A push to `main` publishes it, once the checks pass: see `.github/workflows/check-and-deploy.yml`. The plan for the site is in [docs/roadmap/](docs/roadmap/README.md): one folder per milestone, one file per step. When asked to work on a step, find it there.
 
 ## This repo is public
 
@@ -22,10 +22,11 @@ Before every push, local or cloud, run the check in step 2 of the [open-pr skill
 
 ## Rules for the whole site
 
-- **The site must be able to run as plain files, with no server.** It's going to be hosted on GitHub Pages, which is free and can't run code. Anything only the browser knows, such as the `?players=2` in an address, can't be in the built file, so a page reads it after it loads. Don't add anything that needs a server, a database or a sign-in.
+- **The site must be able to run as plain files, with no server.** It's hosted on GitHub Pages, which is free and can't run code. Anything only the browser knows, such as the `?players=2` in an address, can't be in the built file, so a page reads it after it loads. Don't add anything that needs a server, a database or a sign-in.
 - **The site keeps its own look.** Its style is deliberate and part of what it is. Don't redesign it, swap it for a more usual look, or bring in a component library.
 - **The code stays plain JavaScript.** The owner decided against TypeScript, so don't move to it or suggest it.
 - **Every address keeps working.** Other websites link to these pages and downloads. If a page has to move, its old address must still get people there. This covers pages and files with a fixed address, not the addresses the build makes up for images, styles and scripts, which have a code in them.
+- **Two pages have no links to them, on purpose.** The owner wants to keep `/stc/rankings` and `/stc/archetypes`, so don't remove them or link to them. They aren't secret, so don't hide them from search engines either.
 - **Some images live on other sites.** Two of the owner's other repos are published at `kenneth-siu.github.io/darkham-horror-card-images` and `kenneth-siu.github.io/space-the-convergence-images`. The first holds the Darkham Horror print pages' images and PDFs. The second holds the card images that `public/spaceTheConvergence.xml` gives to Cockatrice, a program for playing card games online. Renaming a file there breaks something here, and nothing in this repo will show it.
 - **Moving one Darkham Horror card moves the rest.** `src/shared/darkhamCardList.js` is one long list of images, and each group of cards is a start and end position in it. After adding or removing an image, update every group that comes after it.
 
@@ -43,9 +44,10 @@ npm test
 npm run build
 ```
 
+- `.github/workflows/check-and-deploy.yml` runs the same commands on every pull request and before every deploy. When you change them here, change them there too.
 - `npm run format` fixes what the format check finds.
 - `npm run dev` shows the site while you work on it. To look at the built site, run `npx serve build/client`. It shows `404.html` for an address that doesn't exist, as GitHub Pages does.
-- The `SITE_PATH` environment variable is the path the site is served from. It's `/` when it isn't set.
+- The `SITE_PATH` environment variable is the path the site is served from. It's `/` when it isn't set, and the workflow sets it for the published site.
 
 A change that only touches `docs/`, `.claude/` or markdown files has nothing to run.
 
@@ -55,7 +57,7 @@ A change that only touches `docs/`, `.claude/` or markdown files has nothing to 
 
 Check the `CLAUDE_CODE_REMOTE` environment variable to see where you're running. [.claude/workflow.md](.claude/workflow.md) explains the two ways of working.
 
-- **In a local session** (`CLAUDE_CODE_REMOTE` isn't `true`): commit straight to `main` when a piece of work is done. You don't need to ask before committing. Push only when the user says to, because a push to `main` will publish the site once [the deploy step](docs/roadmap/m01-back-online/03-deploy-to-github-pages.md) is done. Don't create a branch or a pull request.
+- **In a local session** (`CLAUDE_CODE_REMOTE` isn't `true`): commit straight to `main` when a piece of work is done. You don't need to ask before committing. Push only when the user says to, because a push to `main` publishes the site. Don't create a branch or a pull request.
 - **In a Claude Code cloud session** (`CLAUDE_CODE_REMOTE` is `true`): commit to the branch the session started on and push it. Never switch to `main` or push to it. GitHub requests go through a proxy that blocks GraphQL, so `gh pr` commands fail: use the REST API with `gh api` instead. When the work is done, run the `open-pr` skill to open a pull request into `main`. Don't ask first, and never merge your own pull request. The owner merges it, or a coordinating session does, as "Who merges" below says.
 
 ### Who merges

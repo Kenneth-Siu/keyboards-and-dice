@@ -43,6 +43,20 @@ describe.each([
         expect(document.querySelector("main").childElementCount).toBeGreaterThan(0);
     });
 
+    it.each(Object.keys(PAGE_TITLES))("tells search engines the real address of %s", (address) => {
+        const { document } = readPage(path.join(address, "index.html"));
+
+        expect(findCanonicalAddresses(document)).toEqual([
+            `https://www.keyboardsanddice.com${path.posix.join(address, "/")}`,
+        ]);
+    });
+
+    it("gives search engines no real address for the Page Not Found page", () => {
+        const { document } = readPage("404.html");
+
+        expect(findCanonicalAddresses(document)).toEqual([]);
+    });
+
     it("has the Page Not Found page as 404.html", () => {
         const { document } = readPage("404.html");
 
@@ -87,6 +101,10 @@ describe.each([
         return existsSync(file) && (statSync(file).isFile() || existsSync(path.join(file, "index.html")));
     }
 });
+
+function findCanonicalAddresses(document) {
+    return [...document.head.querySelectorAll("link[rel='canonical']")].map((link) => link.href);
+}
 
 function findLocalAddresses(document, pageUrl) {
     return [...document.querySelectorAll("[href], [src]")]

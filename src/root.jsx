@@ -1,4 +1,5 @@
 import { Links, Outlet, Scripts } from "react-router";
+import CanonicalLink from "./frontend/components/CanonicalLink.jsx";
 import ScrollToTop from "./frontend/components/ScrollToTop.js";
 import "./cssreset.css";
 import "./root.scss";
@@ -19,6 +20,7 @@ export default function Root() {
                 <link rel="mask-icon" href={`${SITE_PATH}safari-pinned-tab.svg`} color="#5bbad5" />
                 <meta name="msapplication-TileColor" content="#da532c" />
                 <meta name="theme-color" content="#ffffff" />
+                <CanonicalLink />
                 <Links />
             </head>
             <body>

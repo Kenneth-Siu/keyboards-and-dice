@@ -4,7 +4,7 @@ Point `www.keyboardsanddice.com` at the new site, so old links work again.
 
 ## Acceptance criteria
 
-- The `SITE_PATH` environment variable from [the static site step](x-02-static-site.md) is `/`, so the site is built for `www.keyboardsanddice.com`.
+- The `SITE_PATH` environment variable that `.github/workflows/check-and-deploy.yml` sets is `/`, so the site is built for `www.keyboardsanddice.com`.
 - The root `CLAUDE.md` gives the new address.
 - **After merging:** `https://www.keyboardsanddice.com` shows the new site, and `http://` goes to `https://`.
 - **After merging:** `keyboardsanddice.com` still sends people to `www.keyboardsanddice.com`, over both `http://` and `https://`.

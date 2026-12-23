@@ -5,7 +5,7 @@ Features, known bugs and small jobs that don't belong to a milestone yet. Add ea
 ## Waiting on the owner
 
 - **Refresh the bio,** a milestone of its own in [README.md](README.md). It starts when the owner knows what they want the About page, and the About section on the home page, to say. Notes for then:
-  - The home page says "I'm currently looking for work as an Engineering Manager".
+  - The home page now says only "By day, I work in tech." about work. The About page still says "I'm moving toward engineering management".
   - The About page has the typo "I grew up solve puzzles".
   - The About page says "9+ years of experience", which goes out of date each year. A start year wouldn't.
   - The words are in `src/frontend/pages/about/About.jsx` and the last section of `src/frontend/pages/home/Home.jsx`. Both places need to agree.
@@ -17,11 +17,12 @@ Features, known bugs and small jobs that don't belong to a milestone yet. Add ea
 - **Search and filters in the card galleries.** Search by a card's name or words, and filter the two Arkham Horror galleries, which have no filters today. The Space the Convergence gallery already filters by colour and rarity.
 - **Open a card at full size** from a gallery, with its name, and a link that can be shared.
 - **Links to single questions in the rules FAQ,** so someone can share one answer.
-- **Automatic updates for packages.** Pull requests that raise package versions by themselves, with the checks run on each one, so the site doesn't fall years behind again. It needs [the deploy step](m01-back-online/03-deploy-to-github-pages.md) first, which adds the checks on pull requests.
+- **Automatic updates for packages.** Pull requests that raise package versions by themselves, with the checks run on each one, so the site doesn't fall years behind again.
 
 ## Bugs
 
 - **A bad number of players breaks the Darkham Horror scenario print page.** `?players=abc`, `-1` or `1.5` shows an error instead of the cards, `0` leaves some supply cards out, and `5` prints supply cards for five players. Tests marked `it.fails` in `src/pages.test.jsx` cover it. Anything but a whole number from one to four should count as four, as no number does today. It's in `src/frontend/pages/darkham/printAndPlay/PrintAndPlayScenario.jsx`.
+- **The site's name is cut off in the main menu.** In a window about 1280 px wide, "Keyboards & Dice" wraps onto two lines and its bottom is cut off. The old site did the same. It's in `src/frontend/components/navBars/`.
 
 ## Small jobs
 
@@ -34,5 +35,4 @@ Features, known bugs and small jobs that don't belong to a milestone yet. Add ea
 
 ## Questions
 
-- **Should people be able to find the rankings and archetypes pages?** `/stc/rankings` and `/stc/archetypes` work, but no page links to them. The owner decides whether to add them to the menu, leave them hidden or remove them.
 - **Show the token cards?** `data/cardImages/` has pictures of 12 cards the gallery doesn't show, such as `Soldier.jpg` and `Mech.jpg`. They look like tokens, which cards in the set may make.
