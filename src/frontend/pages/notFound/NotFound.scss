@@ -1,15 +1,21 @@
 @use "../../components/colors.scss";
 @use "../../components/mixins.scss";
 @use "../../components/responsive.scss";
-@use "../../components/navBars/MainNavBar.scss";
+
+body:has(.not-found-page) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
 
 .not-found-page {
     position: relative;
+    display: flex;
+    flex-grow: 1;
     @include mixins.blurred-background-image(0.2);
 
     .container {
         @include responsive.container;
-        @include MainNavBar.pageHeightMinusMainNavBar;
         color: colors.$color-1;
         position: relative;
         display: flex;

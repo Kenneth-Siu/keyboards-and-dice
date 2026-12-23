@@ -13,10 +13,10 @@ Remove the files, code and settings that nothing uses any more, so the repo hold
   - `data/saved-cards.cardconjurer`, `data/kndLogo_inkscape.svg` and `data/cardPlaceholder.pdn`;
   - the three `data/magic-*` folders;
   - `PlayerCards.txt`, `EncounterSetCards.txt` and `ScenarioCards.txt` in `src/shared/`.
-- `data/Darkham/Collected-Front-Face - Copy.jpg` and `- Copy (2).jpg` have names that say they're different pictures. The Darkham Horror page still shows both.
-- Each Arkham Horror card's name is in one list, which the two galleries and the two campaigns' home pages use. Today each page types the names beside the pictures.
+- `data/Darkham/Collected-Front-Face - Copy.jpg` and `- Copy (2).jpg` are renamed, to names that say they're different pictures. The Darkham Horror page still shows both.
+- Each Arkham Horror card's name is in one list, which the two galleries, the two campaigns' home pages and the site's home page use. Today each page types the names beside the pictures.
 - Code that nothing uses is gone, such as `getCard` in `src/shared/cardList.js` and the `basePower` that `src/shared/Card.js` works out for each card.
-- Each page's component is named after its page. Today the components for the Space the Convergence print page and archetypes page are both called `Rankings`, and the Darkham Horror gallery's is called `Darkham`.
+- Each page's component is named after its page. Today the components for the Space the Convergence print page and archetypes page are both called `Rankings`, the Darkham Horror gallery's is called `Darkham`, and the Worlds of Android gallery's is called `Investigators`.
 - The site has no setting for its path, because it's always served from `/`. That covers `SITE_PATH` in the workflow and the root `CLAUDE.md`, `sitePath.js` and its test, `movePagesToTopFolder` in `react-router.config.js`, and the second build in `src/build.test.js`.
 - Every page looks and works as it did before.
 

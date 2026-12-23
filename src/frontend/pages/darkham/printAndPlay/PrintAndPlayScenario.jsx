@@ -3,11 +3,9 @@ import { useLocation } from "react-router";
 import cardList from "../../../../shared/darkhamCardList.js";
 import "./PrintAndPlay.scss";
 import PrintedCard from "./PrintedCard.jsx";
+import { DEFAULT_NUMBER_OF_PLAYERS, readNumberOfPlayers } from "./numberOfPlayers.js";
 import PageHead from "../../../components/PageHead.jsx";
 import previewImage from "../../../../../data/Darkham/darkhamSplash.jpg?preview";
-
-const ALLOWED_NUMBERS_OF_PLAYERS = [1, 2, 3, 4];
-const DEFAULT_NUMBER_OF_PLAYERS = 4;
 
 export default function DarkhamPrintAndPlayScenario() {
     const { search } = useLocation();
@@ -142,11 +140,6 @@ export default function DarkhamPrintAndPlayScenario() {
             </main>
         </>
     );
-}
-
-function readNumberOfPlayers(search) {
-    const numberOfPlayers = Number(new URLSearchParams(search).get("players"));
-    return ALLOWED_NUMBERS_OF_PLAYERS.includes(numberOfPlayers) ? numberOfPlayers : DEFAULT_NUMBER_OF_PLAYERS;
 }
 
 function getCardImages(group) {

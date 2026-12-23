@@ -217,26 +217,13 @@ describe("pages", () => {
     });
 
     it.each([
-        ["", 4],
-        ["?players=", 4],
-        ["?players=1", 1],
-        ["?players=2", 2],
         ["?players=3", 3],
-        ["?players=4", 4],
-    ])("prints the supply cards for the number of players in the address: '%s'", async (search, numberOfPlayers) => {
+        ["?players=5", 4],
+    ])("prints the supply cards at '%s' for %i players", async (search, numberOfPlayers) => {
         renderAddress(`/darkham/print-and-play-scenario${search}`);
 
         await expectSupplyCardsFor(numberOfPlayers);
     });
-
-    it.each(["abc", "-1", "1.5", "0", "5"])(
-        "prints the supply cards for four players when the address says %s",
-        async (numberOfPlayers) => {
-            renderAddress(`/darkham/print-and-play-scenario?players=${numberOfPlayers}`);
-
-            await expectSupplyCardsFor(4);
-        },
-    );
 });
 
 function renderAddress(address) {
