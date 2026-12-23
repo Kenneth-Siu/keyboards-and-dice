@@ -2,14 +2,20 @@ import "./Downloads.scss";
 import stcMainSplash from "../../../../../data/stcMainSplash.jpg?backdrop";
 import { Link } from "react-router";
 import ResponsiveImage from "../../../components/ResponsiveImage.jsx";
+import PageHead from "../../../components/PageHead.jsx";
+import previewImage from "../../../../../data/downloadsSplash.jpg?preview";
 
 export default function Downloads() {
     return (
         <>
-            <title>Downloads · Space the Convergence · Keyboards &amp; Dice</title>
+            <PageHead
+                title="Downloads · Space the Convergence"
+                description="How to play Space the Convergence, a fan-made Magic: The Gathering set, online with Cockatrice or in person with cards you print yourself."
+                previewImage={previewImage}
+            />
             <main className="downloads-page">
                 <div className="background-image-container">
-                    <ResponsiveImage image={stcMainSplash} className="background-image" />
+                    <ResponsiveImage image={stcMainSplash} alt="" className="background-image" />
                 </div>
                 <div className="content">
                     <section>

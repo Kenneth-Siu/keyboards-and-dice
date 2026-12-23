@@ -1,14 +1,20 @@
 import "./Downloads.scss";
 import twoaSplash from "../../../../../data/twoa/twoaSplash.jpg?backdrop";
 import ResponsiveImage from "../../../components/ResponsiveImage.jsx";
+import PageHead from "../../../components/PageHead.jsx";
+import previewImage from "../../../../../data/twoa/downloadsSplash.jpg?preview";
 
 export default function Downloads() {
     return (
         <>
-            <title>Downloads · The Worlds of Android · Keyboards &amp; Dice</title>
+            <PageHead
+                title="Downloads · The Worlds of Android"
+                description="What's available for playing The Worlds of Android, a fan-made campaign for Arkham Horror: The Card Game."
+                previewImage={previewImage}
+            />
             <main className="twoa-downloads-page">
                 <div className="background-image-container">
-                    <ResponsiveImage image={twoaSplash} className="background-image" />
+                    <ResponsiveImage image={twoaSplash} alt="" className="background-image" />
                 </div>
                 <div className="content">
                     <section>

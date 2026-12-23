@@ -8,7 +8,7 @@ const SITE_PATH = import.meta.env.BASE_URL;
 
 export default function Root() {
     return (
-        <html lang="">
+        <html lang="en">
             <head>
                 <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
                 <meta charSet="utf-8" />

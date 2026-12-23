@@ -2,6 +2,9 @@ import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router";
 import cardList from "../../../../shared/darkhamCardList.js";
 import "./PrintAndPlay.scss";
+import PrintedCard from "./PrintedCard.jsx";
+import PageHead from "../../../components/PageHead.jsx";
+import previewImage from "../../../../../data/Darkham/darkhamSplash.jpg?preview";
 
 const DEFAULT_NUMBER_OF_PLAYERS = 4;
 
@@ -14,7 +17,11 @@ export default function DarkhamPrintAndPlayScenario() {
     }, [search]);
     return (
         <>
-            <title>Print and Play (Scenario Cards) · Darkham Horror · Keyboards &amp; Dice</title>
+            <PageHead
+                title="Print and Play (Scenario Cards) · Darkham Horror"
+                description="The scenario cards for Darkham Horror, a fan-made campaign for Arkham Horror: The Card Game, sized to print from your browser."
+                previewImage={previewImage}
+            />
             <main className="darkham-print-and-play-page">
                 <section>
                     <h1>Encounter sets</h1>
@@ -138,7 +145,7 @@ export default function DarkhamPrintAndPlayScenario() {
 
 function getCardImages(group) {
     return cardList.cardImages.slice(group.startIndex, group.endIndex).map((cardImage, index) => {
-        return <img key={group.startIndex + index} src={cardImage} />;
+        return <PrintedCard key={group.startIndex + index} src={cardImage} />;
     });
 }
 
@@ -152,13 +159,13 @@ function getDungeonSuppliesImages(numberOfPlayers) {
                 case 0:
                 // Holy Water
                 case 3:
-                    return <img key={index} src={cardImage} />;
+                    return <PrintedCard key={index} src={cardImage} />;
                 // Torch
                 case 6:
                     return (
                         <React.Fragment key={index}>
-                            <img src={cardImage} />
-                            <img src={cardImage} />
+                            <PrintedCard src={cardImage} />
+                            <PrintedCard src={cardImage} />
                         </React.Fragment>
                     );
                 // Food
@@ -172,12 +179,12 @@ function getDungeonSuppliesImages(numberOfPlayers) {
                 case 5:
                     return <React.Fragment key={index}>{getCopies(cardImage, numberOfPlayers * 2)}</React.Fragment>;
             }
-            return <img key={index} src={cardImage} />;
+            return <PrintedCard key={index} src={cardImage} />;
         });
 }
 
 function getCopies(cardImage, numberOfCopies) {
     return Array(numberOfCopies)
         .fill(cardImage)
-        .map((src, copyIndex) => <img key={copyIndex} src={src} />);
+        .map((src, copyIndex) => <PrintedCard key={copyIndex} src={src} />);
 }

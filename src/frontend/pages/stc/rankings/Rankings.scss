@@ -90,7 +90,6 @@
 
             &:focus {
                 border-color: colors.$color-3-strong;
-                outline: none;
             }
 
             &.selected {
@@ -120,7 +119,7 @@
         }
 
         td.fade {
-            color: color.scale(colors.$color-1, $alpha: -80%);
+            color: color.scale(colors.$color-1, $alpha: -35%);
         }
     }
 

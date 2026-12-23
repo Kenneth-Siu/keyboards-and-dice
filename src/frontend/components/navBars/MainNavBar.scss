@@ -61,6 +61,11 @@ $main-navbar-large-height: 3rem;
         text-decoration: none;
     }
 
+    // A line outside the link would be cut off by the menu's edge.
+    a:focus-visible {
+        outline-offset: -2px;
+    }
+
     .home {
         flex-grow: 1;
         @include responsive.responsive(width, 100%, 100%, auto);

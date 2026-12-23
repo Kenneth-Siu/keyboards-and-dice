@@ -24,6 +24,8 @@ import zahyaSadeghi from "../../../../../data/twoa/investigators/ZahyaSadeghi.jp
 import "./Home.scss";
 import { Link } from "react-router";
 import ResponsiveImage from "../../../components/ResponsiveImage.jsx";
+import PageHead from "../../../components/PageHead.jsx";
+import previewImage from "../../../../../data/twoa/twoaSplash.jpg?preview";
 
 const BOX_SIZES = "(max-width: 639px) 70vw, (max-width: 1007px) 452px, 370px";
 const ENCOUNTER_CARD_SIZES = "(max-width: 639px) 31vw, (max-width: 1007px) 197px, 272px";
@@ -32,10 +34,14 @@ const INVESTIGATOR_SIZES = "(max-width: 639px) 33vw, (max-width: 1007px) 211px, 
 export default function Home() {
     return (
         <>
-            <title>The Worlds of Android · Keyboards &amp; Dice</title>
+            <PageHead
+                title="The Worlds of Android"
+                description="A fan-made campaign for Arkham Horror: The Card Game, based on Android: Netrunner, with 11 scenarios and 12 new investigators."
+                previewImage={previewImage}
+            />
             <main className="twoa-page">
                 <section className="overview">
-                    <ResponsiveImage image={twoaSplash} className="background-image" />
+                    <ResponsiveImage image={twoaSplash} alt="" className="background-image" />
                     <div className="container">
                         <h1>A New Way of Seeing</h1>
                         <div className="box-div">
@@ -49,9 +55,14 @@ export default function Home() {
                             </div>
                             <div className="box-canvas">
                                 <div className="box-elements">
-                                    <ResponsiveImage image={boxCover} sizes={BOX_SIZES} className="box-cover" />
-                                    <ResponsiveImage image={boxTop} sizes={BOX_SIZES} className="box-top" />
-                                    <ResponsiveImage image={boxSide} className="box-side" />
+                                    <ResponsiveImage
+                                        image={boxCover}
+                                        alt="Box cover for The Worlds of Android"
+                                        sizes={BOX_SIZES}
+                                        className="box-cover"
+                                    />
+                                    <ResponsiveImage image={boxTop} alt="" sizes={BOX_SIZES} className="box-top" />
+                                    <ResponsiveImage image={boxSide} alt="" className="box-side" />
                                 </div>
                             </div>
                         </div>
@@ -70,7 +81,7 @@ export default function Home() {
                     </div>
                 </section>
                 <section className="downloads">
-                    <ResponsiveImage image={downloadsSplash} lazy className="background-image" />
+                    <ResponsiveImage image={downloadsSplash} alt="" lazy className="background-image" />
                     <div className="container">
                         <h1>Campaign Expansion</h1>
                         <p>
@@ -81,25 +92,35 @@ export default function Home() {
                         <div className="canvas encounters">
                             <ResponsiveImage
                                 image={edgeOfTheNetwork}
+                                alt="Edge of the Network"
                                 sizes={ENCOUNTER_CARD_SIZES}
                                 lazy
                                 className="card edge-of-the-network"
                             />
-                            <ResponsiveImage image={cobra} sizes={ENCOUNTER_CARD_SIZES} lazy className="card cobra" />
+                            <ResponsiveImage
+                                image={cobra}
+                                alt="Cobra"
+                                sizes={ENCOUNTER_CARD_SIZES}
+                                lazy
+                                className="card cobra"
+                            />
                             <ResponsiveImage
                                 image={brainMachineInterface}
+                                alt="Brain-Machine Interface"
                                 sizes={ENCOUNTER_CARD_SIZES}
                                 lazy
                                 className="card brain-machine-interface"
                             />
                             <ResponsiveImage
                                 image={arEnhancedSecurity}
+                                alt="AR-Enhanced Security"
                                 sizes={ENCOUNTER_CARD_SIZES}
                                 lazy
                                 className="card ar-enhanced-security"
                             />
                             <ResponsiveImage
                                 image={postedBounty}
+                                alt="Posted Bounty"
                                 sizes={ENCOUNTER_CARD_SIZES}
                                 lazy
                                 className="card posted-bounty"
@@ -118,7 +139,7 @@ export default function Home() {
                     </div>
                 </section>
                 <section className="player-cards">
-                    <ResponsiveImage image={playerCardsSplash} lazy className="background-image" />
+                    <ResponsiveImage image={playerCardsSplash} alt="" lazy className="background-image" />
                     <div className="container">
                         <h1>Investigator Expansion</h1>
                         <p>
@@ -131,67 +152,84 @@ export default function Home() {
                         <div className="canvas player-cards">
                             <ResponsiveImage
                                 image={gabrielSantiago}
+                                alt="Gabriel Santiago"
                                 sizes={INVESTIGATOR_SIZES}
                                 lazy
                                 className="card landscape"
                             />
                             <ResponsiveImage
                                 image={hoshikoShiro}
+                                alt="Hoshiko Shiro"
                                 sizes={INVESTIGATOR_SIZES}
                                 lazy
                                 className="card landscape"
                             />
                             <ResponsiveImage
                                 image={quetzal}
+                                alt="Quetzal"
                                 sizes={INVESTIGATOR_SIZES}
                                 lazy
                                 className="card landscape"
                             />
                             <ResponsiveImage
                                 image={reinaRoja}
+                                alt="Reina Roja"
                                 sizes={INVESTIGATOR_SIZES}
                                 lazy
                                 className="card landscape"
                             />
                             <ResponsiveImage
                                 image={fenris}
+                                alt="Fenris"
                                 sizes={INVESTIGATOR_SIZES}
                                 lazy
                                 className="card landscape"
                             />
                             <ResponsiveImage
                                 image={hayleyKaplan}
+                                alt="Hayley Kaplan"
                                 sizes={INVESTIGATOR_SIZES}
                                 lazy
                                 className="card landscape"
                             />
                             <ResponsiveImage
                                 image={sunnyLebeau}
+                                alt="Sunny Lebeau"
                                 sizes={INVESTIGATOR_SIZES}
                                 lazy
                                 className="card landscape"
                             />
-                            <ResponsiveImage image={maxx} sizes={INVESTIGATOR_SIZES} lazy className="card landscape" />
+                            <ResponsiveImage
+                                image={maxx}
+                                alt="MaxX"
+                                sizes={INVESTIGATOR_SIZES}
+                                lazy
+                                className="card landscape"
+                            />
                             <ResponsiveImage
                                 image={rielleKitPeddler}
+                                alt='Rielle "Kit" Peddler'
                                 sizes={INVESTIGATOR_SIZES}
                                 lazy
                                 className="card landscape"
                             />
                             <ResponsiveImage
                                 image={armandGeistWalker}
+                                alt='Armand "Geist" Walker'
                                 sizes={INVESTIGATOR_SIZES}
                                 lazy
                                 className="card landscape"
                             />
                             <ResponsiveImage
                                 image={taoSalonga}
+                                alt="Tāo Salonga"
                                 sizes={INVESTIGATOR_SIZES}
                                 lazy
                                 className="card landscape"
                             />
                             <ResponsiveImage
                                 image={zahyaSadeghi}
+                                alt="Zahya Sadeghi"
                                 sizes={INVESTIGATOR_SIZES}
                                 lazy
                                 className="card landscape"

@@ -3,20 +3,31 @@ import aboutSplash from "../../../../data/aboutSplash.jpg?backdrop";
 import profilePicture from "../../../../data/profilePicture.jpg";
 import theGreatRaven from "../../../../data/The Great Raven.jpg";
 import ResponsiveImage from "../../components/ResponsiveImage.jsx";
+import PageHead from "../../components/PageHead.jsx";
+import previewImage from "../../../../data/aboutSplash.jpg?preview";
 
 const PICTURE_SIZES = "300px";
 
 export default function About() {
     return (
         <>
-            <title>About · Keyboards &amp; Dice</title>
+            <PageHead
+                title="About"
+                description="About Kenny, the maker of Keyboards & Dice, with sections on work and games and links for getting in touch."
+                previewImage={previewImage}
+            />
             <main className="about-page">
                 <div className="background-image-container">
-                    <ResponsiveImage image={aboutSplash} className="background-image" />
+                    <ResponsiveImage image={aboutSplash} alt="" className="background-image" />
                 </div>
                 <div className="content">
                     <h1 className="page-heading">About me</h1>
-                    <ResponsiveImage image={profilePicture} sizes={PICTURE_SIZES} className="profile" />
+                    <ResponsiveImage
+                        image={profilePicture}
+                        alt="Kenny, smiling"
+                        sizes={PICTURE_SIZES}
+                        className="profile"
+                    />
                     <div className="work">
                         <p>
                             Hi! I'm Kenny. Like all people, I contain multitudes. Here are two of them: work and games.
@@ -73,7 +84,13 @@ export default function About() {
                             </li>
                         </ul>
                     </div>
-                    <ResponsiveImage image={theGreatRaven} sizes={PICTURE_SIZES} lazy className="raven" />
+                    <ResponsiveImage
+                        image={theGreatRaven}
+                        alt="A cartoon raven"
+                        sizes={PICTURE_SIZES}
+                        lazy
+                        className="raven"
+                    />
                 </div>
             </main>
         </>

@@ -57,7 +57,7 @@ Tests are the spec, so never assert a result you know is wrong. A test that asse
 
 Place each case at the cheapest level that would actually catch the bug:
 
-- **Unit** — plain functions, such as the ones that filter cards or pick a group's images. Most cases live here: unit tests are fast, precise, and cheap to maintain, so cover every branch and edge at this level. Pass values in, check the value that comes back. When a change touches logic that sits inside a page component, as the card filters do today, move that logic into an exported plain function and test it there. The `no-split-for-tests` rule in [code-design](../code-design/SKILL.md) allows this, because the function does real work.
+- **Unit** — plain functions, such as the ones that filter cards or pick a group's images. Most cases live here: unit tests are fast, precise, and cheap to maintain, so cover every branch and edge at this level. Pass values in, check the value that comes back. When a change touches logic that sits inside a page component, move that logic into an exported plain function and test it there. The `no-split-for-tests` rule in [code-design](../code-design/SKILL.md) allows this, because the function does real work.
 - **Page** — render a page and check what's on it. Use it for a break a unit test can't see: a page that fails to render, or a control that isn't connected to its logic. Keep these few, and don't cover every branch again here.
 - **By eye** — how a page looks, on a phone-sized and a desktop-sized screen, and how the print pages print. Never test how something looks, such as its styles, sizes or colours. That test only repeats the code. Change the look on purpose and it fails, but break the look and it still passes.
 

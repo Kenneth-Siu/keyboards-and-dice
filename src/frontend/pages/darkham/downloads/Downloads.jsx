@@ -2,14 +2,20 @@ import "./Downloads.scss";
 import darkhamSplash from "../../../../../data/Darkham/darkhamSplash.jpg?backdrop";
 import { Link } from "react-router";
 import ResponsiveImage from "../../../components/ResponsiveImage.jsx";
+import PageHead from "../../../components/PageHead.jsx";
+import previewImage from "../../../../../data/Darkham/darkhamSplash.jpg?preview";
 
 export default function Downloads() {
     return (
         <>
-            <title>Downloads · Darkham Horror · Keyboards &amp; Dice</title>
+            <PageHead
+                title="Downloads · Darkham Horror"
+                description="The campaign guide and cards for Darkham Horror, a fan-made campaign for Arkham Horror: The Card Game, ready to print and play."
+                previewImage={previewImage}
+            />
             <main className="darkham-downloads-page">
                 <div className="background-image-container">
-                    <ResponsiveImage image={darkhamSplash} className="background-image" />
+                    <ResponsiveImage image={darkhamSplash} alt="" className="background-image" />
                 </div>
                 <div className="content">
                     <section>

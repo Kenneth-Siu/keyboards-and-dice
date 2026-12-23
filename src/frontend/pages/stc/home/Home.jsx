@@ -12,6 +12,8 @@ import shadowlightInfiltrator from "../../../../../data/cardImages/Shadowlight I
 import acquisitorDelwani from "../../../../../data/cardImages/Acquisitor Delwani.jpg";
 import { getRandomKarnFlavorText } from "./karnFlavorTexts.js";
 import ResponsiveImage from "../../../components/ResponsiveImage.jsx";
+import PageHead from "../../../components/PageHead.jsx";
+import previewImage from "../../../../../data/stcMainSplash.jpg?preview";
 
 const CARD_SIZES = "240px";
 
@@ -23,10 +25,14 @@ export default function StcHome() {
     }, []);
     return (
         <>
-            <title>Space the Convergence · Keyboards &amp; Dice</title>
+            <PageHead
+                title="Space the Convergence"
+                description="A fan-made science-fiction expansion for Magic: The Gathering with 273 cards and four new mechanics, created especially for drafting."
+                previewImage={previewImage}
+            />
             <main className="stc-home-page">
                 <section className="mechanics">
-                    <ResponsiveImage image={stcMainSplash} className="background-image" />
+                    <ResponsiveImage image={stcMainSplash} alt="" className="background-image" />
                     <div className="content">
                         <h1>The Future is Now</h1>
                         <div className="two-column">
@@ -49,26 +55,35 @@ export default function StcHome() {
                         </div>
                         <div className="mechanics-showcase">
                             <figure>
-                                <CardImage image={timeParadox} sizes={CARD_SIZES} />
+                                <CardImage image={timeParadox} alt="Time Paradox" sizes={CARD_SIZES} />
                                 <figcaption>New Mechanic: Teleport</figcaption>
                             </figure>
                             <figure>
-                                <CardImage image={kushakResearchCouncil} sizes={CARD_SIZES} />
+                                <CardImage
+                                    image={kushakResearchCouncil}
+                                    alt="Kushak Research Council"
+                                    sizes={CARD_SIZES}
+                                />
                                 <figcaption>New Mechanic: Reconstitute</figcaption>
                             </figure>
                             <figure>
-                                <CardImage image={shadowlightInfiltrator} sizes={CARD_SIZES} lazy />
+                                <CardImage
+                                    image={shadowlightInfiltrator}
+                                    alt="Shadowlight Infiltrator"
+                                    sizes={CARD_SIZES}
+                                    lazy
+                                />
                                 <figcaption>New Mechanic: Infiltrate</figcaption>
                             </figure>
                             <figure>
-                                <CardImage image={acquisitorDelwani} sizes={CARD_SIZES} lazy />
+                                <CardImage image={acquisitorDelwani} alt="Acquisitor Delwani" sizes={CARD_SIZES} lazy />
                                 <figcaption>New Mechanic: Arm</figcaption>
                             </figure>
                         </div>
                     </div>
                 </section>
                 <section className="faq">
-                    <ResponsiveImage image={rulesFaqSplash} lazy className="background-image" />
+                    <ResponsiveImage image={rulesFaqSplash} alt="" lazy className="background-image" />
                     <div className="content">
                         <h1>Rules FAQ</h1>
                         <p>Frequently asked rules questions about both the new mechanics and cards in the set.</p>
@@ -78,7 +93,7 @@ export default function StcHome() {
                     </div>
                 </section>
                 <section className="downloads">
-                    <ResponsiveImage image={downloadsSplash} lazy className="background-image" />
+                    <ResponsiveImage image={downloadsSplash} alt="" lazy className="background-image" />
                     <div className="content">
                         <h1>Downloads</h1>
                         <p>
@@ -91,7 +106,7 @@ export default function StcHome() {
                     </div>
                 </section>
                 <section className="karn">
-                    <ResponsiveImage image={karnSplash} lazy className="background-image" />
+                    <ResponsiveImage image={karnSplash} alt="" lazy className="background-image" />
                     <div className="content">
                         <p className="karn-quotation">{karnQuotation}</p>
                     </div>

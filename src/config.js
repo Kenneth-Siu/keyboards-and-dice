@@ -1,3 +1,6 @@
+export const SITE_NAME = "Keyboards & Dice";
+export const SITE_ORIGIN = "https://www.keyboardsanddice.com";
+
 export const MYTHIC_RARITY = "M";
 export const RARE_RARITY = "R";
 export const UNCOMMON_RARITY = "U";

@@ -1,6 +1,5 @@
 import { useLocation, useMatches } from "react-router";
-
-const REAL_SITE_ORIGIN = "https://www.keyboardsanddice.com";
+import { SITE_ORIGIN } from "../../config.js";
 
 export default function CanonicalLink() {
     const { pathname } = useLocation();
@@ -9,5 +8,5 @@ export default function CanonicalLink() {
         return null;
     }
     const pathnameWithTrailingSlash = pathname.endsWith("/") ? pathname : `${pathname}/`;
-    return <link rel="canonical" href={`${REAL_SITE_ORIGIN}${pathnameWithTrailingSlash}`} />;
+    return <link rel="canonical" href={`${SITE_ORIGIN}${pathnameWithTrailingSlash}`} />;
 }
