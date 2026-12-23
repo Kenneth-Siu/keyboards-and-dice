@@ -10,3 +10,8 @@ Facts the user has given about the site, one per line, each with its source and 
 
 - One main background picture, the spaceship over a planet, is used for all the Space the Convergence pages. The owner in [commit 8f1ce23](https://github.com/Kenneth-Siu/keyboards-and-dice/commit/8f1ce23), 2025-06-10.
 - On the Darkham Horror image site, file names call a location's unrevealed side its back, such as `Abbey-Back-Face`. Where many locations share one unrevealed picture, a number straight after `Front-Face` marks it instead, such as `Abattoir-Front-Face (2)`. The owner in `src/shared/darkhamCardList.js`, [commit 4c3893b](https://github.com/Kenneth-Siu/keyboards-and-dice/commit/4c3893b6b024fae9ae2f252aa79f7f9fdf3e35fe), 2022-03-31.
+
+## Downloads
+
+- The files in the [print version of The Worlds of Android](https://github.com/Kenneth-Siu/arkham-horror-the-worlds-of-android) are current. The owner, passed on by the coordinating session, 2026-12-23.
+- Both Tabletop Simulator mods are still on Steam, and their sections on the downloads pages stay as they are for now. The owner, passed on by the coordinating session, 2026-12-23.

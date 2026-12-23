@@ -1,6 +1,6 @@
 # 2026-12-23: The build makes the smaller images
 
-[The lighter images step](../m02-up-to-date/x-01-lighter-images.md) asked for a command that makes smaller images from the originals. That command is `npm run build`, using the package `vite-imagetools`. The smaller images aren't saved in the repo, so they can't go out of date and the repo doesn't grow. The cost is a slower build and more files to publish.
+[The lighter images step](../x-m02-up-to-date/x-01-lighter-images.md) asked for a command that makes smaller images from the originals. That command is `npm run build`, using the package `vite-imagetools`. The smaller images aren't saved in the repo, so they can't go out of date and the repo doesn't grow. The cost is a slower build and more files to publish.
 
 These choices were made while building it, without asking the owner:
 

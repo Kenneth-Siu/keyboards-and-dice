@@ -6,6 +6,7 @@ import { promisify } from "node:util";
 import axe from "axe-core";
 import { JSDOM } from "jsdom";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { findAddresses } from "../linkedAddresses.js";
 import { NOT_FOUND_TITLE, PAGE_TITLES } from "./expectedPageTitles.js";
 
 const BUILD_TIMEOUT_MS = 120_000;
@@ -179,16 +180,7 @@ function findCanonicalAddresses(document) {
 }
 
 function findLocalAddresses(document, pageUrl) {
-    const linkedAddresses = [...document.querySelectorAll("[href], [src]")].map(
-        (element) => element.getAttribute("href") ?? element.getAttribute("src"),
-    );
-    const srcsetAddresses = [...document.querySelectorAll("[srcset]")].flatMap((element) =>
-        element
-            .getAttribute("srcset")
-            .split(", ")
-            .map((candidate) => candidate.split(" ")[0]),
-    );
-    return [...linkedAddresses, ...srcsetAddresses]
+    return findAddresses(document)
         .map((address) => new URL(address, pageUrl))
         .filter((url) => url.origin === PLACEHOLDER_ORIGIN)
         .map((url) => url.pathname);

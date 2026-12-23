@@ -8,7 +8,7 @@ Scope: branch against main
 
 **Before this change:** The example read "The site is at a temporary address", with a link to the domain step while that step was unfinished.
 
-**What this change does:** The domain step is now finished and its file and folder are renamed with `x-`. The diff swaps in another real, unfinished step: "The Steam links on the downloads pages are dead", linked to `m02-up-to-date/02-links-and-downloads.md`. That statement is true today and the link works.
+**What this change does:** The domain step is now finished and its file and folder are renamed with `x-`. The diff swaps in another real, unfinished step: "The Steam links on the downloads pages are dead", linked to `x-m02-up-to-date/x-02-links-and-downloads.md`. That statement is true today and the link works.
 
 **Issue:** The issue is real but small. The example was already built this way, so this change continues the weakness rather than creating it. The example has to describe something unfinished, so it goes out of date whenever its step is finished. That has already happened twice in two days: from the deploy step to the domain step, and now to the Steam links. It will happen again when the Steam links are dealt with. Each time, someone has to find a new unfinished step and rewrite a line whose lesson hasn't changed. If they miss it, the skill has a broken link and an untrue statement about the site.
 
@@ -28,7 +28,7 @@ The rule and what it teaches stay the same, and finishing a step never touches t
 
 **Found while deciding:**
 - Git history of the line, 22 to 23 December 2026 — the example has used three real steps in two days. It began with the deploy step, moved to the domain step when the site went online, and moves to the Steam links here — https://github.com/Kenneth-Siu/keyboards-and-dice/commit/820148d, https://github.com/Kenneth-Siu/keyboards-and-dice/commit/99b6bea, https://github.com/Kenneth-Siu/keyboards-and-dice/commit/75cb4f0
-- Links and downloads step — it will fix, replace or remove the dead Steam links, which makes the new example untrue. It's the second step of the current milestone, so that isn't far off — `docs/roadmap/m02-up-to-date/02-links-and-downloads.md`
+- Links and downloads step — it will fix, replace or remove the dead Steam links, which makes the new example untrue. It's the second step of the current milestone, so that isn't far off — `docs/roadmap/x-m02-up-to-date/x-02-links-and-downloads.md`
 - Roadmap rules — a finished step is renamed, then the whole repo is searched for the old name, `.claude/` included, and every link is fixed. So a real link here always causes an edit later — `docs/roadmap/CLAUDE.md`, "Marking work done"
 - Docs-writing skill — warns against content that goes out of date by itself, such as lists of files. It also teaches with a made-up example already, the "before and after" one that starts "Suppose a folder's `CLAUDE.md`" — `.claude/skills/docs-writing/SKILL.md:27`, and "Example: before and after"
 - Docs reviewer's rules — made-up examples are fine when clearly labelled, so a placeholder path won't be reported as a missing file — `.claude/agents/docs-reviewer.md:58`

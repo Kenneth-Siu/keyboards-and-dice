@@ -41,7 +41,7 @@ I built this version in a copy and measured it:
 The page tests, lint and format check pass with it.
 
 **Found while deciding:**
-- Lighter images step: images at the top load straight away, and visitors get only what they're about to see — `docs/roadmap/m02-up-to-date/x-01-lighter-images.md:3`, `:8`
+- Lighter images step: images at the top load straight away, and visitors get only what they're about to see — `docs/roadmap/x-m02-up-to-date/x-01-lighter-images.md:3`, `:8`
 - The 400-pixel distance — `src/frontend/components/ResponsiveImage.jsx:3`
 - The gallery's count of 8 — `src/frontend/pages/stc/cardImageGallery/CardImageGallery.jsx:32`, `:119`
 - Trial in a copy outside the repo, 23 December 2026: nine window sizes with scripts off, then the old, current and proposed builds on a simulated slow connection — results given above
@@ -81,7 +81,7 @@ The page tests, lint and format check pass with it.
 - Trial in a copy outside the repo, 2026-12-23 — a wrong folder in the print page's key, or in its pattern, each failed the test "prints every copy of every Space the Convergence card from its original file, without waiting for scrolling". A wrong folder in `cardList.js` failed four page tests — `src/pages.test.jsx`, `src/shared/cardList.js:4`, `src/frontend/pages/stc/printAndPlay/PrintAndPlay.jsx:6`
 - Vite's documentation, checked 2026-12-23 — every argument to `import.meta.glob` must be a literal, not a variable — https://vite.dev/guide/features.html
 - Design rules `find-the-documented-home`, `second-consumer` and `one-fact-one-home` — `.claude/skills/code-design/SKILL.md`
-- Lighter images step — the print page must print at today's quality or better — `docs/roadmap/m02-up-to-date/x-01-lighter-images.md`
+- Lighter images step — the print page must print at today's quality or better — `docs/roadmap/x-m02-up-to-date/x-01-lighter-images.md`
 - Checked with nothing relevant: `principles.md` (no rules yet), `context.md`, archive, backlog, git history. The branch has no PR.
 
 **Agent confidence:** 70 — two design rules pull in opposite directions. A second page needing the originals, or a strict reading of `one-fact-one-home`, would change the call.
@@ -118,7 +118,7 @@ The 12 are `Assassin`, `Equipment`, `Kushak Propagator`, `Kushak Scion`, `Mech`,
 - The pictures — the two I opened, `Soldier.jpg` and `Kushak Scion.jpg`, say "Token Creature" and are numbered 002/012 and 005/012, so the backlog no longer needs to say "they look like tokens"
 - The Cockatrice file lists all 12 names. Its pictures come from another repo, so moving these doesn't affect it — `public/spaceTheConvergence.xml`
 - Backlog question on showing the token cards — `docs/roadmap/backlog.md:40`
-- Lighter images step — the originals stay in the repo — `docs/roadmap/m02-up-to-date/x-01-lighter-images.md`
+- Lighter images step — the originals stay in the repo — `docs/roadmap/x-m02-up-to-date/x-01-lighter-images.md`
 - Checked with nothing relevant: `principles.md` (no rules yet), `context.md`, archive. The branch has no PR.
 
 **Agent confidence:** 82 — nothing written covers this. The call would change if the owner decides to show the tokens now, or doesn't want these files moved.
@@ -152,7 +152,7 @@ The 12 are `Assassin`, `Equipment`, `Kushak Propagator`, `Kushak Scion`, `Mech`,
 - Saving a hand-made WebP in `data/` would allow a tidy style sheet. But the step wants a command to make the smaller images from the originals.
 
 **Found while deciding:**
-- Lighter images step — modern format on all but the print pages, smaller images made by a command, and a warning about a copy of the placeholder per card — `docs/roadmap/m02-up-to-date/x-01-lighter-images.md:7`, `:14`, `:20`
+- Lighter images step — modern format on all but the print pages, smaller images made by a command, and a warning about a copy of the placeholder per card — `docs/roadmap/x-m02-up-to-date/x-01-lighter-images.md:7`, `:14`, `:20`
 - Measured on the built site, 2026-12-23 — with the repeated style removed, `/stc/card-image-gallery` goes from 9,410 to 9,252 bytes compressed, and `/stc/rankings` from 9,218 to 9,025 — `src/frontend/components/cardImages/CardImage.jsx:13`
 - Trial build of the suggested fix, 2026-12-23 — it works, with no copies in the HTML, but the style sheet uses the 7,035-byte PNG. The gallery page is 9,259 bytes compressed
 - Past call on the step's placeholder note — it was about copies of the picture, and left the choice to whoever builds the step. It was auto-accepted, so it's weak evidence — `.claude/decision-maker/archive/2026-12-23-claude-m01-static-site.md`, entry 26
@@ -194,7 +194,7 @@ The width was also chosen on purpose. The changelog says nothing goes below 320,
 - Trial build without 320, in a copy outside the repo, 2026-12-23 — the shared card script went from 34,970 to 31,071 bytes compressed. Three built pages load that script
 - Sizes of all 285 pairs — on average 28.9 KB and 36.4 KB
 - Changelog — no width below 320, and why. An agent made this choice without asking the owner — `docs/roadmap/changelog/2026-12-23-build-makes-smaller-images.md`
-- Lighter images step — images should be close to the size they're drawn — `docs/roadmap/m02-up-to-date/x-01-lighter-images.md`
+- Lighter images step — images should be close to the size they're drawn — `docs/roadmap/x-m02-up-to-date/x-01-lighter-images.md`
 - The widths — `vite.config.js:7`
 - Checked with nothing relevant: `principles.md` (no rules yet), `context.md`, archive, backlog. The branch has no PR.
 
@@ -230,7 +230,7 @@ The width was also chosen on purpose. The changelog says nothing goes below 320,
 The step makes sure images aren't left out in one place only, `/stc/print-and-play`, and a test covers that. The main pages now behave as the galleries always have. The changelog note already lists choices made without asking the owner, so the cost belongs there, where they can overrule it.
 
 **Found while deciding:**
-- Lighter images step: images wait for scrolling, and only the print page must not leave any out — `docs/roadmap/m02-up-to-date/x-01-lighter-images.md:8`, `:11`
+- Lighter images step: images wait for scrolling, and only the print page must not leave any out — `docs/roadmap/x-m02-up-to-date/x-01-lighter-images.md:8`, `:11`
 - Changelog note: lists choices made without asking the owner, including why the browser's own setting was turned down — `docs/roadmap/changelog/2026-12-23-build-makes-smaller-images.md:9`
 - Browser documentation: `loading="lazy"` only delays images when JavaScript is on — https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img#loading
 - Cards placed by counting elements — `src/frontend/pages/home/Home.scss:185-227`, `src/frontend/pages/twoa/home/Home.scss:154-209`
@@ -395,7 +395,7 @@ The site stays the same.
 
 **Found while deciding:**
 - Roadmap rule — a step is finished once every criterion is checked, and its name waits only for checks that need the work on `main` — `docs/roadmap/CLAUDE.md:20`
-- The criterion — `docs/roadmap/m02-up-to-date/x-01-lighter-images.md:13`
+- The criterion — `docs/roadmap/x-m02-up-to-date/x-01-lighter-images.md:13`
 - `vibe` skill — marks the step done before the review and before the pull request opens — `.claude/skills/vibe/SKILL.md`, "Step 3: Build it and update the step"
 - Static site step, 2026-12-23 — renamed in commit 11f79e0, before PR 2 opened. The PR then listed the differences and the `npm audit` problems its criteria asked for — https://github.com/Kenneth-Siu/keyboards-and-dice/pull/2
 - Measurements — before and after figures for all 17 pages exist, so the table can be written now
@@ -432,7 +432,7 @@ I tried the test in a copy with finding 2's changes. It passed on correct code. 
 
 **Found while deciding:**
 - `test-writing` skill: what page tests are for, and what is left to the eye — `.claude/skills/test-writing/SKILL.md:61-62`
-- Lighter images step: top images load straight away, and later ones wait for scrolling — `docs/roadmap/m02-up-to-date/x-01-lighter-images.md:8`
+- Lighter images step: top images load straight away, and later ones wait for scrolling — `docs/roadmap/x-m02-up-to-date/x-01-lighter-images.md:8`
 - The untested links — `src/frontend/pages/stc/cardImageGallery/CardImageGallery.jsx:119`, `src/frontend/components/cardImages/CardImage.jsx:11`
 - A similar test in the same file checks that the print page doesn't wait for scrolling — `src/pages.test.jsx`, "prints every copy of every Space the Convergence card…"
 - Trial in a clean copy outside the repo, 23 December 2026: both breaks pass today's tests and fail the new one

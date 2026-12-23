@@ -12,6 +12,10 @@ Features, known bugs and small jobs that don't belong to a milestone yet. Add ea
   - The owner reads the final words before they're published.
   - The owner confirms they still want to show the profile picture and the LinkedIn, GitHub and Discord links. If the picture stays, it can also be the About page's link preview, which shows the green background for now.
 
+- **Look at the two Tabletop Simulator mods again.** They're still on Steam, but the wording on `/darkham/downloads` and `/twoa/downloads` may be out of date. Check these with the owner:
+  - `/twoa/downloads` says the mod doesn't have the investigators yet, and that they're "coming soon".
+  - Both pages ask for the _Arkham Super Complete Edition_ mod, and say it's no longer on Steam Workshop. They don't say where else to get it.
+
 ## Ideas
 
 - **Search and filters in the card galleries.** Search by a card's name or words, and filter the two Arkham Horror galleries, which have no filters today. The Space the Convergence gallery already filters by colour and rarity.
@@ -36,5 +40,5 @@ Features, known bugs and small jobs that don't belong to a milestone yet. Add ea
 
 ## Questions
 
-- **Make every address on the bare domain work?** GoDaddy sends `keyboardsanddice.com` to `www.keyboardsanddice.com`, but answers any other address there, such as `keyboardsanddice.com/stc`, with a 404. GitHub can redirect the bare domain instead, which should cover every address. [The domain step](x-m01-back-online/x-04-move-the-domain.md) says how, in its advice for when "Enforce HTTPS" is unavailable.
+- **Does `https://` work on the bare domain yet?** GitHub now sends every `http://` address on `keyboardsanddice.com` to the same page on `www.keyboardsanddice.com`. On 23 December 2026, `https://keyboardsanddice.com` still showed a security warning, because GitHub hadn't made its certificate. Open `https://keyboardsanddice.com/stc`: once it goes to the right page, remove this question.
 - **Show the token cards?** `data/cardImages/tokens/` has pictures of 12 token cards the gallery doesn't show, such as `Soldier.jpg` and `Mech.jpg`.

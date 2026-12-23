@@ -7,7 +7,7 @@ Finished steps and milestones have `x-` in front of their name, such as `x-01-br
 | Milestone                             | What it's for                                                      | Status     |
 | ------------------------------------- | ------------------------------------------------------------------ | ---------- |
 | [M1: Back online](x-m01-back-online/) | The old site is on the web again, on its own address, at no cost   | Done       |
-| [M2: Up to date](m02-up-to-date/)     | Pages open quickly, links work, and everyone can find and use them | Planned    |
+| [M2: Up to date](x-m02-up-to-date/)   | Pages open quickly, links work, and everyone can find and use them | Done       |
 | Refresh the bio                       | The site says what the owner wants to say about themselves now     | Waiting    |
 | M3: Something new                     | For the owner to choose from the [backlog](backlog.md)             | Title only |
 

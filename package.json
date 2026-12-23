@@ -19,6 +19,7 @@
     "scripts": {
         "dev": "react-router dev",
         "build": "react-router build",
+        "check-links": "npm run build && node checkLinks.js",
         "format": "prettier --write .",
         "format:check": "prettier --check .",
         "lint": "eslint --max-warnings 0 .",

@@ -158,7 +158,7 @@ Anyone sharing the direct link from then on has one that keeps working, and M2 c
 - A build of today's code — the file came out as `static/media/spaceTheConvergence.1cd53119.xml`
 - Git history — the file was edited repeatedly in April and May 2022, last on 15 May 2022, and each edit would have changed the address — https://github.com/Kenneth-Siu/keyboards-and-dice/commit/8157d1e
 - Vite documentation — imported files get coded names, and files in the public folder keep theirs — https://vite.dev/guide/assets
-- Links step — asks for the file to load in current Cockatrice, which may mean editing it — docs/roadmap/m02-up-to-date/02-links-and-downloads.md:9
+- Links step — asks for the file to load in current Cockatrice, which may mean editing it — docs/roadmap/x-m02-up-to-date/x-02-links-and-downloads.md:9
 - Live check, 22 December 2026 — the old coded address answers 503, like the rest of the old site
 - Checked with nothing relevant: principles, context, archive, changelog, PR 1 comments
 
