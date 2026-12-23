@@ -15,7 +15,7 @@ It's built with React and React Router, which writes each page to its own HTML f
 Anyone can read every file, commit message and pull request here, including everything in `.claude/`, and nothing pushed can be taken back. So never write any of these in one:
 
 - anything about the owner as a person that the site itself doesn't already say;
-- the names, code or plans of the owner's other projects, apart from the two image sites below;
+- the names, code or plans of the owner's other projects, apart from the repos named in "Some images and files live elsewhere" below;
 - keys, tokens or passwords.
 
 Before every push, local or cloud, run the check in step 2 of the [open-pr skill](.claude/skills/open-pr/SKILL.md) on every commit not yet pushed. In a local session, read that step and run only it, because the skill itself stops there. If it finds something you can't take out, don't push, and tell the user.
@@ -34,7 +34,7 @@ Before every push, local or cloud, run the check in step 2 of the [open-pr skill
 - **The site has to work with a keyboard and a screen reader.** Give every image `alt` text: a card's name, a short description for a picture that says something, or `""` for decoration. Give a button that only shows a symbol a name, and give a symbol that says something `role="img"` and an `aria-label`.
   - `npm test` finds images with no `alt` text and serious problems in the built HTML. If you add decoration with a new class, add the class to the list in that test, in `src/build.test.js`.
   - The tests can't see everything. Check by hand that every link and button works from the keyboard and shows an outline, that symbols have names, and that new text is easy to read over its picture.
-- **Some images live on other sites.** Two of the owner's other repos are published at `kenneth-siu.github.io/darkham-horror-card-images` and `kenneth-siu.github.io/space-the-convergence-images`. The first holds the Darkham Horror print pages' images and PDFs. The second holds the card images that `public/spaceTheConvergence.xml` gives to Cockatrice, a program for playing card games online. Renaming a file there breaks something here, and nothing in this repo will show it.
+- **Some images and files live elsewhere.** Two of the owner's other repos are published at `kenneth-siu.github.io/darkham-horror-card-images` and `kenneth-siu.github.io/space-the-convergence-images`. The first holds the Darkham Horror print pages' images and PDFs. The second holds the card images that `public/spaceTheConvergence.xml` gives to Cockatrice, a program for playing card games online. A third public repo, [arkham-horror-the-worlds-of-android](https://github.com/Kenneth-Siu/arkham-horror-the-worlds-of-android), holds the print version of The Worlds of Android, which `/twoa/downloads` links to. Moving or renaming a file in any of them breaks something here. Only `npm run check-links` will show it.
 - **Moving one Darkham Horror card moves the rest.** `src/shared/darkhamCardList.js` is one long list of images, and each group of cards is a start and end position in it. After adding or removing an image, update every group that comes after it.
 
 ## Checks
@@ -54,6 +54,7 @@ npm run build
 - `.github/workflows/check-and-deploy.yml` runs the same commands on every pull request and before every deploy. When you change them here, change them there too.
 - `npm run format` fixes what the format check finds.
 - `npm run dev` shows the site while you work on it. To look at the built site, run `npx serve build/client`. It shows `404.html` for an address that doesn't exist, as GitHub Pages does.
+- `npm run check-links` builds the site, then checks every address it and the Cockatrice file point to on other sites. Run it by hand after changing one of those addresses. It isn't one of the checks above, so another site being down never stops a release.
 - The `SITE_PATH` environment variable is the path the site is served from. It's `/` when it isn't set, and the workflow sets it to `/` for the published site too.
 
 A change that only touches `docs/`, `.claude/` or markdown files has nothing to run.

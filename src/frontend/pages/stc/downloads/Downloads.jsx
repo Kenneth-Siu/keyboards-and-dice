@@ -38,7 +38,9 @@ export default function Downloads() {
                                 <span className="mono-space">Card Database &gt; Add custom sets/cards</span>.
                             </li>
                             <li>Select the file you downloaded earlier and click "Open".</li>
-                            <li>Restart Cockatrice.</li>
+                            <li>
+                                Cockatrice will reload its cards. If it asks whether to enable the new set, click "Yes".
+                            </li>
                             <li>
                                 <em>
                                     (You can delete the file you downloaded earlier if you like. You don't need it any

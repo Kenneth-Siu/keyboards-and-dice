@@ -10,7 +10,7 @@ Examples from this repo's plan of the step rules in [CLAUDE.md](CLAUDE.md). Use 
 
 - **Say what a visitor gets, not how the code does it.** [Lighter images](m02-up-to-date/x-01-lighter-images.md) says an image loads only when the visitor scrolls near it. It doesn't say which package or attribute does that.
 - **Name the tool when choosing it is the decision.** [The static site step](x-m01-back-online/x-02-static-site.md) names React Router's framework mode and a second choice, because the point of the step is to replace the build tool.
-- **Put facts someone would have to look up again under additional information.** [Links and downloads](m02-up-to-date/02-links-and-downloads.md) lists which links were dead, and the date they were checked.
+- **Put facts someone would have to look up again under additional information.** [Links and downloads](m02-up-to-date/02-links-and-downloads.md) says what was found when the links were checked, and the date.
 
 ## Splitting
 

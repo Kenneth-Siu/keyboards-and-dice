@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <cockatrice_carddatabase version="4">
-    <set>
-        <name>STC</name>
-        <longname>Space the Convergence</longname>
-        <settype>Custom</settype>
-        <releasedate>2022-04-02</releasedate>
-    </set>
+    <sets>
+        <set>
+            <name>STC</name>
+            <longname>Space the Convergence</longname>
+            <settype>Custom</settype>
+            <releasedate>2022-04-02</releasedate>
+        </set>
+    </sets>
     <cards>
     <card>
         <name>Police</name>

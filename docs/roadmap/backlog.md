@@ -12,6 +12,10 @@ Features, known bugs and small jobs that don't belong to a milestone yet. Add ea
   - The owner reads the final words before they're published.
   - The owner confirms they still want to show the profile picture and the LinkedIn, GitHub and Discord links. If the picture stays, it can also be the About page's link preview, which shows the green background for now.
 
+- **Look at the two Tabletop Simulator mods again.** They're still on Steam, but the wording on `/darkham/downloads` and `/twoa/downloads` may be out of date. Check these with the owner:
+  - `/twoa/downloads` says the mod doesn't have the investigators yet, and that they're "coming soon".
+  - Both pages ask for the _Arkham Super Complete Edition_ mod, and say it's no longer on Steam Workshop. They don't say where else to get it.
+
 ## Ideas
 
 - **Search and filters in the card galleries.** Search by a card's name or words, and filter the two Arkham Horror galleries, which have no filters today. The Space the Convergence gallery already filters by colour and rarity.
