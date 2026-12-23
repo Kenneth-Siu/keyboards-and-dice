@@ -4,8 +4,8 @@ import playerCardsSplash from "../../../../data/Darkham/playerCardsSplash.jpg?ba
 import abdulAlhazredFront from "../../../../data/Darkham/Abdul-Alhazred-Front-Face.jpg";
 import abdulAlhazredBack from "../../../../data/Darkham/Abdul-Alhazred-Back-Face.jpg";
 import theCollector from "../../../../data/Darkham/The-Collector-Front-Face.jpg";
-import collected0 from "../../../../data/Darkham/Collected-Front-Face - Copy.jpg";
-import collected1 from "../../../../data/Darkham/Collected-Front-Face - Copy (2).jpg";
+import collected0 from "../../../../data/Darkham/Collected-98-Front-Face.jpg";
+import collected1 from "../../../../data/Darkham/Collected-99-Front-Face.jpg";
 import collected2 from "../../../../data/Darkham/Collected-Front-Face.jpg";
 import dangersInTheDark from "../../../../data/Darkham/Dangers-in-the-Dark-Front-Face.jpg";
 import pressuresOfTheDark from "../../../../data/Darkham/Pressures-of-the-Dark-Front-Face.jpg";
