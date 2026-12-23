@@ -16,6 +16,6 @@ This is a solo project. The user works in two different ways, and the Claude set
 - Work goes on the session's branch and ends as a pull request into `main`, ready for review. The session watches it, so the user can steer it with PR comments.
 - These sessions run in a saved environment on claude.ai. [cloud-environments/keyboards-and-dice-cloud.md](cloud-environments/keyboards-and-dice-cloud.md) is a copy of its settings, kept in step by hand, so change both together.
 - The user starts it one of two ways:
-  - `/vibe simple` or `/vibe tricky` on a roadmap step. Simple plans, builds and settles review calls without stopping. Tricky stops for the user to approve the plan and decide the review's calls. A coordinating session can also start child sessions that run `vibe` themselves.
+  - `/vibe simple` or `/vibe tricky` on a roadmap step. Simple plans, builds and settles review calls without stopping. Tricky stops for the user to approve the plan and decide the review's calls. A coordinating session can also start child sessions that run `vibe` themselves. It may merge their pull requests, as "Who merges" in the root [CLAUDE.md](../CLAUDE.md) says.
   - Chatting through the work by hand, making a plan, then running `/open-pr`.
 - `vibe` and `open-pr` run only in cloud sessions, because local work never has a pull request. Both run the checks under "Checks" in the root [CLAUDE.md](../CLAUDE.md) before they push.
