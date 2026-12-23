@@ -22,6 +22,7 @@ import sunnyLebeau from "../../../../../data/twoa/investigators/SunnyLebeau.jpg"
 import taoSalonga from "../../../../../data/twoa/investigators/TaoSalonga.jpg";
 import zahyaSadeghi from "../../../../../data/twoa/investigators/ZahyaSadeghi.jpg";
 import "./Home.scss";
+import { ARKHAM_CARD_NAMES } from "../../../../shared/arkhamCardNames.js";
 import { Link } from "react-router";
 import ResponsiveImage from "../../../components/ResponsiveImage.jsx";
 import PageHead from "../../../components/PageHead.jsx";
@@ -92,35 +93,35 @@ export default function Home() {
                         <div className="canvas encounters">
                             <ResponsiveImage
                                 image={edgeOfTheNetwork}
-                                alt="Edge of the Network"
+                                alt={ARKHAM_CARD_NAMES.edgeOfTheNetwork}
                                 sizes={ENCOUNTER_CARD_SIZES}
                                 lazy
                                 className="card edge-of-the-network"
                             />
                             <ResponsiveImage
                                 image={cobra}
-                                alt="Cobra"
+                                alt={ARKHAM_CARD_NAMES.cobra}
                                 sizes={ENCOUNTER_CARD_SIZES}
                                 lazy
                                 className="card cobra"
                             />
                             <ResponsiveImage
                                 image={brainMachineInterface}
-                                alt="Brain-Machine Interface"
+                                alt={ARKHAM_CARD_NAMES.brainMachineInterface}
                                 sizes={ENCOUNTER_CARD_SIZES}
                                 lazy
                                 className="card brain-machine-interface"
                             />
                             <ResponsiveImage
                                 image={arEnhancedSecurity}
-                                alt="AR-Enhanced Security"
+                                alt={ARKHAM_CARD_NAMES.arEnhancedSecurity}
                                 sizes={ENCOUNTER_CARD_SIZES}
                                 lazy
                                 className="card ar-enhanced-security"
                             />
                             <ResponsiveImage
                                 image={postedBounty}
-                                alt="Posted Bounty"
+                                alt={ARKHAM_CARD_NAMES.postedBounty}
                                 sizes={ENCOUNTER_CARD_SIZES}
                                 lazy
                                 className="card posted-bounty"
@@ -152,84 +153,84 @@ export default function Home() {
                         <div className="canvas player-cards">
                             <ResponsiveImage
                                 image={gabrielSantiago}
-                                alt="Gabriel Santiago"
+                                alt={ARKHAM_CARD_NAMES.gabrielSantiago}
                                 sizes={INVESTIGATOR_SIZES}
                                 lazy
                                 className="card landscape"
                             />
                             <ResponsiveImage
                                 image={hoshikoShiro}
-                                alt="Hoshiko Shiro"
+                                alt={ARKHAM_CARD_NAMES.hoshikoShiro}
                                 sizes={INVESTIGATOR_SIZES}
                                 lazy
                                 className="card landscape"
                             />
                             <ResponsiveImage
                                 image={quetzal}
-                                alt="Quetzal"
+                                alt={ARKHAM_CARD_NAMES.quetzal}
                                 sizes={INVESTIGATOR_SIZES}
                                 lazy
                                 className="card landscape"
                             />
                             <ResponsiveImage
                                 image={reinaRoja}
-                                alt="Reina Roja"
+                                alt={ARKHAM_CARD_NAMES.reinaRoja}
                                 sizes={INVESTIGATOR_SIZES}
                                 lazy
                                 className="card landscape"
                             />
                             <ResponsiveImage
                                 image={fenris}
-                                alt="Fenris"
+                                alt={ARKHAM_CARD_NAMES.fenris}
                                 sizes={INVESTIGATOR_SIZES}
                                 lazy
                                 className="card landscape"
                             />
                             <ResponsiveImage
                                 image={hayleyKaplan}
-                                alt="Hayley Kaplan"
+                                alt={ARKHAM_CARD_NAMES.hayleyKaplan}
                                 sizes={INVESTIGATOR_SIZES}
                                 lazy
                                 className="card landscape"
                             />
                             <ResponsiveImage
                                 image={sunnyLebeau}
-                                alt="Sunny Lebeau"
+                                alt={ARKHAM_CARD_NAMES.sunnyLebeau}
                                 sizes={INVESTIGATOR_SIZES}
                                 lazy
                                 className="card landscape"
                             />
                             <ResponsiveImage
                                 image={maxx}
-                                alt="MaxX"
+                                alt={ARKHAM_CARD_NAMES.maxx}
                                 sizes={INVESTIGATOR_SIZES}
                                 lazy
                                 className="card landscape"
                             />
                             <ResponsiveImage
                                 image={rielleKitPeddler}
-                                alt='Rielle "Kit" Peddler'
+                                alt={ARKHAM_CARD_NAMES.rielleKitPeddler}
                                 sizes={INVESTIGATOR_SIZES}
                                 lazy
                                 className="card landscape"
                             />
                             <ResponsiveImage
                                 image={armandGeistWalker}
-                                alt='Armand "Geist" Walker'
+                                alt={ARKHAM_CARD_NAMES.armandGeistWalker}
                                 sizes={INVESTIGATOR_SIZES}
                                 lazy
                                 className="card landscape"
                             />
                             <ResponsiveImage
                                 image={taoSalonga}
-                                alt="Tāo Salonga"
+                                alt={ARKHAM_CARD_NAMES.taoSalonga}
                                 sizes={INVESTIGATOR_SIZES}
                                 lazy
                                 className="card landscape"
                             />
                             <ResponsiveImage
                                 image={zahyaSadeghi}
-                                alt="Zahya Sadeghi"
+                                alt={ARKHAM_CARD_NAMES.zahyaSadeghi}
                                 sizes={INVESTIGATOR_SIZES}
                                 lazy
                                 className="card landscape"

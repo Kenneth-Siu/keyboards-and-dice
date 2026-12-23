@@ -140,6 +140,21 @@ describe("pages", () => {
         expect(findNames(gallery, "img.card-image")).toEqual(findNames(printPage, "img:not(.investigator-token)"));
     });
 
+    it("calls each Arkham Horror card the same on every page that shows it", () => {
+        letEveryImageLoad();
+
+        const cardImages = ["/", "/twoa", "/twoa/investigators", "/darkham", "/darkham/player-cards"].flatMap(
+            (address) => [...renderAddress(address).container.querySelectorAll("img.card-image, .canvas img")],
+        );
+
+        const imagesByFile = Map.groupBy(cardImages, (image) => image.getAttribute("src"));
+        const namesOfRepeatedCards = [...imagesByFile.values()]
+            .filter((images) => images.length > 1)
+            .map((images) => images.map((image) => image.alt));
+        expect(namesOfRepeatedCards).not.toEqual([]);
+        expect(namesOfRepeatedCards.filter((names) => new Set(names).size > 1)).toEqual([]);
+    });
+
     it.each(["/", "/stc", "/stc/faq"])("gives every Space the Convergence card at %s its own name", (address) => {
         const cardNamesByFile = new Map(stcCardList.map((card) => [card.image.src, card.name]));
         letEveryImageLoad();

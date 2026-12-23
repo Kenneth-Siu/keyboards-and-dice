@@ -112,7 +112,7 @@ describe.each([
             );
             const meaningfulPictures = pictures.filter((image) => !decorativePictures.includes(image));
             expect(decorativePictures.filter((image) => image.getAttribute("alt") !== "")).toEqual([]);
-            expect(meaningfulPictures.filter((image) => !image.alt)).toEqual([]);
+            expect(meaningfulPictures.filter((image) => !image.alt || image.alt.includes("undefined"))).toEqual([]);
         },
     );
 

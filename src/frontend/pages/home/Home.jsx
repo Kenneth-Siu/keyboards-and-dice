@@ -17,6 +17,7 @@ import theCollector from "../../../../data/Darkham/The-Collector-Front-Face.jpg"
 import evilWithin from "../../../../data/Darkham/Evil-Within-Front-Face.jpg";
 import ResponsiveImage from "../../components/ResponsiveImage.jsx";
 import "./Home.scss";
+import { ARKHAM_CARD_NAMES } from "../../../shared/arkhamCardNames.js";
 import PageHead from "../../components/PageHead.jsx";
 import previewImage from "../../../../data/keyboardsAndDiceSplash.jpg?preview";
 
@@ -77,16 +78,20 @@ export default function Home() {
                             </h2>
                         </div>
                         <div className="canvas arkham">
-                            <ResponsiveImage image={edgeOfTheNetwork} alt="Edge of the Network" sizes={CARD_SIZES} />
-                            <ResponsiveImage image={cobra} alt="Cobra" sizes={CARD_SIZES} />
+                            <ResponsiveImage
+                                image={edgeOfTheNetwork}
+                                alt={ARKHAM_CARD_NAMES.edgeOfTheNetwork}
+                                sizes={CARD_SIZES}
+                            />
+                            <ResponsiveImage image={cobra} alt={ARKHAM_CARD_NAMES.cobra} sizes={CARD_SIZES} />
                             <ResponsiveImage
                                 image={brainMachineInterface}
-                                alt="Brain-Machine Interface"
+                                alt={ARKHAM_CARD_NAMES.brainMachineInterface}
                                 sizes={CARD_SIZES}
                             />
                             <ResponsiveImage
                                 image={gabrielSantiago}
-                                alt="Gabriel Santiago"
+                                alt={ARKHAM_CARD_NAMES.gabrielSantiago}
                                 sizes={LANDSCAPE_CARD_SIZES}
                                 className="landscape"
                             />
@@ -118,17 +123,27 @@ export default function Home() {
                             </h2>
                         </div>
                         <div className="canvas arkham">
-                            <ResponsiveImage image={evilWithin} alt="Evil Within" sizes={CARD_SIZES} lazy />
-                            <ResponsiveImage image={theCollector} alt="The Collector" sizes={CARD_SIZES} lazy />
+                            <ResponsiveImage
+                                image={evilWithin}
+                                alt={ARKHAM_CARD_NAMES.evilWithin}
+                                sizes={CARD_SIZES}
+                                lazy
+                            />
+                            <ResponsiveImage
+                                image={theCollector}
+                                alt={ARKHAM_CARD_NAMES.theCollector}
+                                sizes={CARD_SIZES}
+                                lazy
+                            />
                             <ResponsiveImage
                                 image={dangersInTheDark}
-                                alt="Dangers in the Dark"
+                                alt={ARKHAM_CARD_NAMES.dangersInTheDark}
                                 sizes={CARD_SIZES}
                                 lazy
                             />
                             <ResponsiveImage
                                 image={reynauldDeChatillon}
-                                alt="Reynauld de Châtillon"
+                                alt={ARKHAM_CARD_NAMES.reynauldDeChatillon}
                                 sizes={LANDSCAPE_CARD_SIZES}
                                 lazy
                                 className="landscape"
