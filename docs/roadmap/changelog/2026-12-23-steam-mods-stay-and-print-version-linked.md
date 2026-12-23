@@ -9,3 +9,4 @@ These choices were made while building the step, without asking the owner:
 
 - **The guide and minis are direct downloads, and the cards are links to lists of files on GitHub.** There are too many card files to link to each one.
 - **`npm run check-links` checks the links,** and lists the ones it can't judge for someone to open. It asks Steam's own check about a mod, rather than reading the mod's page.
+- **The Cockatrice steps no longer say to restart it,** because it now reloads its cards by itself.

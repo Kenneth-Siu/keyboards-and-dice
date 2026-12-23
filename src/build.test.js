@@ -6,7 +6,7 @@ import { promisify } from "node:util";
 import axe from "axe-core";
 import { JSDOM } from "jsdom";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { findAddresses } from "../linkChecks.js";
+import { findAddresses } from "../linkedAddresses.js";
 import { NOT_FOUND_TITLE, PAGE_TITLES } from "./expectedPageTitles.js";
 
 const BUILD_TIMEOUT_MS = 120_000;

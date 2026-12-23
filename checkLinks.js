@@ -8,14 +8,14 @@ import {
     checkAddress,
     findAddresses,
     findCardPictureAddresses,
-    keepOutsideAddresses,
-} from "./linkChecks.js";
+    findUniqueOutsideAddresses,
+} from "./linkedAddresses.js";
 import { SITE_ORIGIN } from "./src/config.js";
 
 const PUBLISHED_FOLDER = "build/client";
 const CHECKS_AT_ONCE = 8;
 
-const addresses = keepOutsideAddresses([...readPageAddresses(), ...readCockatriceAddresses()], SITE_ORIGIN);
+const addresses = findUniqueOutsideAddresses([...readPageAddresses(), ...readCockatriceAddresses()], SITE_ORIGIN);
 console.log(`Checking ${addresses.length} addresses on other sites...`);
 const checks = await checkAll(addresses);
 printChecks("Failed", checks, FAILED);
@@ -39,16 +39,19 @@ function readDocument(file, contentType) {
 
 async function checkAll(addresses) {
     const waitingAddresses = [...addresses];
-    const checks = [];
-    await Promise.all(
-        Array.from({ length: CHECKS_AT_ONCE }, async () => {
-            while (waitingAddresses.length > 0) {
-                const address = waitingAddresses.shift();
-                checks.push({ address, ...(await checkAddress(address)) });
-            }
-        }),
+    const checksByWorker = await Promise.all(
+        Array.from({ length: CHECKS_AT_ONCE }, () => takeAndCheckAddresses(waitingAddresses)),
     );
-    return checks.sort((first, second) => first.address.localeCompare(second.address));
+    return checksByWorker.flat().sort((first, second) => first.address.localeCompare(second.address));
+}
+
+async function takeAndCheckAddresses(waitingAddresses) {
+    const checks = [];
+    while (waitingAddresses.length > 0) {
+        const address = waitingAddresses.shift();
+        checks.push({ address, ...(await checkAddress(address)) });
+    }
+    return checks;
 }
 
 function printChecks(heading, checks, verdictToPrint) {

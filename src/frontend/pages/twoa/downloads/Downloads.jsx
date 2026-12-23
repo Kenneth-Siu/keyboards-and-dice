@@ -4,6 +4,9 @@ import ResponsiveImage from "../../../components/ResponsiveImage.jsx";
 import PageHead from "../../../components/PageHead.jsx";
 import previewImage from "../../../../../data/twoa/downloadsSplash.jpg?preview";
 
+const PRINT_FILES = "https://raw.githubusercontent.com/Kenneth-Siu/arkham-horror-the-worlds-of-android/main";
+const PRINT_FOLDERS = "https://github.com/Kenneth-Siu/arkham-horror-the-worlds-of-android/tree/main";
+
 export default function Downloads() {
     return (
         <>
@@ -53,65 +56,42 @@ export default function Downloads() {
                         <ol>
                             <li>
                                 The campaign guide, in three parts:{" "}
-                                <a
-                                    href="https://raw.githubusercontent.com/Kenneth-Siu/arkham-horror-the-worlds-of-android/main/campaign-guide/campaign_guide_0.pdf"
-                                    target="_blank"
-                                >
+                                <a href={`${PRINT_FILES}/campaign-guide/campaign_guide_0.pdf`} target="_blank">
                                     part 1
                                 </a>
                                 ,{" "}
-                                <a
-                                    href="https://raw.githubusercontent.com/Kenneth-Siu/arkham-horror-the-worlds-of-android/main/campaign-guide/campaign_guide_1.pdf"
-                                    target="_blank"
-                                >
+                                <a href={`${PRINT_FILES}/campaign-guide/campaign_guide_1.pdf`} target="_blank">
                                     part 2
                                 </a>{" "}
                                 and{" "}
-                                <a
-                                    href="https://raw.githubusercontent.com/Kenneth-Siu/arkham-horror-the-worlds-of-android/main/campaign-guide/campaign_guide_2.pdf"
-                                    target="_blank"
-                                >
+                                <a href={`${PRINT_FILES}/campaign-guide/campaign_guide_2.pdf`} target="_blank">
                                     part 3
                                 </a>
                                 . Scale the pages to fit your paper. <em>(Warning! Each part is 60 to 85MB!)</em>
                             </li>
                             <li>
-                                The mini cards, for the investigators and their cyber avatars:{" "}
-                                <a
-                                    href="https://raw.githubusercontent.com/Kenneth-Siu/arkham-horror-the-worlds-of-android/main/minis/minis-bleed.pdf"
-                                    target="_blank"
-                                >
+                                The mini cards, which are the investigators, their cyber avatars and four
+                                Cyberspace/Meatspace helper cards:{" "}
+                                <a href={`${PRINT_FILES}/minis/minis-bleed.pdf`} target="_blank">
                                     with bleed
                                 </a>{" "}
                                 or{" "}
-                                <a
-                                    href="https://raw.githubusercontent.com/Kenneth-Siu/arkham-horror-the-worlds-of-android/main/minis/minis-no-bleed.pdf"
-                                    target="_blank"
-                                >
+                                <a href={`${PRINT_FILES}/minis/minis-no-bleed.pdf`} target="_blank">
                                     without bleed
                                 </a>
                                 . Both fit A4 and Letter.
                             </li>
                             <li>
                                 The rest of the cards:{" "}
-                                <a
-                                    href="https://github.com/Kenneth-Siu/arkham-horror-the-worlds-of-android/tree/main/print-and-play-a4-bleed"
-                                    target="_blank"
-                                >
+                                <a href={`${PRINT_FOLDERS}/print-and-play-a4-bleed`} target="_blank">
                                     with bleed for A4
                                 </a>
                                 ,{" "}
-                                <a
-                                    href="https://github.com/Kenneth-Siu/arkham-horror-the-worlds-of-android/tree/main/print-and-play-letter-bleed"
-                                    target="_blank"
-                                >
+                                <a href={`${PRINT_FOLDERS}/print-and-play-letter-bleed`} target="_blank">
                                     with bleed for Letter
                                 </a>{" "}
                                 or{" "}
-                                <a
-                                    href="https://github.com/Kenneth-Siu/arkham-horror-the-worlds-of-android/tree/main/print-and-play-no-bleed"
-                                    target="_blank"
-                                >
+                                <a href={`${PRINT_FOLDERS}/print-and-play-no-bleed`} target="_blank">
                                     without bleed for either
                                 </a>
                                 . Each of these opens a list of PDFs: one or two for each scenario, one for each
@@ -127,8 +107,9 @@ export default function Downloads() {
                                 art.
                             </p>
                             <p>
-                                Print all of the cards at "actual size", and center them on the page. The fronts and
-                                backs then line up if you print double-sided.
+                                Print all of the cards at "actual size", and center them on the page. To print
+                                double-sided, choose portrait and "flip on long edge", so that each back lines up with
+                                its front. Print one sheet first to check.
                             </p>
                         </blockquote>
                     </section>
