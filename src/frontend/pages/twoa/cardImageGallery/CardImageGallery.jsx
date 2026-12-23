@@ -70,7 +70,7 @@ import previewImage from "../../../../../data/twoa/playerCardsSplash.jpg?preview
 const INVESTIGATOR_SIZES = "(max-width: 659px) 100vw, (max-width: 1007px) 375px, 477px";
 const CARD_SIZES = "(max-width: 659px) 49vw, (max-width: 1007px) 197px, 375px";
 
-export default function Investigators() {
+export default function CardImageGallery() {
     return (
         <>
             <PageHead

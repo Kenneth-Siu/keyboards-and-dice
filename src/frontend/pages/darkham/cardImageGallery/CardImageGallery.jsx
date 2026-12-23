@@ -64,7 +64,7 @@ import previewImage from "../../../../../data/Darkham/playerCardsSplash.jpg?prev
 const INVESTIGATOR_SIZES = "(max-width: 659px) 100vw, (max-width: 1007px) 375px, 477px";
 const CARD_SIZES = "(max-width: 659px) 49vw, (max-width: 1007px) 197px, 375px";
 
-export default function Darkham() {
+export default function CardImageGallery() {
     return (
         <>
             <PageHead
