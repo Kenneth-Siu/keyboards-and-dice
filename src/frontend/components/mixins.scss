@@ -3,18 +3,6 @@
 @use "colors.scss";
 @use "zindex.scss";
 
-@mixin button {
-    border: none;
-    background: none;
-    line-height: 1;
-    cursor: pointer;
-
-    &:disabled {
-        opacity: 0.3;
-        cursor: default;
-    }
-}
-
 @mixin underlining-link($color: colors.$color-1) {
     text-decoration: none;
     color: $color;

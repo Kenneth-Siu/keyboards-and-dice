@@ -1,9 +1,11 @@
+import { ARKHAM_CARD_NAMES } from "./arkhamCardNames.js";
+
 const NAMES_THE_FILE_DOES_NOT_SPELL_OUT = {
     "Brigand-12-Pounder": "Brigand 12-Pounder",
     "Cut-off-the-head...": '"Cut off the head..."',
-    "Deal-with-Devils": 'Deal with "Devils"',
-    "Devil-Collector": '"Devil" Collector',
-    "Partner-In-Crime-3": "Partner In Crime, level 3",
+    "Deal-with-Devils": ARKHAM_CARD_NAMES.dealWithDevils,
+    "Devil-Collector": ARKHAM_CARD_NAMES.devilCollector,
+    "Partner-In-Crime-3": ARKHAM_CARD_NAMES.partnerInCrimeLevel3,
     "Rubble-Filled-Corridor": "Rubble-Filled Corridor",
     "Self-Doubt": "Self-Doubt",
     TheShadowEnemy: "The Shadow",

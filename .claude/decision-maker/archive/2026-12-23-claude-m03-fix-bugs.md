@@ -45,7 +45,7 @@ The Page Not Found page then fits the window at every width, and the menu is as 
 I tried this together with finding 2's fix. They touch the same file but don't depend on each other.
 
 **Found while deciding:**
-- The step — the menu is shown whole from 320 to 1920 px, keeps its look, and grows to fit wide fonts — `docs/roadmap/m03-tidy-up/x-01-fix-the-bugs.md:7-18`
+- The step — the menu is shown whole from 320 to 1920 px, keeps its look, and grows to fit wide fonts — `docs/roadmap/x-m03-tidy-up/x-01-fix-the-bugs.md:7-18`
 - The mixin's only user — `src/frontend/pages/notFound/NotFound.scss:12`
 - History — the owner added the subtraction in 2022, and the two narrow heights in 2025 when the menu got more links. Neither commit gives a reason beyond the height — [commit 0f1f9b6](https://github.com/Kenneth-Siu/keyboards-and-dice/commit/0f1f9b67f862bbac6dd2e21019b67060dd67e2ba), 2022-04-03; [commit ef3b685](https://github.com/Kenneth-Siu/keyboards-and-dice/commit/ef3b685370759f98a9ef1b8560e7fb6833de3126), 2025-06-10
 - An existing `body:has(...)` rule for pages with a full-page picture — `src/root.scss:18`
@@ -108,7 +108,7 @@ Don't use the grid. It would line "About" up under "Worlds of Android" at every 
 If the margin stays instead, drop the inner `calc()` and add one line that names the mistake: "Keep this wider than the first two links together, or Worlds of Android drops to its own row."
 
 **Found while deciding:**
-- The step — "About" was missing at 381–606 px with Inter, the menu keeps its look, and other systems' fonts are unchecked — `docs/roadmap/m03-tidy-up/x-01-fix-the-bugs.md:10`, `:17-18`
+- The step — "About" was missing at 381–606 px with Inter, the menu keeps its look, and other systems' fonts are unchecked — `docs/roadmap/x-m03-tidy-up/x-01-fix-the-bugs.md:10`, `:17-18`
 - History — the owner added the margin with `19rem` when the menu got its "Worlds of Android" and "About" links. The commit doesn't explain the number — [commit ef3b685](https://github.com/Kenneth-Siu/keyboards-and-dice/commit/ef3b685370759f98a9ef1b8560e7fb6833de3126), 2025-06-10
 - Comment and naming rules — change code that needs explaining, don't comment on how a layout is arranged, and no unexplained numbers inline — `.claude/skills/code-clarity/SKILL.md:26`, `:85-92`, `:103-111`
 - Look rule — the site's style is deliberate — `CLAUDE.md`, "Rules for the whole site"
@@ -157,7 +157,7 @@ If the description goes out without the list of changes, the fourth criterion is
 **Found while deciding:**
 - My own measurement, 2026-12-23 — I built a copy of this branch and opened `/stc` in Chromium at every whole-pixel width from 320 to 1920, with Roboto, Open Sans, Noto Sans, Inter and DejaVu Sans. No link went past the menu's edges or overlapped another, and no page scrolled sideways. Links took two lines only with DejaVu Sans, from 1008 px up. I didn't measure the keyboard outline separately. It's drawn inside each link, and every link was inside the menu — `src/frontend/components/navBars/MainNavBar.scss:62`
 - The fonts the site asks for — Apple's system font, Segoe UI, Roboto, Helvetica Neue, Arial, then Noto Sans — `src/root.scss:4`
-- The step's criteria and its note on what was measured — `docs/roadmap/m03-tidy-up/x-01-fix-the-bugs.md:7-10`, `:18`
+- The step's criteria and its note on what was measured — `docs/roadmap/x-m03-tidy-up/x-01-fix-the-bugs.md:7-10`, `:18`
 - Roadmap rule — a step is finished once every criterion is checked, and its name waits for checks that need the work on `main` — `docs/roadmap/CLAUDE.md`, "Marking work done"
 - Links and downloads step, 2026-12-23 — marked done while untried on Windows and macOS — `docs/roadmap/x-m02-up-to-date/x-02-links-and-downloads.md:20`, https://github.com/Kenneth-Siu/keyboards-and-dice/pull/9
 - Past call on the pull request criterion — keep the `x-`, and make sure the list is in the description before merging. It was auto-accepted, so it's weak evidence — `.claude/decision-maker/archive/2026-12-23-claude-m02-lighter-images.md`, entry 13
@@ -187,7 +187,7 @@ If the description goes out without the list of changes, the fourth criterion is
 
 **Proposed:** In `docs/roadmap/changelog/2026-12-23-tidy-up-planned.md`, change the second bullet to:
 
-> - [Clear out leftovers](../m03-tidy-up/02-clear-out-leftovers.md) has all the small jobs from the backlog. Of the files nothing uses, only pictures, icons and test leftovers are deleted. Anything that looks like an original stays. The owner was told this and didn't object. The step also removes code nothing uses and the setting for the site's path.
+> - [Clear out leftovers](../x-m03-tidy-up/x-02-clear-out-leftovers.md) has all the small jobs from the backlog. Of the files nothing uses, only pictures, icons and test leftovers are deleted. Anything that looks like an original stays. The owner was told this and didn't object. The step also removes code nothing uses and the setting for the site's path.
 
 Step 02 stays the same. The entry then matches it.
 
@@ -198,7 +198,7 @@ Step 02 stays the same. The entry then matches it.
 
 **Found while deciding:**
 - The entry — `docs/roadmap/changelog/2026-12-23-tidy-up-planned.md:6`
-- Step 02 — its criteria remove unused code and everything about the path setting — `docs/roadmap/m03-tidy-up/02-clear-out-leftovers.md:18`, `:20`
+- Step 02 — its criteria remove unused code and everything about the path setting — `docs/roadmap/x-m03-tidy-up/x-02-clear-out-leftovers.md:18`, `:20`
 - The backlog before this branch — unused files, unused code and the path setting were separate small jobs. The advice to ask before deleting originals was only in the files job — `docs/roadmap/backlog.md` at commit 7ab866c, "Small jobs"
 - The coordinating session's brief, as quoted in finding 7 — step 02 covers everything under "Small jobs", including unused code and the path setting
 - Roadmap rules — the changelog is read to learn why an old choice was made — `docs/roadmap/CLAUDE.md`, "Changelog"
@@ -247,7 +247,7 @@ The coordinating session's brief said the `it.fails` tests "should become ordina
 - The card filters — `filterCards` is exported and has its own test of every filter, and the page tests only check that the buttons work — `src/frontend/components/CardFilters.test.jsx`, `src/pages.test.jsx`, "filters the cards at %s…"
 - A decision that went the other way, 2026-12-23 — the random quote on `/stc` got a page test and no unit test, because one page test caught every break. That pick has two cases, where this rule has 11. It was auto-accepted too — `.claude/decision-maker/archive/2026-12-23-claude-m01-static-site.md`, the entry on the random quote
 - A plain file beside its page already exists — `src/frontend/pages/stc/home/karnFlavorTexts.js`
-- The roadmap step — says what the page must do for good and bad numbers, and nothing about where the tests go — `docs/roadmap/m03-tidy-up/x-01-fix-the-bugs.md:11`
+- The roadmap step — says what the page must do for good and bad numbers, and nothing about where the tests go — `docs/roadmap/x-m03-tidy-up/x-01-fix-the-bugs.md:11`
 - Git history — the players page tests date from the static site build, commit 11f79e0, when there was no function to test — https://github.com/Kenneth-Siu/keyboards-and-dice/commit/11f79e0
 - Trial in a copy outside the repo, 2026-12-23, on the pinned Node 26 — with the change above, the page tests and the new test passed, the format check and lint passed on the changed files, and the site built. The remaining page tests failed when the page ignored the address, and when it read the number without the function. The new unit test failed when `1.5` was read as `1`.
 - Checked with nothing relevant: `principles.md` (no rules yet), `context.md`, the backlog, the GitHub API (no PR for this branch, and no comments on PRs 1 to 9)
@@ -284,7 +284,7 @@ If finding 5 is turned down, use the reviewer's first option. Add `?players=abc`
 - `test-writing` skill, step 2d — one `it.each` for cases with the same steps, and separate named tests only for different behaviours — `.claude/skills/test-writing/SKILL.md`
 - `test-writing` skill, step 2b — `it.fails` marks a known bug until someone fixes it, which is why the second group existed — `.claude/skills/test-writing/SKILL.md:53`
 - The two groups — same page, same check — `src/pages.test.jsx:219-239`
-- The roadmap step — gives one criterion for good and bad numbers together — `docs/roadmap/m03-tidy-up/x-01-fix-the-bugs.md:11`
+- The roadmap step — gives one criterion for good and bad numbers together — `docs/roadmap/x-m03-tidy-up/x-01-fix-the-bugs.md:11`
 - Trial in a copy outside the repo, 2026-12-23 — the single table and the two-row page group passed with finding 5's fix. I didn't run the version for when finding 5 is turned down.
 - Checked with nothing relevant: `principles.md` (no rules yet), `context.md`, the archive, the GitHub API (no PR for this branch)
 

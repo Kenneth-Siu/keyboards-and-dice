@@ -10,31 +10,27 @@ import { findAddresses } from "../linkedAddresses.js";
 import { NOT_FOUND_TITLE, PAGE_TITLES } from "./expectedPageTitles.js";
 
 const BUILD_TIMEOUT_MS = 120_000;
+const TEST_BUILD_FOLDER = "build/test";
+const PUBLISHED_FOLDER = path.join(TEST_BUILD_FOLDER, "client");
 const PLACEHOLDER_ORIGIN = "https://example.com";
 const PAGE_FILES = [...Object.keys(PAGE_TITLES).map(getPageFile), "404.html"];
 
-describe.each([
-    ["/", "build/test-top-path"],
-    ["/keyboards-and-dice/", "build/test-sub-path"],
-])("the site built for %s", (sitePath, buildDirectory) => {
-    const publishedFolder = path.join(buildDirectory, "client");
-
+describe("the built site", () => {
     beforeAll(async () => {
         await promisify(execFile)(process.execPath, ["node_modules/@react-router/dev/bin.cjs", "build"], {
             env: {
                 ...process.env,
                 NODE_ENV: "production",
                 VITEST: "",
-                SITE_PATH: sitePath,
-                BUILD_DIRECTORY: buildDirectory,
+                BUILD_DIRECTORY: TEST_BUILD_FOLDER,
             },
         });
     }, BUILD_TIMEOUT_MS);
 
-    afterAll(() => rm(buildDirectory, { recursive: true, force: true }));
+    afterAll(() => rm(TEST_BUILD_FOLDER, { recursive: true, force: true }));
 
     it("has a folder with an index.html for every page, and nothing else but 404.html", () => {
-        expect(globSync("**/*.html", { cwd: publishedFolder }).sort()).toEqual([...PAGE_FILES].sort());
+        expect(globSync("**/*.html", { cwd: PUBLISHED_FOLDER }).sort()).toEqual([...PAGE_FILES].sort());
     });
 
     it.each(Object.entries(PAGE_TITLES))("has the title, language and content of %s in its file", (address, title) => {
@@ -112,7 +108,7 @@ describe.each([
             );
             const meaningfulPictures = pictures.filter((image) => !decorativePictures.includes(image));
             expect(decorativePictures.filter((image) => image.getAttribute("alt") !== "")).toEqual([]);
-            expect(meaningfulPictures.filter((image) => !image.alt)).toEqual([]);
+            expect(meaningfulPictures.filter((image) => !image.alt || image.alt.includes("undefined"))).toEqual([]);
         },
     );
 
@@ -123,14 +119,14 @@ describe.each([
     });
 
     it("points every local href, src and srcset in the built HTML at a file that exists", () => {
-        const htmlFiles = globSync("**/*.html", { cwd: publishedFolder });
+        const htmlFiles = globSync("**/*.html", { cwd: PUBLISHED_FOLDER });
         const localAddresses = new Set(
             htmlFiles.flatMap((htmlFile) =>
-                findLocalAddresses(readPage(htmlFile).document, new URL(`${sitePath}${htmlFile}`, PLACEHOLDER_ORIGIN)),
+                findLocalAddresses(readPage(htmlFile).document, new URL(htmlFile, PLACEHOLDER_ORIGIN)),
             ),
         );
 
-        expect(localAddresses).toContain(`${sitePath}spaceTheConvergence.xml`);
+        expect(localAddresses).toContain("/spaceTheConvergence.xml");
         expect([...localAddresses].filter((address) => !isPublished(address))).toEqual([]);
     });
 
@@ -143,26 +139,23 @@ describe.each([
 
     it("points every icon in the web manifest at a file that exists", () => {
         const { icons } = readManifest();
-        const manifestUrl = new URL(`${sitePath}site.webmanifest`, PLACEHOLDER_ORIGIN);
+        const manifestUrl = new URL("site.webmanifest", PLACEHOLDER_ORIGIN);
         const iconAddresses = icons.map(({ src }) => new URL(src, manifestUrl).pathname);
 
         expect(iconAddresses.filter((address) => !isPublished(address))).toEqual([]);
     });
 
     function readPage(htmlFile) {
-        return new JSDOM(readFileSync(path.join(publishedFolder, htmlFile), "utf8"), { runScripts: "outside-only" })
+        return new JSDOM(readFileSync(path.join(PUBLISHED_FOLDER, htmlFile), "utf8"), { runScripts: "outside-only" })
             .window;
     }
 
     function readManifest() {
-        return JSON.parse(readFileSync(path.join(publishedFolder, "site.webmanifest"), "utf8"));
+        return JSON.parse(readFileSync(path.join(PUBLISHED_FOLDER, "site.webmanifest"), "utf8"));
     }
 
     function isPublished(address) {
-        if (!`${address}/`.startsWith(sitePath)) {
-            return false;
-        }
-        const file = path.join(publishedFolder, decodeURIComponent(address.slice(sitePath.length)));
+        const file = path.join(PUBLISHED_FOLDER, decodeURIComponent(address));
         return existsSync(file) && (statSync(file).isFile() || existsSync(path.join(file, "index.html")));
     }
 });

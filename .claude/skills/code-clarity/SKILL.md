@@ -29,7 +29,7 @@ The examples below follow these:
 - Match name length to scope, but never one character — that includes loop counters and callback parameters (`cards.map((card) => card.name)`, not `c => c.name`). Anything that lives more than a few lines, or crosses a function boundary, earns a full name.
 - Abbreviate only when the abbreviation is more common than the word: `id`, `url`, `max`, `config`. Never invent one (`crdNm`).
 - One word per concept across the codebase. If nearby code says `findX`, don't introduce `getX` or `lookUpX` for the same kind of operation. The codebase's existing vocabulary beats your taste.
-- One concept per word, too. When a word in a name can mean two things and the code uses it both ways, make the names say which one, even if each use can be defended on its own. Example: `color` could mean the colour a card is, in `card.color`, or the colours a deck needs to hold it, in `card.colorIdentity`. A function called `filterByColor` should make clear which it uses. Raise this in review whenever you see it.
+- One concept per word, too. When a word in a name can mean two things and the code uses it both ways, make the names say which one, even if each use can be defended on its own. Example: `color` could mean the colour a card is, in `card.color`, or the colours a deck needs to hold it, in `rawCard.notes.colorIdentity`. A function called `filterByColor` should make clear which it uses. Raise this in review whenever you see it.
 
 ## Naming functions: say what it does
 

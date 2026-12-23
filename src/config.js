@@ -11,6 +11,5 @@ export const BLUE_COLOR = "U";
 export const BLACK_COLOR = "B";
 export const RED_COLOR = "R";
 export const GREEN_COLOR = "G";
-export const COLORLESS_COLOR = "";
 
 export const CARD_GRADES = ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D+", "D", "D-", "F"];

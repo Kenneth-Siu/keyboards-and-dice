@@ -12,7 +12,7 @@ const originalImageUrlsByPath = import.meta.glob("../../../../../data/cardImages
     query: "?url",
 });
 
-export default function Rankings() {
+export default function PrintAndPlay() {
     return (
         <>
             <PageHead

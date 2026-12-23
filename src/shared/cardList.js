@@ -8,7 +8,3 @@ const cardList = rawCardList
     .map((rawCard) => new Card(rawCard, cardImagesByPath[`${IMAGE_FOLDER}/${rawCard.imageName}`]))
     .sort((a, b) => a.cardId - b.cardId);
 export default cardList;
-
-export function getCard(cardId) {
-    return cardList.find((card) => card.cardId === cardId);
-}

@@ -4,8 +4,8 @@ import playerCardsSplash from "../../../../data/Darkham/playerCardsSplash.jpg?ba
 import abdulAlhazredFront from "../../../../data/Darkham/Abdul-Alhazred-Front-Face.jpg";
 import abdulAlhazredBack from "../../../../data/Darkham/Abdul-Alhazred-Back-Face.jpg";
 import theCollector from "../../../../data/Darkham/The-Collector-Front-Face.jpg";
-import collected0 from "../../../../data/Darkham/Collected-Front-Face - Copy.jpg";
-import collected1 from "../../../../data/Darkham/Collected-Front-Face - Copy (2).jpg";
+import collected0 from "../../../../data/Darkham/Collected-98-Front-Face.jpg";
+import collected1 from "../../../../data/Darkham/Collected-99-Front-Face.jpg";
 import collected2 from "../../../../data/Darkham/Collected-Front-Face.jpg";
 import dangersInTheDark from "../../../../data/Darkham/Dangers-in-the-Dark-Front-Face.jpg";
 import pressuresOfTheDark from "../../../../data/Darkham/Pressures-of-the-Dark-Front-Face.jpg";
@@ -14,6 +14,7 @@ import boxCover from "../../../../data/Darkham/BoxCover.jpg";
 import boxTop from "../../../../data/Darkham/BoxTop.jpg";
 import boxSide from "../../../../data/Darkham/BoxSide.jpg";
 import "./Darkham.scss";
+import { ARKHAM_CARD_NAMES } from "../../../shared/arkhamCardNames.js";
 import { Link } from "react-router";
 import ResponsiveImage from "../../components/ResponsiveImage.jsx";
 import PageHead from "../../components/PageHead.jsx";
@@ -84,42 +85,42 @@ export default function Darkham() {
                         <div className="canvas encounters">
                             <ResponsiveImage
                                 image={collected2}
-                                alt="Collected"
+                                alt={ARKHAM_CARD_NAMES.collected}
                                 sizes={ENCOUNTER_CARD_SIZES}
                                 lazy
                                 className="card collected-2"
                             />
                             <ResponsiveImage
                                 image={collected1}
-                                alt="Collected"
+                                alt={ARKHAM_CARD_NAMES.collected}
                                 sizes={ENCOUNTER_CARD_SIZES}
                                 lazy
                                 className="card collected-1"
                             />
                             <ResponsiveImage
                                 image={collected0}
-                                alt="Collected"
+                                alt={ARKHAM_CARD_NAMES.collected}
                                 sizes={ENCOUNTER_CARD_SIZES}
                                 lazy
                                 className="card collected-0"
                             />
                             <ResponsiveImage
                                 image={theCollector}
-                                alt="The Collector"
+                                alt={ARKHAM_CARD_NAMES.theCollector}
                                 sizes={ENCOUNTER_CARD_SIZES}
                                 lazy
                                 className="card the-collector"
                             />
                             <ResponsiveImage
                                 image={pressuresOfTheDark}
-                                alt="Pressures of the Dark"
+                                alt={ARKHAM_CARD_NAMES.pressuresOfTheDark}
                                 sizes={ENCOUNTER_CARD_SIZES}
                                 lazy
                                 className="card pressures-of-the-dark"
                             />
                             <ResponsiveImage
                                 image={dangersInTheDark}
-                                alt="Dangers in the Dark"
+                                alt={ARKHAM_CARD_NAMES.dangersInTheDark}
                                 sizes={ENCOUNTER_CARD_SIZES}
                                 lazy
                                 className="card dangers-in-the-dark"
@@ -151,21 +152,21 @@ export default function Darkham() {
                         <div className="canvas player-cards">
                             <ResponsiveImage
                                 image={abdulAlhazredBack}
-                                alt="Abdul Alhazred (back)"
+                                alt={`${ARKHAM_CARD_NAMES.abdulAlhazred} (back)`}
                                 sizes={INVESTIGATOR_SIZES}
                                 lazy
                                 className="card landscape abdul-alhazred-back"
                             />
                             <ResponsiveImage
                                 image={mentorsSkull}
-                                alt="Mentor's Skull"
+                                alt={ARKHAM_CARD_NAMES.mentorsSkull}
                                 sizes={MENTORS_SKULL_SIZES}
                                 lazy
                                 className="card mentors-skull"
                             />
                             <ResponsiveImage
                                 image={abdulAlhazredFront}
-                                alt="Abdul Alhazred"
+                                alt={ARKHAM_CARD_NAMES.abdulAlhazred}
                                 sizes={INVESTIGATOR_SIZES}
                                 lazy
                                 className="card landscape abdul-alhazred"

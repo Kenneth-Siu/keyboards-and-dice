@@ -2,7 +2,6 @@ import { reactRouter } from "@react-router/dev/vite";
 import { imagetools } from "vite-imagetools";
 import svgr from "vite-plugin-svgr";
 import { defineConfig } from "vitest/config";
-import { SITE_PATH } from "./sitePath.js";
 
 const IMAGE_WIDTHS_PX = [320, 375, 525, 750, 1050];
 const BACKDROP_WIDTH_PX = 640;
@@ -12,7 +11,6 @@ const IMAGE_QUALITY = 85;
 const isTestRun = Boolean(process.env.VITEST);
 
 export default defineConfig({
-    base: SITE_PATH,
     plugins: [
         imagetools({ exclude: "**/*?url", defaultDirectives: getImageDirectives }),
         svgr({

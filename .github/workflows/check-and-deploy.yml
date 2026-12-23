@@ -30,8 +30,6 @@ jobs:
             - run: npm run lint
             - run: npm test
             - run: npm run build
-              env:
-                  SITE_PATH: /
             - uses: actions/upload-pages-artifact@v5
               if: github.ref == 'refs/heads/main'
               with:

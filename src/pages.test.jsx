@@ -140,6 +140,35 @@ describe("pages", () => {
         expect(findNames(gallery, "img.card-image")).toEqual(findNames(printPage, "img:not(.investigator-token)"));
     });
 
+    it.each([
+        ["/", 'section:has(h2 a[href="/darkham"]) .canvas img'],
+        ["/darkham", ".canvas.encounters img, .canvas.player-cards img"],
+    ])("calls each Darkham Horror card at %s the same as on the print pages", (address, cardSelector) => {
+        const printedNames = ["/darkham/print-and-play-player", "/darkham/print-and-play-scenario"].flatMap(
+            (printAddress) => findNames(renderAddress(printAddress).container, "img"),
+        );
+
+        const names = findNames(renderAddress(address).container, cardSelector);
+
+        expect(names).not.toEqual([]);
+        expect(names.filter((name) => !printedNames.includes(name))).toEqual([]);
+    });
+
+    it("calls each Arkham Horror card the same on every page that shows it", () => {
+        letEveryImageLoad();
+
+        const cardImages = ["/", "/twoa", "/twoa/investigators", "/darkham", "/darkham/player-cards"].flatMap(
+            (address) => [...renderAddress(address).container.querySelectorAll("img.card-image, .canvas img")],
+        );
+
+        const imagesByFile = Map.groupBy(cardImages, (image) => image.getAttribute("src"));
+        const namesOfRepeatedCards = [...imagesByFile.values()]
+            .filter((images) => images.length > 1)
+            .map((images) => images.map((image) => image.alt));
+        expect(namesOfRepeatedCards).not.toEqual([]);
+        expect(namesOfRepeatedCards.filter((names) => new Set(names).size > 1)).toEqual([]);
+    });
+
     it.each(["/", "/stc", "/stc/faq"])("gives every Space the Convergence card at %s its own name", (address) => {
         const cardNamesByFile = new Map(stcCardList.map((card) => [card.image.src, card.name]));
         letEveryImageLoad();
@@ -165,6 +194,13 @@ describe("pages", () => {
             expect(cardImages.at(-1).hasAttribute("src")).toBe(false);
         },
     );
+
+    it.each(["/stc/card-image-gallery", "/stc/rankings"])("shows every card at %s before a filter is on", (address) => {
+        const { container } = renderAddress(address);
+
+        const shownCards = [...container.querySelectorAll("img.card-image")].map((image) => image.alt);
+        expect(shownCards.sort()).toEqual(stcCardList.map((card) => card.name).sort());
+    });
 
     it.each(["/stc/card-image-gallery", "/stc/rankings"])(
         "filters the cards at %s with buttons that say what they filter and whether they're on",

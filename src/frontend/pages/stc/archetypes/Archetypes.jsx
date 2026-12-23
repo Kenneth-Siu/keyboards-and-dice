@@ -19,7 +19,7 @@ const MANA_SYMBOLS = {
     [GREEN_COLOR]: { name: "Green", Symbol: GreenManaSymbol },
 };
 
-export default function Rankings() {
+export default function Archetypes() {
     const [wuExpanded, setWuExpanded] = useState(false);
     const [ubExpanded, setUbExpanded] = useState(false);
     const [brExpanded, setBrExpanded] = useState(false);
