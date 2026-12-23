@@ -1,7 +1,7 @@
-@import "../colors.scss";
-@import "../mixins.scss";
-@import "../responsive.scss";
-@import "../zindex.scss";
+@use "../colors.scss";
+@use "../mixins.scss";
+@use "../responsive.scss";
+@use "../zindex.scss";
 
 $sub-navbar-small-height: 1.7rem;
 $sub-navbar-medium-height: 1.7rem;
@@ -11,15 +11,15 @@ $sub-navbar-large-height: 2rem;
     position: absolute;
     margin-top: 0.2rem;
     width: 100%;
-    z-index: $z-index-sub-nav-bar;
-    @include responsive(padding-left, 0.2rem, 0);
+    z-index: zindex.$z-index-sub-nav-bar;
+    @include responsive.responsive(padding-left, 0.2rem, 0);
 
     ul {
         position: relative;
         display: flex;
-        @include responsive(justify-content, flex-start, flex-start, flex-end);
-        @include container;
-        @include responsive(flex-wrap, wrap, wrap, nowrap);
+        @include responsive.responsive(justify-content, flex-start, flex-start, flex-end);
+        @include responsive.container;
+        @include responsive.responsive(flex-wrap, wrap, wrap, nowrap);
     }
 
     li {
@@ -34,9 +34,9 @@ $sub-navbar-large-height: 2rem;
     li a {
         position: relative;
         font-weight: 400;
-        @include responsive(font-size, 0.7rem, 0.7rem, 0.75rem);
-        color: $color-1;
-        @include responsive(padding, 0.4rem 0.4rem, 0.4rem 0.4rem, 0.5rem 0.5rem);
+        @include responsive.responsive(font-size, 0.7rem, 0.7rem, 0.75rem);
+        color: colors.$color-1;
+        @include responsive.responsive(padding, 0.4rem 0.4rem, 0.4rem 0.4rem, 0.5rem 0.5rem);
     }
 
     li.is-current-page a::after,

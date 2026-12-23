@@ -1,21 +1,27 @@
-@import "../../../components/responsive.scss";
-@import "../../../components/mixins.scss";
-@import "../../../components/navBars/SubNavBar.scss";
-@import "../../../components/colors.scss";
+@use "sass:color";
+@use "../../../components/responsive.scss";
+@use "../../../components/mixins.scss";
+@use "../../../components/navBars/SubNavBar.scss";
+@use "../../../components/colors.scss";
 
 .archetypes-page {
     position: relative;
-    @include blurred-page-background;
+    @include mixins.blurred-page-background;
 
     .container {
         width: 98%;
         margin-left: 1%;
         margin-right: 1%;
         margin-bottom: 1%;
-        color: $color-1;
+        color: colors.$color-1;
         position: relative;
-        @include container;
-        @include responsive(padding-top, $sub-navbar-small-height, $sub-navbar-medium-height, $sub-navbar-large-height);
+        @include responsive.container;
+        @include responsive.responsive(
+            padding-top,
+            SubNavBar.$sub-navbar-small-height,
+            SubNavBar.$sub-navbar-medium-height,
+            SubNavBar.$sub-navbar-large-height
+        );
     }
 
     button {
@@ -24,11 +30,11 @@
             sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
         background: transparent;
         border: none;
-        color: $color-1;
+        color: colors.$color-1;
         padding: 0;
         width: 100%;
         text-align: left;
-        @include responsive(margin-bottom, 0.3rem, 0.5rem);
+        @include responsive.responsive(margin-bottom, 0.3rem, 0.5rem);
         display: flex;
         align-items: center;
 
@@ -43,9 +49,9 @@
 
     small {
         font-weight: 400;
-        @include responsive(font-size, 0.8rem, 1rem);
+        @include responsive.responsive(font-size, 0.8rem, 1rem);
         line-height: 1;
-        color: scale-color($color-1, $alpha: -30%);
+        color: color.scale(colors.$color-1, $alpha: -30%);
     }
 
     h2 {
@@ -64,27 +70,27 @@
         width: 100%;
 
         td {
-            border: 1px solid scale-color($color-1, $alpha: -50%);
+            border: 1px solid color.scale(colors.$color-1, $alpha: -50%);
             vertical-align: top;
 
             &.colors {
-                @include responsive(width, 4.2rem, 5.5rem);
-                @include responsive(padding, 0.6rem 0.5rem, 0.7rem 0.6rem);
+                @include responsive.responsive(width, 4.2rem, 5.5rem);
+                @include responsive.responsive(padding, 0.6rem 0.5rem, 0.7rem 0.6rem);
                 text-align: center;
 
                 svg {
                     display: inline-block;
-                    @include responsive(width, 1.5rem, 2rem);
-                    @include responsive(height, 1.5rem, 2rem);
+                    @include responsive.responsive(width, 1.5rem, 2rem);
+                    @include responsive.responsive(height, 1.5rem, 2rem);
 
                     &:first-child {
-                        @include responsive(margin-right, 0.1rem, 0.2rem);
+                        @include responsive.responsive(margin-right, 0.1rem, 0.2rem);
                     }
                 }
             }
 
             &.archetype-description {
-                @include responsive(padding, 0.4rem, 0.6em);
+                @include responsive.responsive(padding, 0.4rem, 0.6em);
                 text-align: left;
                 &.collapsed {
                     button {

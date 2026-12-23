@@ -9,7 +9,7 @@ How to write, update and review tests so that each one would fail if the code it
 
 **Before writing or changing any test**, read the setup rather than asking the user:
 
-- "Checks" in the root `CLAUDE.md` says how to run the tests. There's only one today, in `src/frontend/pages/App.test.js`, and it runs through Razzle. [The static site step](../../../docs/roadmap/m01-back-online/02-static-site.md) replaces Razzle and brings in the real test setup.
+- "Checks" in the root `CLAUDE.md` says how to run the tests. They run in Vitest. `src/pages.test.jsx` renders pages, and `src/build.test.js` builds the real site and checks the files. A page's address and title go in `src/expectedPageTitles.js`, which both use.
 - Read the test files near the code, if there are any, for their naming, setup and test data. Write new tests with `describe` and `it`. Name the `describe` after the function or component under test, and write each `it` description as a sentence that says the behaviour, such as `it('shows only rare cards when the rare filter is on')`.
 - A test's name says what the test is for, not what its expected value holds. Don't list the fields of the result, as in `it('groups the cards by grade, each with its name')`. When a change adds a field to what a function returns, extend the expected value, not the name. While you work in a test file, fix any name there that breaks these rules, even one your change didn't touch. Don't search other files for names to fix.
 
@@ -50,7 +50,7 @@ For each case, write down the expected result before you run the code, from the 
 
 Tests are the spec, so never assert a result you know is wrong. A test that asserts it reads as a requirement, so whoever later fixes the behaviour sees it go red and takes the fix for a regression. What to do instead depends on the case:
 
-- **A real bug that predates the branch:** leave the case out for now. Today's version of Jest can't mark a test as expected to fail. Once [the static site step](../../../docs/roadmap/m01-back-online/02-static-site.md) brings in a test runner that can, assert the right result and mark the test that way instead: it passes while the bug is there and fails once someone fixes it, which tells them to remove the marker. Either way, add the bug to [docs/roadmap/backlog.md](../../../docs/roadmap/backlog.md) so it gets tracked, and tell the user. A bug the branch itself adds gets fixed in the branch instead.
+- **A real bug that predates the branch:** assert the right result and mark the test with `it.fails`: it passes while the bug is there and fails once someone fixes it, which tells them to remove the marker. Add the bug to [docs/roadmap/backlog.md](../../../docs/roadmap/backlog.md) so it gets tracked, and tell the user. A bug the branch itself adds gets fixed in the branch instead.
 - **A small flaw kept on purpose,** because fixing it isn't worth the code: leave the case out, even when it's a fallback. For example, if two filters that match nothing show an empty page with no message, no test asserts the empty page.
 
 ### 2c. Choose the level for each case

@@ -14,7 +14,7 @@ Apply these rules to whatever you're about to write, without narrating that you 
 The examples below follow these:
 
 - Functions, variables and parameters: `camelCase`. Constants shared across files: `UPPER_SNAKE_CASE`, as in `src/config.js`.
-- React components: `PascalCase`, in a file named after the component: `CardImage` in `CardImage.js`. Other files are `camelCase`, such as `cardList.js`.
+- React components: `PascalCase`, in a file named after the component: `CardImage` in `CardImage.jsx`. Other files are `camelCase`, such as `cardList.js`. A file with JSX in it ends in `.jsx`, because the build can't read JSX in a `.js` file.
 - The site is plain JavaScript, so a name is often the only thing that says what a value is.
 
 ## Naming variables: say what it is, shape included

@@ -300,7 +300,7 @@ The widget shows its sections in this order, and leaves out any that are empty. 
       "body": "Anyone printing the campaign gets a deck with one card missing from every encounter set. Print each group to its end.",
       "files": [
         {
-          "location": "src/frontend/pages/darkham/printAndPlay/PrintAndPlayScenario.js:132",
+          "location": "src/frontend/pages/darkham/printAndPlay/PrintAndPlayScenario.jsx:132",
           "description": "the function that picks the images for one group of cards"
         }
       ],
@@ -323,7 +323,7 @@ The widget shows its sections in this order, and leaves out any that are empty. 
       "context": "The downloads page links here without a number of players. A group of three or four would find cards missing after they'd printed and cut the deck.",
       "files": [
         {
-          "location": "src/frontend/pages/darkham/printAndPlay/PrintAndPlayScenario.js:7",
+          "location": "src/frontend/pages/darkham/printAndPlay/PrintAndPlayScenario.jsx:7",
           "description": "the line that reads the number of players from the address"
         }
       ],

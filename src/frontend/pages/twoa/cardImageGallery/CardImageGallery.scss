@@ -1,20 +1,27 @@
-@import "../../../components/responsive.scss";
-@import "../../../components/colors.scss";
-@import "../../../components/mixins.scss";
-@import "../../../components/navBars/SubNavBar.scss";
+@use "sass:math";
+
+@use "../../../components/responsive.scss";
+@use "../../../components/colors.scss";
+@use "../../../components/mixins.scss";
+@use "../../../components/navBars/SubNavBar.scss";
 
 .twoa-card-image-gallery {
-    @include blurred-page-background(0.25);
+    @include mixins.blurred-page-background(0.25);
 
     .container {
-        @include container;
+        @include responsive.container;
         line-height: 1.2;
         padding-right: 0.5rem;
         padding-left: 0.5rem;
         padding-bottom: 0.5rem;
         position: relative;
-        color: $color-1;
-        @include responsive(padding-top, $sub-navbar-small-height, $sub-navbar-medium-height, $sub-navbar-large-height);
+        color: colors.$color-1;
+        @include responsive.responsive(
+            padding-top,
+            SubNavBar.$sub-navbar-small-height,
+            SubNavBar.$sub-navbar-medium-height,
+            SubNavBar.$sub-navbar-large-height
+        );
     }
 
     h1 {
@@ -29,13 +36,13 @@
             .card-lazy-wrapper {
                 @media (max-width: 659px) {
                     width: 100%;
-                    padding-bottom: 100% * (1 / $card-height-width-ratio);
+                    padding-bottom: 100% * math.div(1, mixins.$card-height-width-ratio);
                     margin-right: 0;
                     margin-bottom: 1.5%;
                 }
                 @media (min-width: 660px) {
                     width: 49.25%;
-                    padding-bottom: 49.25% * (1 / $card-height-width-ratio);
+                    padding-bottom: 49.25% * math.div(1, mixins.$card-height-width-ratio);
                     margin-right: 1.5%;
                     margin-bottom: 1.5%;
                     &:nth-child(2n) {
@@ -45,7 +52,7 @@
             }
 
             .card-image {
-                @include landscape-card-image-corners;
+                @include mixins.landscape-card-image-corners;
             }
         }
         .card-grid {
@@ -71,7 +78,7 @@
         .card-lazy-wrapper {
             @media (max-width: 659px) {
                 width: 49.25%;
-                padding-bottom: 49.25% * $card-height-width-ratio;
+                padding-bottom: 49.25% * mixins.$card-height-width-ratio;
                 margin-right: 1.5%;
                 margin-bottom: 1.5%;
                 &:nth-child(2n) {
@@ -80,7 +87,7 @@
             }
             @media (min-width: 660px) {
                 width: 32.75%;
-                padding-bottom: 32.75% * $card-height-width-ratio;
+                padding-bottom: 32.75% * mixins.$card-height-width-ratio;
                 margin-right: 0.875%;
                 margin-bottom: 0.875%;
                 &:nth-child(2n + 1):last-child {

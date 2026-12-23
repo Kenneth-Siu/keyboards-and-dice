@@ -1,20 +1,20 @@
-@import "../../../components/responsive.scss";
-@import "../../../components/colors.scss";
-@import "../../../components/mixins.scss";
+@use "../../../components/responsive.scss";
+@use "../../../components/colors.scss";
+@use "../../../components/mixins.scss";
 
 .twoa-page {
     section {
-        @include blurred-background-image(0.25);
+        @include mixins.blurred-background-image(0.25);
         position: relative;
         width: 100%;
     }
 
     .container {
-        @include container;
+        @include responsive.container;
         position: relative;
         line-height: 1.2;
         padding: 4rem 1rem;
-        color: $color-1;
+        color: colors.$color-1;
     }
 
     h1 {
@@ -34,15 +34,15 @@
             font-weight: 600;
             text-decoration: none;
             padding: 0.3rem;
-            @include inverting-link($color-1);
+            @include mixins.inverting-link(colors.$color-1);
         }
     }
 
     .overview {
         .box-side-blurb {
-            @include responsive(width, 100%, 100%, 50%);
-            @include responsive(margin-top, 0, 1rem, 0);
-            @include responsive(margin-bottom, 0.5rem, 1.5rem, 0);
+            @include responsive.responsive(width, 100%, 100%, 50%);
+            @include responsive.responsive(margin-top, 0, 1rem, 0);
+            @include responsive.responsive(margin-bottom, 0.5rem, 1.5rem, 0);
             font-style: italic;
         }
 
@@ -55,7 +55,7 @@
 
         div.box-canvas {
             position: relative;
-            @include responsive(width, 100%, 100%, 50%);
+            @include responsive.responsive(width, 100%, 100%, 50%);
             overflow: hidden;
             margin: 2rem 0;
 
@@ -92,25 +92,25 @@
     }
 
     section.player-cards {
-        @include blurred-background-image(0.15);
+        @include mixins.blurred-background-image(0.15);
     }
 
     div.canvas {
         position: relative;
-        @include responsive(width, 100%, 100%, 800px);
+        @include responsive.responsive(width, 100%, 100%, 800px);
         overflow: hidden;
         margin: 2rem auto;
     }
 
     @mixin arkham-card($card-width) {
         img.card {
-            @include card-image-corners;
+            @include mixins.card-image-corners;
             position: absolute;
             width: $card-width;
             box-shadow: 0 0 0.17vw 0.17vw rgba(0, 0, 0, 0.3);
 
             &.landscape {
-                @include landscape-card-image-corners;
+                @include mixins.landscape-card-image-corners;
                 width: $card-width * 1.4;
             }
         }
@@ -118,7 +118,7 @@
 
     .canvas.encounters {
         @include arkham-card(34%);
-        @include responsive(padding-bottom, 60%, 60%, 480px);
+        @include responsive.responsive(padding-bottom, 60%, 60%, 480px);
 
         .brain-machine-interface {
             top: 16%;
@@ -149,7 +149,7 @@
 
     .canvas.player-cards {
         @include arkham-card(26%);
-        @include responsive(padding-bottom, 68%, 68%, 600px);
+        @include responsive.responsive(padding-bottom, 68%, 68%, 600px);
 
         :nth-child(7) {
             top: 3%;

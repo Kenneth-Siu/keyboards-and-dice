@@ -1,16 +1,16 @@
-@import "../../components/colors.scss";
-@import "../../components/mixins.scss";
-@import "../../components/responsive.scss";
-@import "../../components/navBars/MainNavBar.scss";
+@use "../../components/colors.scss";
+@use "../../components/mixins.scss";
+@use "../../components/responsive.scss";
+@use "../../components/navBars/MainNavBar.scss";
 
 .not-found-page {
     position: relative;
-    @include blurred-background-image(0.2);
+    @include mixins.blurred-background-image(0.2);
 
     .container {
-        @include container;
-        @include pageHeightMinusMainNavBar;
-        color: $color-1;
+        @include responsive.container;
+        @include MainNavBar.pageHeightMinusMainNavBar;
+        color: colors.$color-1;
         position: relative;
         display: flex;
         justify-content: center;
@@ -36,6 +36,6 @@
         font-size: 1.4rem;
         margin-bottom: 0.5rem;
 
-        @include inverting-link;
+        @include mixins.inverting-link;
     }
 }

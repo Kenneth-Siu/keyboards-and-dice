@@ -1,4 +1,4 @@
-@import "../mixins.scss";
+@use "../mixins.scss";
 
 .card-lazy-wrapper {
     position: relative;
@@ -13,5 +13,5 @@
 }
 
 .card-image {
-    @include card-image-corners;
+    @include mixins.card-image-corners;
 }

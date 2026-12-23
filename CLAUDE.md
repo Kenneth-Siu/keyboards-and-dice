@@ -6,9 +6,9 @@ The website for three fan-made card game projects:
 - **The Worlds of Android** (`/twoa`), a campaign for _Arkham Horror: The Card Game_.
 - **Darkham Horror** (`/darkham`), another campaign for the same game.
 
-There's also a home page and an About page. `src/frontend/pages/App.js` lists every page.
+There's also a home page and an About page. `src/routes.js` lists every page.
 
-It's built with React 16 and Razzle 4, which are old, and the site isn't online: its old hosting is switched off. The plan to bring it back is in [docs/roadmap/](docs/roadmap/README.md): one folder per milestone, one file per step. When asked to work on a step, find it there.
+It's built with React and React Router, which writes each page to its own HTML file. The site isn't online: its old hosting is switched off. The plan to bring it back is in [docs/roadmap/](docs/roadmap/README.md): one folder per milestone, one file per step. When asked to work on a step, find it there.
 
 ## This repo is public
 
@@ -22,26 +22,30 @@ Before every push, local or cloud, run the check in step 2 of the [open-pr skill
 
 ## Rules for the whole site
 
-- **The site must be able to run as plain files, with no server.** It's going to be hosted on GitHub Pages, which is free and can't run code. The Express server in `src/server.js` only turns pages into HTML, and [the static site step](docs/roadmap/m01-back-online/02-static-site.md) removes it. Don't add anything that needs a server, a database or a sign-in.
+- **The site must be able to run as plain files, with no server.** It's going to be hosted on GitHub Pages, which is free and can't run code. Anything only the browser knows, such as the `?players=2` in an address, can't be in the built file, so a page reads it after it loads. Don't add anything that needs a server, a database or a sign-in.
 - **The site keeps its own look.** Its style is deliberate and part of what it is. Don't redesign it, swap it for a more usual look, or bring in a component library.
 - **The code stays plain JavaScript.** The owner decided against TypeScript, so don't move to it or suggest it.
 - **Every address keeps working.** Other websites link to these pages and downloads. If a page has to move, its old address must still get people there. This covers pages and files with a fixed address, not the addresses the build makes up for images, styles and scripts, which have a code in them.
-- **Some images live on other sites.** Two of the owner's other repos are published at `kenneth-siu.github.io/darkham-horror-card-images` and `kenneth-siu.github.io/space-the-convergence-images`. The first holds the Darkham Horror print pages' images and PDFs. The second holds the card images that `data/spaceTheConvergence.xml` gives to Cockatrice, a program for playing card games online. Renaming a file there breaks something here, and nothing in this repo will show it.
+- **Some images live on other sites.** Two of the owner's other repos are published at `kenneth-siu.github.io/darkham-horror-card-images` and `kenneth-siu.github.io/space-the-convergence-images`. The first holds the Darkham Horror print pages' images and PDFs. The second holds the card images that `public/spaceTheConvergence.xml` gives to Cockatrice, a program for playing card games online. Renaming a file there breaks something here, and nothing in this repo will show it.
 - **Moving one Darkham Horror card moves the rest.** `src/shared/darkhamCardList.js` is one long list of images, and each group of cards is a start and end position in it. After adding or removing an image, update every group that comes after it.
 
 ## Checks
 
-The commands are Razzle's, and there's no formatter or linter. [The static site step](docs/roadmap/m01-back-online/02-static-site.md) replaces this section with the real checks. Until then, run these from the repo root after changing anything outside `docs/`, `.claude/` and the markdown files, and before you push:
+Use the Node version in `.nvmrc`, which `nvm install` reads. npm refuses to run in this repo if its version isn't the one in `package.json`. That version comes with the pinned Node.
+
+Run these from the repo root after changing anything outside `docs/`, `.claude/` and the markdown files, and before you push:
 
 ```bash
 npm ci
-CI=true npm test
-npx -y -p node@14 node node_modules/razzle/bin/razzle.js build --noninteractive
+npm run format:check
+npm run lint
+npm test
+npm run build
 ```
 
-- `npm ci` warns that Node is the wrong version, because `package.json` asks for Node 14. The first two commands still work on Node 22.
-- There's one test. It only checks that the home page renders.
-- The build fails on Node 22, so the last command fetches Node 14 for it. To look at the result, run `npx -y -p node@14 node build/server.js` and open `http://localhost:3000`.
+- `npm run format` fixes what the format check finds.
+- `npm run dev` shows the site while you work on it. To look at the built site, run `npx serve build/client`. It shows `404.html` for an address that doesn't exist, as GitHub Pages does.
+- The `SITE_PATH` environment variable is the path the site is served from. It's `/` when it isn't set.
 
 A change that only touches `docs/`, `.claude/` or markdown files has nothing to run.
 

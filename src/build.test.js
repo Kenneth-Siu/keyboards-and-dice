@@ -1,0 +1,96 @@
+import { execFile } from "node:child_process";
+import { existsSync, globSync, readFileSync, statSync } from "node:fs";
+import { rm } from "node:fs/promises";
+import path from "node:path";
+import { promisify } from "node:util";
+import { JSDOM } from "jsdom";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { NOT_FOUND_TITLE, PAGE_TITLES } from "./expectedPageTitles.js";
+
+const BUILD_TIMEOUT_MS = 120_000;
+const SITE_ORIGIN = "https://example.com";
+
+describe.each([
+    ["/", "build/test-top-path"],
+    ["/keyboards-and-dice/", "build/test-sub-path"],
+])("the site built for %s", (sitePath, buildDirectory) => {
+    const publishedFolder = path.join(buildDirectory, "client");
+
+    beforeAll(async () => {
+        await promisify(execFile)(process.execPath, ["node_modules/@react-router/dev/bin.cjs", "build"], {
+            env: {
+                ...process.env,
+                NODE_ENV: "production",
+                VITEST: "",
+                SITE_PATH: sitePath,
+                BUILD_DIRECTORY: buildDirectory,
+            },
+        });
+    }, BUILD_TIMEOUT_MS);
+
+    afterAll(() => rm(buildDirectory, { recursive: true, force: true }));
+
+    it("has a folder with an index.html for every page, and nothing else but 404.html", () => {
+        const pageFiles = Object.keys(PAGE_TITLES).map((address) => path.join(address, "index.html").slice(1));
+
+        expect(globSync("**/*.html", { cwd: publishedFolder }).sort()).toEqual([...pageFiles, "404.html"].sort());
+    });
+
+    it.each(Object.entries(PAGE_TITLES))("has the title and content of %s in its file", (address, title) => {
+        const { document } = readPage(path.join(address, "index.html"));
+
+        expect(document.head.querySelector("title").textContent).toBe(title);
+        expect(document.querySelector("main").childElementCount).toBeGreaterThan(0);
+    });
+
+    it("has the Page Not Found page as 404.html", () => {
+        const { document } = readPage("404.html");
+
+        expect(document.head.querySelector("title").textContent).toBe(NOT_FOUND_TITLE);
+    });
+
+    it("prints supply cards for four players until the page has loaded", () => {
+        const { document } = readPage("darkham/print-and-play-scenario/index.html");
+
+        expect(document.querySelectorAll("img[src*='Food']")).toHaveLength(4);
+    });
+
+    it("points every local href and src in the built HTML at a file that exists", () => {
+        const htmlFiles = globSync("**/*.html", { cwd: publishedFolder });
+        const localAddresses = new Set(
+            htmlFiles.flatMap((htmlFile) =>
+                findLocalAddresses(readPage(htmlFile).document, new URL(`${sitePath}${htmlFile}`, SITE_ORIGIN)),
+            ),
+        );
+
+        expect(localAddresses).toContain(`${sitePath}spaceTheConvergence.xml`);
+        expect([...localAddresses].filter((address) => !isPublished(address))).toEqual([]);
+    });
+
+    it("points every icon in the web manifest at a file that exists", () => {
+        const { icons } = JSON.parse(readFileSync(path.join(publishedFolder, "site.webmanifest"), "utf8"));
+        const manifestUrl = new URL(`${sitePath}site.webmanifest`, SITE_ORIGIN);
+        const iconAddresses = icons.map(({ src }) => new URL(src, manifestUrl).pathname);
+
+        expect(iconAddresses.filter((address) => !isPublished(address))).toEqual([]);
+    });
+
+    function readPage(htmlFile) {
+        return new JSDOM(readFileSync(path.join(publishedFolder, htmlFile), "utf8")).window;
+    }
+
+    function isPublished(address) {
+        if (!`${address}/`.startsWith(sitePath)) {
+            return false;
+        }
+        const file = path.join(publishedFolder, decodeURIComponent(address.slice(sitePath.length)));
+        return existsSync(file) && (statSync(file).isFile() || existsSync(path.join(file, "index.html")));
+    }
+});
+
+function findLocalAddresses(document, pageUrl) {
+    return [...document.querySelectorAll("[href], [src]")]
+        .map((element) => new URL(element.getAttribute("href") ?? element.getAttribute("src"), pageUrl))
+        .filter((url) => url.origin === SITE_ORIGIN)
+        .map((url) => url.pathname);
+}

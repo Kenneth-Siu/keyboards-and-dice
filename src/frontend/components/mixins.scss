@@ -1,5 +1,7 @@
-@import "./colors.scss";
-@import "./zindex.scss";
+@use "sass:math";
+
+@use "colors.scss";
+@use "zindex.scss";
 
 @mixin button {
     border: none;
@@ -13,7 +15,7 @@
     }
 }
 
-@mixin underlining-link($color: $color-1) {
+@mixin underlining-link($color: colors.$color-1) {
     text-decoration: none;
     color: $color;
 
@@ -22,7 +24,7 @@
     }
 }
 
-@mixin inverting-link($color: $color-1, $padding: 0.3em, $inverse-color: $color-2) {
+@mixin inverting-link($color: colors.$color-1, $padding: 0.3em, $inverse-color: colors.$color-2) {
     padding: $padding;
     text-decoration: none;
     color: $color;
@@ -39,11 +41,11 @@
 @mixin landscape-card-image-corners {
     border-radius: 3.2% / 4.46%;
 }
-$card-height-width-ratio: 523/375;
+$card-height-width-ratio: math.div(523, 375);
 
 @mixin blurred-background-image($brightness: 0.3) {
     overflow: hidden;
-    background-color: $color-2;
+    background-color: colors.$color-2;
 
     .background-image {
         position: absolute;
@@ -63,6 +65,6 @@ $card-height-width-ratio: 523/375;
         height: 100vh;
         width: 100%;
         top: 0;
-        z-index: $z-index-background-image;
+        z-index: zindex.$z-index-background-image;
     }
 }

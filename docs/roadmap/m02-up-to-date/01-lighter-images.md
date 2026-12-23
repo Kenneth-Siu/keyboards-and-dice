@@ -15,6 +15,6 @@ Send each visitor smaller images, and only the ones they're about to see, so pag
 
 ## Additional information
 
-- `data/` is 52 MB in 481 files: about 22 MB of Space the Convergence cards, 15 MB for The Worlds of Android and 13 MB for Darkham Horror.
+- `data/` is about 52 MB: 22 MB of Space the Convergence cards, 15 MB for The Worlds of Android and 13 MB for Darkham Horror.
 - `/`, `/twoa` and `/darkham` load all their images at once today. `/stc` does too, except for the cards that show its new mechanics. The galleries, the rankings and the rules FAQ wait for scrolling.
-- `/stc/card-image-gallery` and `/stc/rankings` are 2.6 MB of HTML each, before any card image. The placeholder picture shown while a card loads is written into the page once per card. Keep one copy instead, or use something that needs no picture.
+- The placeholder picture shown while a card loads is one small file that every card shares. The build writes an image under 4 KB straight into the page instead, once for each place that shows it. If the placeholder gets that small, a gallery page would hold a copy for every card.

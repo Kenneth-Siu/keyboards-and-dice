@@ -1,6 +1,6 @@
-@import "../colors.scss";
-@import "../mixins.scss";
-@import "../responsive.scss";
+@use "../colors.scss";
+@use "../mixins.scss";
+@use "../responsive.scss";
 
 $smallest-screen-width: 380px;
 $smaller-screen-width: 596px;
@@ -11,7 +11,7 @@ $main-navbar-medium-height: 3.9rem;
 $main-navbar-large-height: 3rem;
 
 @mixin pageHeightMinusMainNavBar {
-    @include responsive(
+    @include responsive.responsive(
         min-height,
         calc(100vh - #{$main-navbar-small-height}),
         calc(100vh - #{$main-navbar-medium-height}),
@@ -27,21 +27,26 @@ $main-navbar-large-height: 3rem;
 
 .main-nav-bar {
     position: relative;
-    @include responsive(padding-left, 0.2rem, 0);
-    @include responsive(height, $main-navbar-small-height, $main-navbar-medium-height, $main-navbar-large-height);
+    @include responsive.responsive(padding-left, 0.2rem, 0);
+    @include responsive.responsive(
+        height,
+        $main-navbar-small-height,
+        $main-navbar-medium-height,
+        $main-navbar-large-height
+    );
     @media (max-width: $smaller-screen-width) {
         height: $main-navbar-smaller-height;
     }
     @media (max-width: $smallest-screen-width) {
         height: $main-navbar-smallest-height;
     }
-    @include blurred-background-image(0.2);
+    @include mixins.blurred-background-image(0.2);
 
     ul {
         position: relative;
         display: flex;
-        @include container;
-        @include responsive(flex-wrap, wrap, wrap, nowrap);
+        @include responsive.container;
+        @include responsive.responsive(flex-wrap, wrap, wrap, nowrap);
         @media (max-width: $smallest-screen-width) {
             flex-direction: column;
         }
@@ -58,7 +63,7 @@ $main-navbar-large-height: 3rem;
 
     .home {
         flex-grow: 1;
-        @include responsive(width, 100%, 100%, auto);
+        @include responsive.responsive(width, 100%, 100%, auto);
 
         svg {
             position: absolute;
@@ -72,11 +77,11 @@ $main-navbar-large-height: 3rem;
 
         a {
             position: relative;
-            color: $color-1;
+            color: colors.$color-1;
             font-weight: 700;
             font-size: 1.2rem;
             height: 100%;
-            @include responsive(
+            @include responsive.responsive(
                 padding,
                 0.5rem 0.5rem 0.5rem 2.7rem,
                 0.5rem 0.5rem 0.5rem 2.7rem,
@@ -89,8 +94,8 @@ $main-navbar-large-height: 3rem;
         position: relative;
         font-weight: 500;
         text-transform: uppercase;
-        @include responsive(font-size, 0.7rem, 0.7rem, 0.8rem);
-        @include responsive(padding, 0.5rem 0.5rem, 0.5rem 0.5rem, 1.1rem 0.8rem);
+        @include responsive.responsive(font-size, 0.7rem, 0.7rem, 0.8rem);
+        @include responsive.responsive(padding, 0.5rem 0.5rem, 0.5rem 0.5rem, 1.1rem 0.8rem);
     }
 
     a.is-current-page::after,
@@ -106,15 +111,15 @@ $main-navbar-large-height: 3rem;
     }
 
     .stc a {
-        color: $color-3-light;
+        color: colors.$color-3-light;
 
         &::after {
-            border-bottom-color: $color-3-light;
+            border-bottom-color: colors.$color-3-light;
         }
     }
 
     .twoa a {
-        color: $color-6-light;
+        color: colors.$color-6-light;
         @media (max-width: $smaller-screen-width) {
             margin-right: calc(100vw - 19rem);
         }
@@ -123,23 +128,23 @@ $main-navbar-large-height: 3rem;
         }
 
         &::after {
-            border-bottom-color: $color-6-light;
+            border-bottom-color: colors.$color-6-light;
         }
     }
 
     .darkham a {
-        color: $color-4-light;
+        color: colors.$color-4-light;
 
         &::after {
-            border-bottom-color: $color-4-light;
+            border-bottom-color: colors.$color-4-light;
         }
     }
 
     .about a {
-        color: $color-5-light;
+        color: colors.$color-5-light;
 
         &::after {
-            border-bottom-color: $color-5-light;
+            border-bottom-color: colors.$color-5-light;
         }
     }
 }

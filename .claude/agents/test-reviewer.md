@@ -32,7 +32,7 @@ Do not audit pre-existing tests on unchanged lines: the rulebook treats existing
 2. **Learn the repo's testing conventions**, as the rulebook's Step 1 says, scoped to the areas the diff touches. You can't call a test unconventional without knowing the convention.
 3. **Run the scope commands** to see what changed.
 4. **List the cases the diff introduces**, as the rulebook's Step 2b does.
-5. **Map cases to tests** — for each case, find the test that covers it, in the diff or already in the suite (the `*.test.js` files). Search the suite for the changed function or component name and read what comes back. Absence in the diff is not absence in the suite. Judge where each change landed and at what level by Steps 2a and 2c.
+5. **Map cases to tests** — for each case, find the test that covers it, in the diff or already in the suite (the `*.test.js` and `*.test.jsx` files). Search the suite for the changed function or component name and read what comes back. Absence in the diff is not absence in the suite. Judge where each change landed and at what level by Steps 2a and 2c.
 6. **Judge the touched tests against the Step 3 quality bar.**
 7. **Score each finding.**
 

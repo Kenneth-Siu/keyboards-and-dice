@@ -1,20 +1,26 @@
-@import "../../../components/responsive.scss";
-@import "../../../components/colors.scss";
-@import "../../../components/mixins.scss";
-@import "../../../components/navBars/SubNavBar.scss";
+@use "sass:color";
+@use "../../../components/responsive.scss";
+@use "../../../components/colors.scss";
+@use "../../../components/mixins.scss";
+@use "../../../components/navBars/SubNavBar.scss";
 
 .faq-page {
-    @include blurred-page-background(0.18);
+    @include mixins.blurred-page-background(0.18);
 
     .container {
-        @include container;
+        @include responsive.container;
         line-height: 1.2;
-        @include responsive(padding-top, $sub-navbar-small-height, $sub-navbar-medium-height, $sub-navbar-large-height);
+        @include responsive.responsive(
+            padding-top,
+            SubNavBar.$sub-navbar-small-height,
+            SubNavBar.$sub-navbar-medium-height,
+            SubNavBar.$sub-navbar-large-height
+        );
         padding-right: 0.5rem;
         padding-left: 0.5rem;
         padding-bottom: 0.5rem;
         position: relative;
-        color: $color-1;
+        color: colors.$color-1;
     }
 
     section {
@@ -22,8 +28,8 @@
         align-items: flex-start;
         justify-content: center;
         margin-bottom: 0.5rem;
-        @include responsive(flex-wrap, wrap, wrap, nowrap);
-        @include responsive(margin-top, 2rem, 2rem, 0);
+        @include responsive.responsive(flex-wrap, wrap, wrap, nowrap);
+        @include responsive.responsive(margin-top, 2rem, 2rem, 0);
 
         .section-content {
             flex-grow: 1;
@@ -31,25 +37,25 @@
         }
 
         .card-lazy-wrapper {
-            @include responsive(order, 0, 0, 1);
+            @include responsive.responsive(order, 0, 0, 1);
             flex-grow: 0;
             flex-shrink: 0;
             max-width: 375px;
-            @include responsive(width, 90%, 375px, 250px);
-            @include responsive(
+            @include responsive.responsive(width, 90%, 375px, 250px);
+            @include responsive.responsive(
                 padding-bottom,
-                min(#{90% * $card-height-width-ratio}, #{375px * $card-height-width-ratio}),
-                375px * $card-height-width-ratio,
-                250px * $card-height-width-ratio
+                min(#{90% * mixins.$card-height-width-ratio}, #{375px * mixins.$card-height-width-ratio}),
+                375px * mixins.$card-height-width-ratio,
+                250px * mixins.$card-height-width-ratio
             );
-            @include responsive(margin-bottom, 0.5rem, 0.5rem, 0);
+            @include responsive.responsive(margin-bottom, 0.5rem, 0.5rem, 0);
         }
     }
 
     blockquote {
         margin: 1rem;
         padding: 0.5rem 1rem;
-        background-color: scale-color($color-3-light, $alpha: -80%);
+        background-color: color.scale(colors.$color-3-light, $alpha: -80%);
     }
 
     ol {
