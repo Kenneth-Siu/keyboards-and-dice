@@ -29,10 +29,11 @@ Run `echo "$CLAUDE_CODE_REMOTE"` first. If it doesn't print `true`, stop: the cl
 
 ## 1. Start from the newest main
 
-1. If `git branch --show-current` prints `main` or nothing, or `git status --porcelain` lists anything, stop and report it.
-2. Run `git fetch origin main`. If `git log --oneline origin/main..HEAD` lists any commits, the branch already has other work on it: stop and report it.
-3. Run `git merge --ff-only origin/main`.
-4. Make a work folder outside the repo with `mktemp -d`. It's `<work>` below.
+1. If `git status --porcelain` lists anything, stop and report it.
+2. If `git branch --show-current` prints `main` or nothing, as it can in a scheduled run, make a branch with `git switch -c <branch>`. Use the name this session was told to work on. If it wasn't told one, use `claude/security-update-` and a few random letters.
+3. Run `git fetch origin main`. If `git log --oneline origin/main..HEAD` lists any commits, the branch already has other work on it: stop and report it.
+4. Run `git merge --ff-only origin/main`.
+5. Make a work folder outside the repo with `mktemp -d`. It's `<work>` below.
 
 ## 2. Plan the update
 
@@ -152,14 +153,29 @@ Never change anything to get past a refusal, and never merge a second time to fi
 
 ## 8. Report
 
-Write it in plain words, for someone who doesn't know the packages. Start with the first of these that's true:
+Write it in plain words, for someone who doesn't know the packages.
+
+### The first line, and the notification
+
+If any of these is true, start the first line with "Needs you:" and say the first one that is:
 
 - something in a package's code didn't belong: which package, the file, and what it does;
-- the update was merged but the deploy didn't work, or `main` moved just before the merge, with a link to the pull request and the deploy;
+- the update was merged, but the deploy didn't work, you couldn't tell whether it did, or `main` moved just before the merge. Link to the pull request and the deploy;
 - the check couldn't do its job, and why;
-- the pull request that's waiting for the owner to merge it, with its link, and whether it's new, replaces an older one, or is the same as last time. Say why it wasn't merged: what failed, what differs, or why the merge script refused. If this run also merged an update, say so next;
+- a pull request that this run opened or confirmed is waiting for the owner to merge it: its link, and whether it's new, replaces an older one, or is the same as last time. Say why it wasn't merged: what failed, what differs, or why the merge script refused;
+- an earlier pull request is still open, and this run didn't confirm that it's right: its link, and that the owner should look at it before merging or closing it;
+- a fault is left that won't go away unless the owner acts, such as one whose fix breaks a check or needs a new major version of a package that `package.json` asks for itself: which one, and what they have to decide. A fault with no fix yet, or whose fix is only too new, doesn't count.
+
+Otherwise, start it with "Nothing needs you:" and say the first of these that's true:
+
 - the update was merged and published, with the pull request's link;
-- there was nothing to do.
+- there was nothing to do, or nothing that can be fixed yet.
+
+If this run merged an update and the first line doesn't say so, say it next, with the pull request's link and whether the deploy worked.
+
+When the first line starts with "Needs you:", send one notification with the `PushNotification` tool, just before you write the report. Look for it with `ToolSearch` if it isn't loaded. Say in your own words what the owner has to do. Send no other notification in this session, apart from the one after the owner's yes below. If the tool is missing, or says that nothing was sent, say so in the report.
+
+### The rest of the report
 
 Then say, leaving out what doesn't apply:
 
@@ -170,11 +186,13 @@ Then say, leaving out what doesn't apply:
 - **Earlier pull request:** if this run closed one, its link and why. If one is still open and this run didn't confirm that it's right, its link, why not, and that it shouldn't be merged until the owner has looked at it.
 - **Checks:** any that failed or couldn't run.
 
+Until [the weekly schedule](../../../docs/roadmap/m04-secure-packages/06-weekly-schedule.md) is finished, say next whether each of these worked: testing an update, opening a pull request, replacing an earlier one, merging, the deploy, and the notification. Write "not tried" for a part this run didn't need. For the notification, say what the tool answered, because only the owner knows whether it arrived. Take this paragraph out when that step is finished.
+
 ### When step 4 listed pages that look different
 
 Do this whether or not step 4 gave a code. The files are in `<work>/pictures`. Each picture shows before and after side by side, with the changed parts in magenta boxes. A long page is in numbered parts.
 
-1. Send the first picture of each page that differs with `SendUserFile`, and say in words what changed.
+1. Send the first picture of each page that differs with `SendUserFile`. Give every file you send the `status` `normal`, because `proactive` can notify the owner too. Then say in words what changed.
 2. Then send all the rest, in one zip file if there are more than about ten. Say how many there are for each page. Say that a part only moved if you've looked at it, and otherwise say only that it differs.
 3. A pair of PDFs shows a page as it prints, with nothing marked. Run `pdftoppm -r 96 -png` on both, into a new folder outside `<work>/compared`, and compare the pages by number with `cmp`. Send both pictures of the first page that differs. Say its number, how many pages differ, and what changed. If no page differs, say that the PDFs differ in something that doesn't show. If `pdftoppm` isn't there, say that you couldn't find the page. Send both PDFs in every case, because the yes covers the whole document.
 
@@ -189,7 +207,9 @@ If the owner says yes in this session:
 1. If `<work>` is still there, run `node securityCheck/mergeUpdate.js <work> --owner-said-yes-to <code>`, and follow step 7 on what it says.
 2. If `<work>` is gone, or the script says `main` has changed, test the update again, as below.
 
-If they say no, leave the pull request open and don't merge it. A yes never covers a failed check, or changed words, links, pictures or files. The owner merges those on GitHub.
+Then report again in the same way. If that report starts with "Needs you:", send one notification for it too, because the owner may have left while it ran.
+
+If they say no, leave the pull request open, don't merge it, and don't send a notification. A yes never covers a failed check, or changed words, links, pictures or files. The owner merges those on GitHub.
 
 ### Test the update again after the owner's yes
 

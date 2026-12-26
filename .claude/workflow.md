@@ -27,3 +27,12 @@ This is a solo project. There are three ways of working, and the Claude setup in
 - When every check passes and nothing a visitor gets is different, apart from the code behind the pages, it merges its own pull request, which publishes the site, and says whether the deploy worked. "Who merges" in the root [CLAUDE.md](../CLAUDE.md) has the limits.
 - When only screenshots differ, it shows them to the owner, and merges if the owner says yes in that session.
 - Otherwise it leaves the pull request open for the owner, or reports why there isn't one.
+- The first line of its report says whether it needs the owner. If it does, it also sends them one notification. The next week's run does the same if the problem is still there.
+
+### Every week
+
+The scheduled task below may not be there or switched on yet. [The weekly schedule](../docs/roadmap/m04-secure-packages/06-weekly-schedule.md) is the step that sets it up.
+
+- A scheduled task on claude.ai starts a new cloud session each week and tells it to run `/security-check`. The rules are all in the skill, so the task's own text stays short.
+- **To start it by hand:** open the task at [claude.ai/code/routines](https://claude.ai/code/routines) and click **Run now**, or run `/security-check` in a new cloud session.
+- **To pause it:** turn off the switch at the top of the task's page. Turn it on again to carry on.

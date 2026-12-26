@@ -16,6 +16,10 @@ Features, known bugs and small jobs that don't belong to a milestone yet. Add ea
   - `/twoa/downloads` says the mod doesn't have the investigators yet, and that they're "coming soon".
   - Both pages ask for the _Arkham Super Complete Edition_ mod, and say it's no longer on Steam Workshop. They don't say where else to get it.
 
+## Bugs
+
+- **`open-pr` doesn't notice when no branch is checked out.** A cloud session can start that way. `git branch --show-current` then prints nothing, and the skill stops only for `main`, so it has no branch name to push. It should make a branch with `git switch -c`, as step 1 of the `security-check` skill does. It's in `.claude/skills/open-pr/SKILL.md`, in the check before "How to run it".
+
 ## Ideas
 
 - **Search and filters in the card galleries.** Search by a card's name or words, and filter the two Arkham Horror galleries, which have no filters today. The Space the Convergence gallery already filters by colour and rarity.
