@@ -17,7 +17,7 @@ export default defineConfig([
         },
     },
     {
-        files: ["*.js", "browserTests/*.js", "securityCheck/*.js", "src/**/*.test.js"],
+        files: ["*.js", "browserTests/*.js", "looks/*.js", "securityCheck/*.js", "src/**/*.test.js"],
         languageOptions: { globals: globals.node },
     },
 ]);

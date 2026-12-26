@@ -1,5 +1,14 @@
 import { EXPECTED_PAGES, NOT_FOUND_TITLE } from "../src/expectedPages.js";
-import { expect, expectPicturesToLoadWhileScrolling, MISSING_ADDRESS, openPage, test } from "./siteTest.js";
+import {
+    expect,
+    expectPicturesToLoadWhileScrolling,
+    expectSuppliesForTwoPlayers,
+    findBlinkArchetype,
+    MISSING_ADDRESS,
+    openPage,
+    showOnlyBlueRareCards,
+    test,
+} from "./siteTest.js";
 
 const MENU_LINKS = [
     { menuName: "Main", linkName: "Space the Convergence", address: "/stc" },
@@ -49,32 +58,25 @@ for (const { way, press } of WAYS_TO_PRESS) {
 
     for (const address of ["/stc/card-image-gallery", "/stc/rankings"]) {
         test(`filters the cards at ${address} with ${way}, and loads the pictures that are left`, async ({ page }) => {
-            const cards = page.locator("img.card-image");
             await openPage(page, address);
-            const totalCardCount = await cards.count();
 
-            await press(page.getByRole("button", { name: "Blue cards", exact: true }));
-            await expect.poll(() => cards.count()).toBeLessThan(totalCardCount);
-            const blueCardCount = await cards.count();
-            await press(page.getByRole("button", { name: "Rare cards", exact: true }));
-            await expect.poll(() => cards.count()).toBeLessThan(blueCardCount);
+            await showOnlyBlueRareCards(page, press);
 
-            await expect(cards).not.toHaveCount(0);
+            await expect(page.locator("img.card-image")).not.toHaveCount(0);
             await expectPicturesToLoadWhileScrolling(page);
         });
     }
 
     test(`opens and closes an archetype's description with ${way}`, async ({ page }) => {
         await openPage(page, "/stc/archetypes");
-        const blinkButton = page.getByRole("button", { name: "Blink" });
-        const blinkDescription = page.getByText("Reuse over and over the enter-the-battlefield triggers");
-        await expect(blinkDescription).toBeHidden();
+        const { button, description } = findBlinkArchetype(page);
+        await expect(description).toBeHidden();
 
-        await press(blinkButton);
-        await expect(blinkDescription).toBeVisible();
+        await press(button);
+        await expect(description).toBeVisible();
 
-        await press(blinkButton);
-        await expect(blinkDescription).toBeHidden();
+        await press(button);
+        await expect(description).toBeHidden();
     });
 }
 
@@ -93,8 +95,7 @@ test("starts a new page at the top when a visitor follows a link from further do
 test("shows two players' supply cards when the address asks for two players", async ({ page }) => {
     await openPage(page, "/darkham/print-and-play-scenario?players=2");
 
-    await expect(page.getByAltText("Food", { exact: true })).toHaveCount(2);
-    await expect(page.getByAltText("Bandage", { exact: true })).toHaveCount(4);
+    await expectSuppliesForTwoPlayers(page);
 });
 
 test("shows the Page Not Found page at an address that doesn't exist, with a way back to the home page", async ({

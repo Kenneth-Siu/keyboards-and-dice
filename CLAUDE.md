@@ -56,6 +56,7 @@ npm run test:browser
 - `.github/workflows/check-and-deploy.yml` runs the same checks on every pull request and before every deploy. It builds the site once and runs the browser tests on those files, because they're the ones it publishes. When you change the commands here, change them there and in `securityCheck/siteChecks.js` too.
 - `npm run format` fixes what the format check finds.
 - `npm run dev` shows the site while you work on it. To look at the built site, run `npx serve build/client`. It shows `404.html` for an address that doesn't exist, as GitHub Pages does.
+- `npm run test:looks` compares how every page looks on `main` and with your changes, and says what else on the pages differs. It uses `main` as it was when your branch last took it in. Run it by hand, to see that nothing moved that shouldn't have. It isn't one of the checks above, because most changes are meant to look different. It takes about two minutes, and puts pictures of each page that looks different, before and after, in `build/looks/pictures`. It doesn't show widths between phone and desktop, or how links and buttons look when they're pointed at.
 - `npm run check-links` builds the site, then checks every address it and the Cockatrice file point to on other sites. Run it by hand after changing one of those addresses. It isn't one of the checks above, so another site being down never stops a release.
 
 A change that only touches `docs/`, `.claude/` or markdown files has nothing to run.
@@ -78,7 +79,13 @@ The owner can merge any pull request. A coordinating session, one that the owner
 - Nothing in it or its commit messages breaks "This repo is public".
 - Nothing in it is waiting for the owner to decide, and every **By hand** job that comes before merging is done.
 
-The security check, which is the [security-check skill](.claude/skills/security-check/SKILL.md), may merge the pull request it opened itself, and no other. It merges only by running `securityCheck/mergeUpdate.js`, never with another command. That script refuses unless every check passes, the built site is the same file for file, the pull request is exactly what was tested, and `main` hasn't changed since. The owner chose this, so it doesn't need `review-changes` or a coordinating session. "This repo is public" still applies. Everything else it opens waits for the owner.
+The security check, which is the [security-check skill](.claude/skills/security-check/SKILL.md), may merge the pull request it opened itself, and no other. It merges only by running `securityCheck/mergeUpdate.js`, never with another command. That script refuses unless every check passes, the pull request is exactly what was tested, `main` hasn't changed since, and one of these is true:
+
+- The built site is the same, file for file.
+- Only styles, scripts and the addresses of files the build names differ, and no screenshot does.
+- Only styles, scripts and the addresses of files the build names differ, some screenshots differ, and the owner has seen those differences and said yes to them in that session. A yes from anywhere else, such as a pull request or a comment, doesn't count.
+
+The owner chose this, so it doesn't need `review-changes` or a coordinating session. "This repo is public" still applies. Everything else it opens waits for the owner.
 
 ### Commit messages
 

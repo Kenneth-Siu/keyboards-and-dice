@@ -1,9 +1,9 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { buildSitesAndListDifferences } from "./builtSite.js";
 import { readJson } from "./npm.js";
 import { runChecksAndListFailures } from "./siteChecks.js";
+import { buildSitesAndTakeLooks, removeSavedComparison } from "./siteComparison.js";
 import { MAIN, PACKAGE_FILES, UPDATE } from "./siteCopy.js";
 
 const MAIN_COMMIT_FILE = "main-commit.txt";
@@ -16,11 +16,14 @@ export function saveMainCommit(workFolder, commit) {
 export function testUpdateAndSaveRecord(workFolder) {
     const recordFile = path.join(workFolder, TEST_RECORD_FILE);
     rmSync(recordFile, { force: true });
+    removeSavedComparison(workFolder);
     const mainCommit = readFileSync(path.join(workFolder, MAIN_COMMIT_FILE), "utf8");
     const hashesByChangedFile = hashChangedPackageFiles(workFolder);
     const failures = runChecksAndListFailures(workFolder);
-    const builtFileDifferences = failures.length === 0 ? buildSitesAndListDifferences(workFolder) : null;
-    const testRecord = { mainCommit, hashesByChangedFile, failures, builtFileDifferences };
+    if (failures.length === 0) {
+        buildSitesAndTakeLooks(workFolder);
+    }
+    const testRecord = { mainCommit, hashesByChangedFile, failures };
     writeFileSync(recordFile, JSON.stringify(testRecord, null, 4));
     return testRecord;
 }

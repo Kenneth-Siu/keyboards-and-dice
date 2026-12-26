@@ -1,10 +1,11 @@
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CHECKS, runChecksAndListFailures } from "./siteChecks.js";
 import { MAIN, PACKAGE_FILES, SITE, UPDATE } from "./siteCopy.js";
+import { canMergeWithoutOwner, compareSavedSites, getApprovalCode, getPicturesFolder } from "./siteComparison.js";
 import { buildSiteAndFindPackagesOnIt } from "./siteSources.js";
 import { readTestRecord, saveMainCommit, testUpdateAndSaveRecord } from "./testRecord.js";
 
@@ -80,7 +81,9 @@ describe("runChecksAndListFailures", () => {
 describe("testUpdateAndSaveRecord", () => {
     const MAIN_COMMIT = "0123456789abcdef0123456789abcdef01234567";
     const NEW_VERSIONS_HASH = "7f5b27fab3a424d77c9c5d6d807cee0ead6a00ed";
-    const MAIN_FILES = { "index.html": "home", "assets/page.js": "page" };
+    const MAIN_FILES = { "index.html": "home", "assets/page-abcd1234.js": "page" };
+    const LOOKS = { "home.html": "home", "home.png": "look", "about.png": "about" };
+    const FILES_WITH_NEW_SCRIPT = { "index.html": "home", "assets/page-efgh5678.js": "PAGE" };
 
     beforeEach(() => {
         saveMainCommit(workFolder, MAIN_COMMIT);
@@ -88,25 +91,67 @@ describe("testUpdateAndSaveRecord", () => {
         writeFileSync(path.join(workFolder, UPDATE, "package-lock.json"), "new versions");
     });
 
-    function answerWithBuiltFiles(updateFiles, { changeUpdateCopy = () => {}, getStatus = () => 0 } = {}) {
+    function answerSiteCommands(
+        updateFiles,
+        {
+            changeUpdateCopy = () => {},
+            getStatus = () => 0,
+            mainAgainLooks = LOOKS,
+            updateLooks = LOOKS,
+            changeCopyWithUpdateLooks = () => {},
+        } = {},
+    ) {
+        const looks = { main: LOOKS, "main-again": mainAgainLooks, update: updateLooks };
         answerSealedCommands((command, copyName, copyFolder) => {
             if (command === "npm run build") {
-                const builtFiles = copyName === MAIN ? MAIN_FILES : updateFiles;
-                for (const [file, contents] of Object.entries(builtFiles)) {
-                    const builtFile = path.join(copyFolder, "build/client", file);
-                    mkdirSync(path.dirname(builtFile), { recursive: true });
-                    writeFileSync(builtFile, contents);
-                }
+                writeFiles(path.join(copyFolder, "build/client"), copyName === MAIN ? MAIN_FILES : updateFiles);
                 if (copyName === UPDATE) {
                     changeUpdateCopy(copyFolder);
                 }
+            }
+            if (command.includes("looks/playwright.config.js")) {
+                const looksFolder = command.match(/LOOKS_FOLDER=(\S+)/)[1];
+                writeFiles(path.join(copyFolder, looksFolder), looks[path.basename(looksFolder)]);
+                if (looksFolder === "compared/looks/update") {
+                    changeCopyWithUpdateLooks(copyFolder);
+                }
+            }
+            if (command.includes("looks/drawDifferences.js")) {
+                drawPictures(copyFolder, command.split("looks/drawDifferences.js ")[1].split(" "));
             }
             return getStatus(command, copyName);
         });
     }
 
-    it("records what was tested, with no differences when the built files are the same", () => {
-        answerWithBuiltFiles(MAIN_FILES);
+    function drawPictures(copyFolder, [beforeFolder, afterFolder, picturesFolder, ...files]) {
+        const readLook = (looksFolder, file) => {
+            const lookFile = path.join(copyFolder, looksFolder, file);
+            return existsSync(lookFile) ? readFileSync(lookFile, "utf8") : "nothing";
+        };
+        const pictures = files.map((file) => [file, `${readLook(beforeFolder, file)}, ${readLook(afterFolder, file)}`]);
+        writeFiles(path.join(copyFolder, picturesFolder), Object.fromEntries(pictures));
+    }
+
+    function writeFiles(folder, contentsByFile) {
+        for (const [file, contents] of Object.entries(contentsByFile)) {
+            mkdirSync(path.dirname(path.join(folder, file)), { recursive: true });
+            writeFileSync(path.join(folder, file), contents);
+        }
+    }
+
+    function readPicture(file) {
+        return readFileSync(path.join(getPicturesFolder(workFolder), file), "utf8");
+    }
+
+    function listSealedCommands() {
+        return spawnSync.mock.calls.map(([, [copyFolder, ...command]]) => [
+            path.basename(copyFolder),
+            command.join(" "),
+        ]);
+    }
+
+    it("records what was tested, and takes no screenshots when the built files are the same", () => {
+        answerSiteCommands(MAIN_FILES);
 
         testUpdateAndSaveRecord(workFolder);
 
@@ -114,20 +159,89 @@ describe("testUpdateAndSaveRecord", () => {
             mainCommit: MAIN_COMMIT,
             hashesByChangedFile: { "package-lock.json": NEW_VERSIONS_HASH },
             failures: [],
-            builtFileDifferences: [],
         });
+        expect(canMergeWithoutOwner(compareSavedSites(workFolder))).toBe(true);
+        expect(listSealedCommands().filter(([, command]) => command.includes("looks/"))).toEqual([]);
     });
 
-    it.each([
-        ["changed", { ...MAIN_FILES, "assets/page.js": "PAGE" }, "assets/page.js"],
-        ["added", { ...MAIN_FILES, "assets/new.js": "" }, "assets/new.js"],
-        ["removed", { "index.html": "home" }, "assets/page.js"],
-    ])("records a built file that was %s", (change, updateFiles, file) => {
-        answerWithBuiltFiles(updateFiles);
+    it("takes every screenshot with main's packages, the update's last, when a script changed", () => {
+        answerSiteCommands(FILES_WITH_NEW_SCRIPT);
 
         testUpdateAndSaveRecord(workFolder);
 
-        expect(readTestRecord(workFolder).builtFileDifferences).toEqual([{ file, change }]);
+        const looksCommands = listSealedCommands().filter(([, command]) => command.includes("looks/"));
+        expect(looksCommands.map(([copyName, command]) => [copyName, command.match(/\w+_FOLDER=\S+/g)])).toEqual([
+            [MAIN, ["PUBLISHED_FOLDER=compared/sites/main", "LOOKS_FOLDER=compared/looks/main"]],
+            [MAIN, ["PUBLISHED_FOLDER=compared/sites/main", "LOOKS_FOLDER=compared/looks/main-again"]],
+            [MAIN, ["PUBLISHED_FOLDER=compared/sites/update", "LOOKS_FOLDER=compared/looks/update"]],
+        ]);
+        expect(canMergeWithoutOwner(compareSavedSites(workFolder))).toBe(true);
+    });
+
+    it("lists a new file that isn't a script", () => {
+        answerSiteCommands({ ...MAIN_FILES, "robots.txt": "new" });
+
+        testUpdateAndSaveRecord(workFolder);
+
+        const comparison = compareSavedSites(workFolder);
+        expect(comparison.contentDifferences).toEqual([{ file: "robots.txt", change: "added" }]);
+        expect(canMergeWithoutOwner(comparison)).toBe(false);
+    });
+
+    it("lists the screenshots that differ, and draws only those, with main's packages", () => {
+        answerSiteCommands(FILES_WITH_NEW_SCRIPT, {
+            updateLooks: { ...LOOKS, "home.png": "new look", "home-02.png": "new part" },
+        });
+
+        testUpdateAndSaveRecord(workFolder);
+
+        const comparison = compareSavedSites(workFolder);
+        expect(comparison).toEqual({
+            differencesInMain: [],
+            contentDifferences: [],
+            lookDifferences: [
+                { file: "home-02.png", change: "added" },
+                { file: "home.png", change: "changed" },
+            ],
+        });
+        expect(canMergeWithoutOwner(comparison)).toBe(false);
+        const [drawingCommand, ...otherDrawingCommands] = listSealedCommands().filter(([, command]) =>
+            command.includes("looks/drawDifferences.js"),
+        );
+        expect(drawingCommand).toEqual([MAIN, expect.stringMatching(/ pictures home-02\.png home\.png$/)]);
+        expect(otherDrawingCommands).toEqual([]);
+        expect(readPicture("home.png")).toBe("look, new look");
+        expect(readPicture("home-02.png")).toBe("nothing, new part");
+    });
+
+    it("keeps main's screenshots as they were, even if the update's scripts change them in the copy", () => {
+        answerSiteCommands(FILES_WITH_NEW_SCRIPT, {
+            updateLooks: { ...LOOKS, "home.png": "new look" },
+            changeCopyWithUpdateLooks: (copyFolder) => {
+                writeFiles(path.join(copyFolder, "compared/looks/main"), { "home.png": "new look" });
+            },
+        });
+
+        testUpdateAndSaveRecord(workFolder);
+
+        expect(compareSavedSites(workFolder).lookDifferences).toEqual([{ file: "home.png", change: "changed" }]);
+    });
+
+    it("doesn't blame the update when main's screenshots don't match each other", () => {
+        answerSiteCommands(FILES_WITH_NEW_SCRIPT, {
+            mainAgainLooks: { ...LOOKS, "home.png": "another look" },
+            updateLooks: { ...LOOKS, "home.png": "new look" },
+        });
+
+        testUpdateAndSaveRecord(workFolder);
+
+        const comparison = compareSavedSites(workFolder);
+        expect(comparison).toEqual({
+            differencesInMain: [{ file: "home.png", change: "changed" }],
+            contentDifferences: [],
+            lookDifferences: [],
+        });
+        expect(canMergeWithoutOwner(comparison)).toBe(false);
     });
 
     it.each([
@@ -136,7 +250,7 @@ describe("testUpdateAndSaveRecord", () => {
         ["built site", "build/client"],
         ["build folder", "build"],
     ])("won't compare a %s that links to the build without the update", (_kind, linkedPath) => {
-        answerWithBuiltFiles(MAIN_FILES, {
+        answerSiteCommands(MAIN_FILES, {
             changeUpdateCopy: (copyFolder) => {
                 rmSync(path.join(copyFolder, linkedPath), { recursive: true });
                 symlinkSync(path.join(path.dirname(copyFolder), MAIN, linkedPath), path.join(copyFolder, linkedPath));
@@ -147,8 +261,8 @@ describe("testUpdateAndSaveRecord", () => {
         expect(() => readTestRecord(workFolder)).toThrow("Not merged");
     });
 
-    it("records a failed check without comparing the built files", () => {
-        answerWithBuiltFiles(MAIN_FILES, {
+    it("records a failed check without building the sites", () => {
+        answerSiteCommands(MAIN_FILES, {
             getStatus: (command, copyName) => (command === "npm test" && copyName === UPDATE ? 1 : 0),
         });
 
@@ -156,8 +270,8 @@ describe("testUpdateAndSaveRecord", () => {
 
         expect(readTestRecord(workFolder)).toMatchObject({
             failures: [{ check: "npm test", isUpdateToBlame: true }],
-            builtFileDifferences: null,
         });
+        expect(listSealedCommands().filter(([, command]) => command === "npm run build")).toEqual([]);
     });
 
     it.each([
@@ -167,11 +281,26 @@ describe("testUpdateAndSaveRecord", () => {
             MAIN_FILES,
             "didn't build",
         ],
-        ["a build makes no files", { changeUpdateCopy: makeEmptyBuiltSite }, {}, "made no files"],
+        ["a build makes no files", { changeUpdateCopy: makeEmptyBuiltSite }, {}, "There are no files in"],
+        [
+            "the screenshots can't be taken",
+            { getStatus: (command) => (command.includes("looks/") ? 1 : 0) },
+            FILES_WITH_NEW_SCRIPT,
+            "couldn't be taken",
+        ],
+        [
+            "the pictures can't be drawn",
+            {
+                updateLooks: { ...LOOKS, "home.png": "new look" },
+                getStatus: (command) => (command.includes("looks/drawDifferences.js") ? 1 : 0),
+            },
+            FILES_WITH_NEW_SCRIPT,
+            "couldn't be drawn",
+        ],
     ])("leaves no record, not even an old one, when %s", (_problem, options, updateFiles, reason) => {
-        answerWithBuiltFiles(MAIN_FILES);
+        answerSiteCommands(MAIN_FILES);
         testUpdateAndSaveRecord(workFolder);
-        answerWithBuiltFiles(updateFiles, options);
+        answerSiteCommands(updateFiles, options);
 
         expect(() => testUpdateAndSaveRecord(workFolder)).toThrow(reason);
         expect(() => readTestRecord(workFolder)).toThrow("Not merged");
@@ -180,6 +309,44 @@ describe("testUpdateAndSaveRecord", () => {
     function makeEmptyBuiltSite(copyFolder) {
         mkdirSync(path.join(copyFolder, "build/client"), { recursive: true });
     }
+});
+
+describe("getApprovalCode", () => {
+    const LOOK_DIFFERENCES = [{ file: "print.pdf", change: "changed" }];
+    const VERSIONS = { "package-lock.json": "lock-hash" };
+
+    beforeEach(() => {
+        for (const siteName of [MAIN, UPDATE]) {
+            mkdirSync(path.join(workFolder, "compared/looks", siteName), { recursive: true });
+            saveLook(siteName, `${siteName} look`);
+        }
+    });
+
+    function saveLook(siteName, contents) {
+        writeFileSync(path.join(workFolder, "compared/looks", siteName, "print.pdf"), contents);
+    }
+
+    it("stays the same when only the date a page was printed differs", () => {
+        saveLook(UPDATE, "/CreationDate (D:20260101) look");
+        const code = getApprovalCode(workFolder, LOOK_DIFFERENCES, VERSIONS);
+
+        saveLook(UPDATE, "/CreationDate (D:20260202) look");
+
+        expect(getApprovalCode(workFolder, LOOK_DIFFERENCES, VERSIONS)).toBe(code);
+    });
+
+    it.each([
+        ["the look of main", () => saveLook(MAIN, "other look"), {}],
+        ["the look of the update", () => saveLook(UPDATE, "other look"), {}],
+        ["a tested version", () => {}, { versions: { "package-lock.json": "other-hash" } }],
+        ["the list of differences", () => {}, { lookDifferences: [...LOOK_DIFFERENCES, { file: "home.png" }] }],
+    ])("changes with %s", (_changed, change, { versions = VERSIONS, lookDifferences = LOOK_DIFFERENCES }) => {
+        const code = getApprovalCode(workFolder, LOOK_DIFFERENCES, VERSIONS);
+
+        change();
+
+        expect(getApprovalCode(workFolder, lookDifferences, versions)).not.toBe(code);
+    });
 });
 
 describe("buildSiteAndFindPackagesOnIt", () => {

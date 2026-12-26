@@ -1,10 +1,11 @@
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { setTimeout as wait } from "node:timers/promises";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { mergeTestedUpdate } from "./pullRequestMerge.js";
+import { compareSavedSites, getApprovalCode } from "./siteComparison.js";
 
 vi.mock("node:child_process", () => ({ execFileSync: vi.fn(), spawnSync: vi.fn() }));
 vi.mock("node:timers/promises", () => ({ setTimeout: vi.fn() }));
@@ -25,6 +26,7 @@ beforeEach(() => {
     wait.mockImplementation(async (delayMs) => vi.setSystemTime(Date.now() + delayMs));
     workFolder = mkdtempSync(path.join(tmpdir(), "update-merge-"));
     saveTestRecord({});
+    saveSitesAndLooks({});
     gitHub = {
         pullRequests: [makePullRequest({})],
         mainCommit: MAIN_COMMIT,
@@ -50,10 +52,35 @@ function saveTestRecord(changes) {
         mainCommit: MAIN_COMMIT,
         hashesByChangedFile: HASHES,
         failures: [],
-        builtFileDifferences: [],
         ...changes,
     };
     writeFileSync(path.join(workFolder, "test-record.json"), JSON.stringify(testRecord));
+}
+
+function saveSitesAndLooks({
+    updateRobots = "robots",
+    updateScript = "script",
+    updateLook = "look",
+    mainAgainLook = "look",
+}) {
+    const filesByFolder = {
+        "sites/main": { "robots.txt": "robots", "assets/page-abcd1234.js": "script" },
+        "sites/update": { "robots.txt": updateRobots, "assets/page-abcd1234.js": updateScript },
+        "looks/main": { "home.png": "look" },
+        "looks/main-again": { "home.png": mainAgainLook },
+        "looks/update": { "home.png": updateLook },
+    };
+    for (const [folder, contentsByFile] of Object.entries(filesByFolder)) {
+        for (const [file, contents] of Object.entries(contentsByFile)) {
+            const savedFile = path.join(workFolder, "compared", folder, file);
+            mkdirSync(path.dirname(savedFile), { recursive: true });
+            writeFileSync(savedFile, contents);
+        }
+    }
+}
+
+function getCodeShownToOwner() {
+    return getApprovalCode(workFolder, compareSavedSites(workFolder).lookDifferences, HASHES);
 }
 
 function makePullRequest({ repo = REPO, branch = BRANCH, commit = TESTED_COMMIT }) {
@@ -110,13 +137,47 @@ describe("mergeTestedUpdate", () => {
         expect(console.log).not.toHaveBeenCalledWith(expect.stringContaining("main moved"));
     });
 
-    it.each([
-        ["a check failed", { failures: [{ check: "npm test" }], builtFileDifferences: null }, "npm test"],
-        ["a built file differs", { builtFileDifferences: [{ file: "a.js", change: "added" }] }, "a.js (added)"],
-    ])("refuses when %s", async (_problem, recordChanges, reason) => {
-        saveTestRecord(recordChanges);
+    it("merges an update that changes only a script, when no screenshot differs", async () => {
+        saveSitesAndLooks({ updateScript: "new script" });
 
-        await expect(mergeTestedUpdate(workFolder)).rejects.toThrow(reason);
+        await mergeTestedUpdate(workFolder);
+
+        expect(gitHub.mergeRequests).toHaveLength(1);
+    });
+
+    it("merges an update that changes how a page looks once the owner says yes to those differences", async () => {
+        saveSitesAndLooks({ updateScript: "new script", updateLook: "new look" });
+
+        await mergeTestedUpdate(workFolder, getCodeShownToOwner());
+
+        expect(gitHub.mergeRequests).toHaveLength(1);
+    });
+
+    it("refuses when the owner said yes to other differences", async () => {
+        saveSitesAndLooks({ updateScript: "new script", updateLook: "new look" });
+        const ownerApprovalCode = getCodeShownToOwner();
+        saveSitesAndLooks({ updateScript: "new script", updateLook: "another look" });
+
+        await expect(mergeTestedUpdate(workFolder, ownerApprovalCode)).rejects.toThrow("the owner hasn't said yes");
+        expect(gitHub.mergeRequests).toEqual([]);
+    });
+
+    it("refuses a different look that the owner hasn't said yes to", async () => {
+        saveSitesAndLooks({ updateScript: "new script", updateLook: "new look" });
+
+        await expect(mergeTestedUpdate(workFolder)).rejects.toThrow("home.png");
+        expect(gitHub.mergeRequests).toEqual([]);
+    });
+
+    it.each([
+        ["a check failed", { failures: [{ check: "npm test" }] }, {}, "npm test"],
+        ["a file that isn't a script or a style differs", {}, { updateRobots: "new robots" }, "robots.txt"],
+        ["main doesn't match itself", {}, { updateScript: "new", mainAgainLook: "other look" }, "can't be trusted"],
+    ])("refuses when %s, even with the owner's yes", async (_problem, recordChanges, siteChanges, reason) => {
+        saveTestRecord(recordChanges);
+        saveSitesAndLooks({ updateLook: "new look", ...siteChanges });
+
+        await expect(mergeTestedUpdate(workFolder, getCodeShownToOwner())).rejects.toThrow(reason);
         expect(gitHub.mergeRequests).toEqual([]);
     });
 
