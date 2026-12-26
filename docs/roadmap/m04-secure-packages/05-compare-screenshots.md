@@ -5,7 +5,7 @@ When an update changes the site's built files, [the security check](04-merge-by-
 ## Acceptance criteria
 
 - `npm run test:looks` takes a screenshot of every page, at phone and desktop widths, on `main` and with the changes, on the same machine. It also takes the filters switched on, an open archetype, the Page Not Found page, and the print pages as they'd print, with the scenario cards for two players.
-- Each screenshot shows the whole page, even on the longest galleries, with all the site's own pictures loaded. Pictures from other addresses get the same stand-ins as in [the browser tests](01-browser-tests.md), because the check runs with no internet.
+- Each screenshot shows the whole page, even on the longest galleries, with all the site's own pictures loaded. Pictures from other addresses get the same stand-ins as in [the browser tests](x-01-browser-tests.md), because the check runs with no internet.
 - Anything random, such as the quote on `/stc`, is the same in every screenshot.
 - It first compares `main` with itself. If those screenshots differ, it says the comparison can't be trusted, and doesn't blame the update.
 - When the built files differ but every check passes, the security check merges the update only if no screenshot differs, and only styles, scripts and the addresses of files the build names have changed. Any other difference is left for the owner: words, links, descriptions, `alt` text, link previews, pictures, or files such as `spaceTheConvergence.xml`.

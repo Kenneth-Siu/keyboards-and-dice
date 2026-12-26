@@ -7,13 +7,13 @@ import axe from "axe-core";
 import { JSDOM } from "jsdom";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { findAddresses } from "../linkedAddresses.js";
-import { NOT_FOUND_TITLE, PAGE_TITLES } from "./expectedPageTitles.js";
+import { EXPECTED_PAGES, NOT_FOUND_TITLE } from "./expectedPages.js";
 
 const BUILD_TIMEOUT_MS = 120_000;
 const TEST_BUILD_FOLDER = "build/test";
 const PUBLISHED_FOLDER = path.join(TEST_BUILD_FOLDER, "client");
 const PLACEHOLDER_ORIGIN = "https://example.com";
-const PAGE_FILES = [...Object.keys(PAGE_TITLES).map(getPageFile), "404.html"];
+const PAGE_FILES = [...Object.keys(EXPECTED_PAGES).map(getPageFile), "404.html"];
 
 describe("the built site", () => {
     beforeAll(async () => {
@@ -33,15 +33,18 @@ describe("the built site", () => {
         expect(globSync("**/*.html", { cwd: PUBLISHED_FOLDER }).sort()).toEqual([...PAGE_FILES].sort());
     });
 
-    it.each(Object.entries(PAGE_TITLES))("has the title, language and content of %s in its file", (address, title) => {
-        const { document } = readPage(getPageFile(address));
+    it.each(Object.entries(EXPECTED_PAGES))(
+        "has the title, language and content of %s in its file",
+        (address, { title }) => {
+            const { document } = readPage(getPageFile(address));
 
-        expect(document.head.querySelector("title").textContent).toBe(title);
-        expect(document.documentElement.lang).toBe("en");
-        expect(document.querySelector("main").childElementCount).toBeGreaterThan(0);
-    });
+            expect(document.head.querySelector("title").textContent).toBe(title);
+            expect(document.documentElement.lang).toBe("en");
+            expect(document.querySelector("main").childElementCount).toBeGreaterThan(0);
+        },
+    );
 
-    it.each(Object.keys(PAGE_TITLES))("tells search engines the real address of %s", (address) => {
+    it.each(Object.keys(EXPECTED_PAGES))("tells search engines the real address of %s", (address) => {
         const { document } = readPage(getPageFile(address));
 
         expect(findCanonicalAddresses(document)).toEqual([
@@ -61,7 +64,7 @@ describe("the built site", () => {
         expect(document.head.querySelector("title").textContent).toBe(NOT_FOUND_TITLE);
     });
 
-    it.each(Object.entries(PAGE_TITLES))("has a link preview for %s", (address, title) => {
+    it.each(Object.entries(EXPECTED_PAGES))("has a link preview for %s", (address, { title }) => {
         const { document } = readPage(getPageFile(address));
 
         const description = readMetaContent(document, "name", "description");
@@ -75,7 +78,7 @@ describe("the built site", () => {
     });
 
     it("describes every page differently", () => {
-        const descriptions = Object.keys(PAGE_TITLES).map((address) =>
+        const descriptions = Object.keys(EXPECTED_PAGES).map((address) =>
             readMetaContent(readPage(getPageFile(address)).document, "name", "description"),
         );
 

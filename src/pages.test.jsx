@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { BLUE_COLOR, COMMON_RARITY, MYTHIC_RARITY, RARE_RARITY, UNCOMMON_RARITY } from "./config.js";
 import stcCardList from "./shared/cardList.js";
 import cardList from "./shared/darkhamCardList.js";
-import { NOT_FOUND_TITLE, PAGE_TITLES } from "./expectedPageTitles.js";
+import { EXPECTED_PAGES, NOT_FOUND_TITLE } from "./expectedPages.js";
 import routes from "./routes.js";
 
 const pageModules = import.meta.glob("./frontend/pages/**/*.jsx", { eager: true });
@@ -36,7 +36,7 @@ describe("pages", () => {
         vi.unstubAllGlobals();
     });
 
-    it.each(Object.entries(PAGE_TITLES))("shows the page at %s without errors", async (address, title) => {
+    it.each(Object.entries(EXPECTED_PAGES))("shows the page at %s without errors", async (address, { title }) => {
         renderAddress(address);
 
         await waitFor(() => expect(document.title).toBe(title));
@@ -220,6 +220,23 @@ describe("pages", () => {
             expect(
                 filterButtons.filter((button) => button.getAttribute("aria-pressed") === "true").map(readLabel),
             ).toEqual(["Blue cards", "Mythic cards"]);
+        },
+    );
+
+    it.each(["/stc/card-image-gallery", "/stc/rankings"])(
+        "shows every card at %s again once its filters are off",
+        (address) => {
+            const { container } = renderAddress(address);
+            const blueFilterButton = screen.getByRole("button", { name: "Blue cards" });
+            const rareFilterButton = screen.getByRole("button", { name: "Rare cards" });
+            fireEvent.click(blueFilterButton);
+            fireEvent.click(rareFilterButton);
+
+            fireEvent.click(blueFilterButton);
+            fireEvent.click(rareFilterButton);
+
+            const shownCards = [...container.querySelectorAll("img.card-image")].map((image) => image.alt);
+            expect(shownCards.sort()).toEqual(stcCardList.map((card) => card.name).sort());
         },
     );
 
