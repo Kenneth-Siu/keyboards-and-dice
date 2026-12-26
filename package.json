@@ -49,5 +49,9 @@
         "vite-imagetools": "^12.0.2",
         "vite-plugin-svgr": "^5.2.0",
         "vitest": "^5.1.2"
+    },
+    "overrides": {
+        "css-what@<8.1.0": "8.1.0",
+        "domutils@<4.1.0": "4.1.2"
     }
 }
