@@ -31,7 +31,6 @@ beforeEach(() => {
         pullRequests: [makePullRequest({})],
         mainCommit: MAIN_COMMIT,
         comparison: { status: "ahead", files: [{ filename: "package-lock.json", sha: "lock-hash" }] },
-        checksRuns: [{ status: "completed", conclusion: "success" }],
         deployRuns: [{ status: "completed", conclusion: "success" }],
         mainCommitWhenMerged: MAIN_COMMIT,
         mergeRequests: [],
@@ -112,10 +111,7 @@ function answerGitHub([, ...apiArguments]) {
         [`commits/${MERGE_COMMIT}`]: () => ({
             parents: [{ sha: gitHub.mainCommitWhenMerged }, { sha: TESTED_COMMIT }],
         }),
-        [`actions/workflows/check-and-deploy.yml/runs?head_sha=${TESTED_COMMIT}&event=pull_request`]: () => ({
-            workflow_runs: gitHub.checksRuns,
-        }),
-        [`actions/workflows/check-and-deploy.yml/runs?head_sha=${MERGE_COMMIT}&event=push`]: () => ({
+        [`actions/workflows/deploy.yml/runs?head_sha=${MERGE_COMMIT}&event=push`]: () => ({
             workflow_runs: gitHub.deployRuns,
         }),
     };
@@ -233,28 +229,10 @@ describe("mergeTestedUpdate", () => {
             { comparison: { status: "diverged", files: [testedLockFile] } },
             "diverged",
         ],
-        [
-            "GitHub's checks failed",
-            { checksRuns: [{ status: "completed", conclusion: "failure" }] },
-            'GitHub\'s checks ended as "failure"',
-        ],
-        ["GitHub's checks never finish", { checksRuns: [{ status: "in_progress" }] }, "didn't finish"],
-        ["GitHub never starts its checks", { checksRuns: [] }, "didn't finish"],
     ])("refuses when %s", async (_problem, gitHubChanges, reason) => {
         Object.assign(gitHub, gitHubChanges);
 
         await expect(mergeTestedUpdate(workFolder)).rejects.toThrow(reason);
-        expect(gitHub.mergeRequests).toEqual([]);
-    });
-
-    it("refuses when main moves while GitHub's checks are running", async () => {
-        gitHub.checksRuns = [{ status: "in_progress" }];
-        wait.mockImplementation(async () => {
-            gitHub.checksRuns = [{ status: "completed", conclusion: "success" }];
-            gitHub.mainCommit = "newer-main";
-        });
-
-        await expect(mergeTestedUpdate(workFolder)).rejects.toThrow("main is now at newer-main");
         expect(gitHub.mergeRequests).toEqual([]);
     });
 
@@ -269,6 +247,16 @@ describe("mergeTestedUpdate", () => {
         gitHub.deployRuns = [{ status: "completed", conclusion: "failure" }];
 
         await expect(mergeTestedUpdate(workFolder)).rejects.toThrow("Merged, but the deploy didn't work");
+    });
+
+    it.each([
+        ["never finishes", [{ status: "in_progress" }]],
+        ["never starts", []],
+    ])("says when the update was merged but the deploy %s", async (_problem, deployRuns) => {
+        gitHub.deployRuns = deployRuns;
+
+        await expect(mergeTestedUpdate(workFolder)).rejects.toThrow("didn't finish");
+        expect(gitHub.mergeRequests).toHaveLength(1);
     });
 
     it("says when main moved just before the merge", async () => {

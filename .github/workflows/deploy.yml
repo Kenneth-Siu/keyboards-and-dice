@@ -1,9 +1,7 @@
-name: Check and deploy
+name: Deploy
 
 on:
     push:
-        branches: [main]
-    pull_request:
         branches: [main]
     workflow_dispatch:
 
@@ -12,12 +10,11 @@ permissions:
 
 # This covers the whole run, not only the deploy job: otherwise a slow old build could publish over a newer one.
 concurrency:
-    group: check-and-deploy-${{ github.ref }}
-    cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+    group: deploy-${{ github.ref }}
 
 jobs:
-    check-and-build:
-        name: Check and build
+    build:
+        name: Build
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v7
@@ -26,12 +23,7 @@ jobs:
                   node-version-file: .nvmrc
                   cache: npm
             - run: npm ci
-            - run: npm run format:check
-            - run: npm run lint
-            - run: npm test
             - run: npm run build
-            - run: npx playwright install --with-deps --only-shell chromium
-            - run: npx playwright test
             - uses: actions/upload-pages-artifact@v5
               if: github.ref == 'refs/heads/main'
               with:
@@ -39,7 +31,7 @@ jobs:
 
     deploy:
         name: Deploy to GitHub Pages
-        needs: check-and-build
+        needs: build
         if: github.ref == 'refs/heads/main'
         runs-on: ubuntu-latest
         permissions:

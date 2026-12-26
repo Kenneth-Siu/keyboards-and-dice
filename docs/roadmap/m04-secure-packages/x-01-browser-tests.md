@@ -16,7 +16,7 @@ Tests open the built site in a real browser and use it as a visitor would, so a 
 - The menus, filters and archetypes are also used with the keyboard alone.
 - A test fails if a page doesn't show its own title and content, if the browser's console reports an error, or if one of the site's own pictures doesn't load. The 404 for the Page Not Found page is expected.
 - The tests need no other website. Pictures from other addresses get a stand-in, because `npm run check-links` already checks those addresses.
-- `.github/workflows/check-and-deploy.yml` runs the tests on every pull request and before every deploy. It tests the files that are about to be published, rather than building them again. A failure stops the site being published.
+- They run only when the owner asks, and in [the security check](x-03-security-check.md). GitHub doesn't run them. The owner chose this after the step was built.
 - The root `CLAUDE.md` lists the command under "Checks", and the `test-writing` skill says when to add or change a browser test.
 
 ## Additional information
