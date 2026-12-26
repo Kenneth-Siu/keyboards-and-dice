@@ -16,7 +16,7 @@ Scope: uncommitted
 
 **Kind:** engineering
 
-**Proposed:** Delete the bullet from step 02. Add a corrected one under "Additional information" in `docs/roadmap/m04-secure-packages/03-security-check.md`, and nowhere else. Leave the root `CLAUDE.md` alone. npm behaves the same either way. Whoever builds step 03 sees the warning before choosing commands for a job that runs unattended.
+**Proposed:** Delete the bullet from step 02. Add a corrected one under "Additional information" in `docs/roadmap/m04-secure-packages/x-03-security-check.md`, and nowhere else. Leave the root `CLAUDE.md` alone. npm behaves the same either way. Whoever builds step 03 sees the warning before choosing commands for a job that runs unattended.
 
 **Why:** The docs rules give each fact one home, where the work it affects will load it. Not step 02: the user has already agreed to move a warning like this out of a step that was about to be finished. Not the root `CLAUDE.md`: that earlier warning was a lasting trap that anyone editing two files could fall into, while this one ends in two days, rarely returns, and only affects someone updating packages. Step 03 is the next step that updates packages, and says to try "an ordinary update first".
 
@@ -29,7 +29,7 @@ Scope: uncommitted
 - Past call the user agreed to, 2026-12-23 — moved a warning out of a step about to be finished, into the root `CLAUDE.md` — `.claude/decision-maker/archive/2026-12-23-claude-m02-links-and-downloads-2.md`, entry 2
 - Past call that a note in a finished step isn't seen. Accepted without the user looking, so it's weak evidence — `.claude/decision-maker/archive/2026-12-22-claude-m01-claude-setup.md`, entry 15
 - Docs rules — what the root `CLAUDE.md` is for, and one home for each fact — `.claude/skills/docs-writing/SKILL.md:39`, `:59`
-- Step 03 — "tries an ordinary update first" — `docs/roadmap/m04-secure-packages/03-security-check.md:10`
+- Step 03 — "tries an ordinary update first" — `docs/roadmap/m04-secure-packages/x-03-security-check.md:10`
 - Checked with nothing relevant: `principles.md`, `context.md`, the milestone's changelog entry, pull request 12
 
 **Agent confidence:** 82 — the user agreed to the same kind of move before, but to the root `CLAUDE.md`. They'd change the call if they want every session warned, or if they think a two-day problem isn't worth a note at all.
@@ -65,7 +65,7 @@ Scope: uncommitted
 - npm's own help text — to install a fix the limit blocks, it suggests exempting the package or relaxing `min-release-age`
 - Trial in a scratch copy, 2026-12-26 — asking for a version that's too new stops with "No matching version found"
 - Step 02 — sets the limit at 7 days, for the reason the comment gives — `docs/roadmap/m04-secure-packages/x-02-fix-faulty-packages.md:10`
-- Step 03 — a version that's too new waits for a later week — `docs/roadmap/m04-secure-packages/03-security-check.md:12`
+- Step 03 — a version that's too new waits for a later week — `docs/roadmap/m04-secure-packages/x-03-security-check.md:12`
 - Past call to reword a comment so it named the edit and the damage. Accepted without the user looking, so it's weak evidence — `.claude/decision-maker/archive/2026-12-23-claude-m02-lighter-images.md`, entry 12
 - Checked with nothing relevant: `principles.md`, `context.md`, the milestone's changelog entry, git history
 
