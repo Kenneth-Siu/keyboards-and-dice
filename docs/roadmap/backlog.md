@@ -21,7 +21,7 @@ Features, known bugs and small jobs that don't belong to a milestone yet. Add ea
 - **Search and filters in the card galleries.** Search by a card's name or words, and filter the two Arkham Horror galleries, which have no filters today. The Space the Convergence gallery already filters by colour and rarity.
 - **Open a card at full size** from a gallery, with its name, and a link that can be shared.
 - **Links to single questions in the rules FAQ,** so someone can share one answer.
-- **Automatic updates for packages.** Pull requests that raise package versions by themselves, with the checks run on each one, so the site doesn't fall years behind again.
+- **Ordinary package updates.** Raise package versions now and then, so the site doesn't fall years behind again. [M4](m04-secure-packages/) covers only security fixes.
 
 ## Questions
 
