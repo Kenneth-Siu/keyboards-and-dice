@@ -22,7 +22,7 @@ Review two things, both scoped to the diff:
 1. **Tests the diff adds or changes** — judge them against the rulebook.
 2. **Production code the diff changes** — every case it introduces needs a test, in the diff or already in the suite, unless the rulebook says the case is fine to leave off.
 
-Tests cover the site's logic, such as filtering cards and picking a group's images, and that each page renders. How a page looks is checked by eye, so a change that only affects looks has no coverage gap to report. A test the diff adds of how something looks, such as its styles or sizes, is a finding: say to delete it.
+Tests cover the site's logic, such as filtering cards and picking a group's images, that each page renders, and that a visitor can use the built site in a real browser. How a page looks is checked by eye, so a change that only affects looks has no coverage gap to report. A test the diff adds of how something looks, such as its styles or sizes, is a finding: say to delete it.
 
 Do not audit pre-existing tests on unchanged lines: the rulebook treats existing tests as a style guide, not a quality bar.
 
@@ -32,7 +32,7 @@ Do not audit pre-existing tests on unchanged lines: the rulebook treats existing
 2. **Learn the repo's testing conventions**, as the rulebook's Step 1 says, scoped to the areas the diff touches. You can't call a test unconventional without knowing the convention.
 3. **Run the scope commands** to see what changed.
 4. **List the cases the diff introduces**, as the rulebook's Step 2b does.
-5. **Map cases to tests** — for each case, find the test that covers it, in the diff or already in the suite (the `*.test.js` and `*.test.jsx` files). Search the suite for the changed function or component name and read what comes back. Absence in the diff is not absence in the suite. Judge where each change landed and at what level by Steps 2a and 2c.
+5. **Map cases to tests** — for each case, find the test that covers it, in the diff or already in the suite (the `*.test.js`, `*.test.jsx` and `*.browser.js` files). Search the suite for the changed function or component name and read what comes back. Absence in the diff is not absence in the suite. Judge where each change landed and at what level by Steps 2a and 2c.
 6. **Judge the touched tests against the Step 3 quality bar.**
 7. **Score each finding.**
 

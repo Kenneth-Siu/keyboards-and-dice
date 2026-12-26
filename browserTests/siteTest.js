@@ -1,0 +1,105 @@
+import { test as playwrightTest, expect } from "@playwright/test";
+import { startGitHubPagesServer } from "./siteServer.js";
+
+const PUBLISHED_FOLDER = "build/client";
+const SCRIPTS_TIMEOUT_MS = 20_000;
+const OUTSIDE_PICTURE_STAND_IN = '<svg xmlns="http://www.w3.org/2000/svg" width="750" height="1050"></svg>';
+
+export const MISSING_ADDRESS = "/stc/nope";
+
+export { expect };
+
+export const test = playwrightTest.extend({
+    siteOrigin: [
+        // eslint-disable-next-line no-empty-pattern
+        async ({}, runTests) => {
+            const server = await startGitHubPagesServer(PUBLISHED_FOLDER);
+            await runTests(server.origin);
+            server.stop();
+        },
+        { scope: "worker" },
+    ],
+    baseURL: ({ siteOrigin }, runTest) => runTest(siteOrigin),
+    page: async ({ page, siteOrigin }, runTest) => {
+        const expectedError = `Failed to load resource: the server responded with a status of 404 (Not Found) (${siteOrigin}${MISSING_ADDRESS})`;
+        const errors = [];
+        page.on("pageerror", (error) => errors.push(String(error)));
+        page.on("console", (message) => {
+            const error = `${message.text()} (${message.location().url})`;
+            if (message.type() === "error" && error !== expectedError) {
+                errors.push(error);
+            }
+        });
+        await page.route((url) => url.origin !== siteOrigin, answerWithoutOtherSites);
+
+        await runTest(page);
+
+        expect(errors, "errors the browser reported").toEqual([]);
+    },
+});
+
+export async function openPage(page, address) {
+    const response = await page.goto(address);
+    await waitForScriptsToTakeOver(page, address);
+    return response;
+}
+
+export async function expectPicturesToLoadWhileScrolling(page) {
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    do {
+        await expectNoMissingPictures(page, { onlyInView: true });
+    } while (await scrollDownOneScreen(page));
+    await expectNoMissingPictures(page, { onlyInView: false });
+}
+
+function answerWithoutOtherSites(route) {
+    if (route.request().resourceType() !== "image") {
+        return route.abort();
+    }
+    return route.fulfill({ contentType: "image/svg+xml", body: OUTSIDE_PICTURE_STAND_IN });
+}
+
+// Without this wait, a click on a button can come before the button does anything.
+async function waitForScriptsToTakeOver(page, address) {
+    try {
+        await page.waitForFunction(
+            () => Object.keys(document.querySelector("main")).some((key) => key.startsWith("__reactProps")),
+            undefined,
+            { timeout: SCRIPTS_TIMEOUT_MS },
+        );
+    } catch (error) {
+        throw new Error(
+            `React didn't take over ${address}, or it renamed "__reactProps", its own undocumented key that this wait looks for`,
+            { cause: error },
+        );
+    }
+}
+
+function scrollDownOneScreen(page) {
+    return page.evaluate(() => {
+        const startPx = window.scrollY;
+        window.scrollBy({ top: window.innerHeight, behavior: "instant" });
+        return window.scrollY > startPx;
+    });
+}
+
+async function expectNoMissingPictures(page, { onlyInView }) {
+    await expect
+        .poll(() => page.evaluate(findMissingPictures, { onlyInView }), {
+            message: "pictures that haven't loaded",
+            intervals: [20, 50, 100],
+        })
+        .toEqual([]);
+}
+
+function findMissingPictures({ onlyInView }) {
+    return [...document.images]
+        .filter((image) => !image.complete || image.naturalWidth === 0)
+        .filter((image) => !onlyInView || isInView(image))
+        .map((image) => `${image.alt || image.className}: ${image.currentSrc || "not asked for yet"}`);
+
+    function isInView(image) {
+        const { top, bottom } = image.getBoundingClientRect();
+        return bottom > 0 && top < window.innerHeight;
+    }
+}

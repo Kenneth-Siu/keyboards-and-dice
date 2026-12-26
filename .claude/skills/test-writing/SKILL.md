@@ -9,8 +9,8 @@ How to write, update and review tests so that each one would fail if the code it
 
 **Before writing or changing any test**, read the setup rather than asking the user:
 
-- "Checks" in the root `CLAUDE.md` says how to run the tests. They run in Vitest. `src/pages.test.jsx` renders pages, and `src/build.test.js` builds the real site and checks the files. A page's address and title go in `src/expectedPageTitles.js`, which both use.
-- Read the test files near the code, if there are any, for their naming, setup and test data. Write new tests with `describe` and `it`. Name the `describe` after the function or component under test, and write each `it` description as a sentence that says the behaviour, such as `it('shows only rare cards when the rare filter is on')`.
+- "Checks" in the root `CLAUDE.md` says how to run the tests. The tests in `src/` run in Vitest. `src/pages.test.jsx` renders pages, and `src/build.test.js` builds the real site and checks the files. The tests in `browserTests/` run in Playwright, and open the built site in Chromium. A page's address, its title and the element the browser test looks for go in `src/expectedPages.js`, which all three use.
+- Read the test files near the code, if there are any, for their naming, setup and test data. In Vitest, write new tests with `describe` and `it`, and name the `describe` after the function or component under test. In Playwright, use `test` from `browserTests/siteTest.js`, with no `describe`, and a `for` loop where Vitest has `it.each`. Write each description as a sentence that says the behaviour, such as `it('shows only rare cards when the rare filter is on')`.
 - A test's name says what the test is for, not what its expected value holds. Don't list the fields of the result, as in `it('groups the cards by grade, each with its name')`. When a change adds a field to what a function returns, extend the expected value, not the name. While you work in a test file, fix any name there that breaks these rules, even one your change didn't touch. Don't search other files for names to fix.
 
 ## Step 2: Write or update tests
@@ -50,7 +50,7 @@ For each case, write down the expected result before you run the code, from the 
 
 Tests are the spec, so never assert a result you know is wrong. A test that asserts it reads as a requirement, so whoever later fixes the behaviour sees it go red and takes the fix for a regression. What to do instead depends on the case:
 
-- **A real bug that predates the branch:** assert the right result and mark the test with `it.fails`: it passes while the bug is there and fails once someone fixes it, which tells them to remove the marker. Add the bug to [docs/roadmap/backlog.md](../../../docs/roadmap/backlog.md) so it gets tracked, and tell the user. A bug the branch itself adds gets fixed in the branch instead.
+- **A real bug that predates the branch:** assert the right result and mark the test with `it.fails`, or `test.fail` in Playwright: it passes while the bug is there and fails once someone fixes it, which tells them to remove the marker. Add the bug to [docs/roadmap/backlog.md](../../../docs/roadmap/backlog.md) so it gets tracked, and tell the user. A bug the branch itself adds gets fixed in the branch instead.
 - **A small flaw kept on purpose,** because fixing it isn't worth the code: leave the case out, even when it's a fallback. For example, if two filters that match nothing show an empty page with no message, no test asserts the empty page.
 
 ### 2c. Choose the level for each case
@@ -59,11 +59,12 @@ Place each case at the cheapest level that would actually catch the bug:
 
 - **Unit** — plain functions, such as the ones that filter cards or pick a group's images. Most cases live here: unit tests are fast, precise, and cheap to maintain, so cover every branch and edge at this level. Pass values in, check the value that comes back. When a change touches logic that sits inside a page component, move that logic into an exported plain function and test it there. The `no-split-for-tests` rule in [code-design](../code-design/SKILL.md) allows this, because the function does real work.
 - **Page** — render a page and check what's on it. Use it for a break a unit test can't see: a page that fails to render, or a control that isn't connected to its logic. Keep these few, and don't cover every branch again here.
+- **Browser** — open the built site in Chromium and use it as a visitor would. Use it for a break jsdom can't see: a control a visitor can't click, scrolling, loading pictures, moving between pages, reaching a control with the keyboard, or the built scripts not running. Add or change one when a page is added, or when what a visitor can do on the site changes. Try each thing once, and leave exact results, such as which cards a filter leaves, to the levels above. The `test` in `browserTests/siteTest.js` fails a test when the browser reports an error, and stands in for other sites' pictures.
 - **By eye** — how a page looks, on a phone-sized and a desktop-sized screen, and how the print pages print. Never test how something looks, such as its styles, sizes or colours. That test only repeats the code. Change the look on purpose and it fails, but break the look and it still passes.
 
 Tests never fetch from another website, because they'd fail when that site is down. Checking that links and images on other sites still work is a separate job, run by hand.
 
-A case only a browser could catch is checked by eye, not reported as a gap.
+A case about how something looks is checked by eye, not reported as a gap.
 
 ### 2d. While writing
 
@@ -93,7 +94,7 @@ Every test you write must clear these checks. When reviewing someone else's test
 - **Every enumerated case is accounted for.** Go back to the case list from step 2b. Each case is either covered by a test you can point to, or was skipped on purpose with a reason. If a case has neither, that's a gap — fix it now.
 - **Relevant scenarios are covered.** The main success case, edge cases, negative cases, state preservation. Not every function needs all four — use judgment based on risk and complexity.
 - **Changes landed in the right tests.** New behaviour got new tests; changed behaviour updated existing tests. No new test duplicates an existing test's setup just to add one assertion, and no existing test still asserts a stale output shape.
-- **Cases sit at the right level.** Branches and logic are covered by unit tests, and page tests only cover what a unit test can't see. Anything only a browser could catch is left to checking by eye.
+- **Cases sit at the right level.** Branches and logic are covered by unit tests, and page tests only cover what a unit test can't see. Browser tests only cover what a page test can't see. How something looks is left to checking by eye.
 
 ### Design
 
