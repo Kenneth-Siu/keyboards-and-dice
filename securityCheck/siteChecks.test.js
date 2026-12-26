@@ -37,10 +37,10 @@ function answerSealedCommands(getStatus) {
 }
 
 describe("CHECKS", () => {
-    it("has the same commands as the root CLAUDE.md", () => {
+    it("has the same commands as the root CLAUDE.md, and the browser tests", () => {
         const [, commands] = readFileSync("CLAUDE.md", "utf8").match(/## Checks[^]*?```bash\n([^]*?)\n```/);
 
-        expect(["npm ci", ...CHECKS]).toEqual(commands.split("\n"));
+        expect(["npm ci", ...CHECKS]).toEqual([...commands.split("\n"), "npm run test:browser"]);
     });
 });
 

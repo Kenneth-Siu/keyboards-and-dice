@@ -49,11 +49,10 @@ npm ci
 npm run format:check
 npm run lint
 npm test
-npm run test:browser
 ```
 
-- `npm run test:browser` builds the site, then opens it in Chromium and uses it as a visitor would. Outside a cloud session, run `npx playwright install chromium` before the first run and after each Playwright update.
-- `.github/workflows/check-and-deploy.yml` runs the same checks on every pull request and before every deploy. It builds the site once and runs the browser tests on those files, because they're the ones it publishes. When you change the commands here, change them there and in `securityCheck/siteChecks.js` too.
+- **Run `npm run test:browser` only when the user asks for it.** It builds the site, then opens it in Chromium and uses it as a visitor would. GitHub runs these tests on every pull request and before every deploy, and the security check runs them on every update. Outside a cloud session, run `npx playwright install chromium` before the first run and after each Playwright update.
+- `.github/workflows/check-and-deploy.yml` runs the checks above and the browser tests on every pull request and before every deploy. It builds the site once and runs the browser tests on those files, because they're the ones it publishes. When you change the commands here, change them there and in `securityCheck/siteChecks.js` too.
 - `npm run format` fixes what the format check finds.
 - `npm run dev` shows the site while you work on it. To look at the built site, run `npx serve build/client`. It shows `404.html` for an address that doesn't exist, as GitHub Pages does.
 - `npm run test:looks` compares how every page looks on `main` and with your changes, and says what else on the pages differs. It uses `main` as it was when your branch last took it in. Run it by hand, to see that nothing moved that shouldn't have. It isn't one of the checks above, because most changes are meant to look different. It takes about two minutes, and puts pictures of each page that looks different, before and after, in `build/looks/pictures`. It doesn't show widths between phone and desktop, or how links and buttons look when they're pointed at.
