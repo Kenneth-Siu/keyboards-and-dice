@@ -6,11 +6,11 @@ description: >-
   up front, opens the PR early so the user can look while the review runs, runs
   review-changes and the checks, then pushes the fixes, writes the description
   from the net diff and reports the calls left for the user. `/open-pr skip-review` is for a calling skill that has already
-  run the review and the checks: it only commits, pushes and opens the PR. Use
+  done its own review and checks: it only commits, pushes and opens the PR. Use
   once the branch does what was asked, and whenever the user says "open pr",
   "push pr", "raise pr", "create pr" or otherwise wants the branch pushed
   for review.
-argument-hint: '[skip-review — the caller already ran review-changes and the checks]'
+argument-hint: '[skip-review — the caller already did its own review and checks]'
 ---
 
 # Open a PR
@@ -26,6 +26,7 @@ Run `git branch --show-current`. If it prints `main`, stop: the work belongs on 
 - **Start with a task list.** Make one item per numbered step below, in order. Finish each step before starting the next.
 - **Run every step.** Skip a step only when its own text says to, or when the user has asked you in this conversation to skip it. A small diff or your own sense that a step isn't needed are never reasons. The report lists every skipped step with its reason.
 - **`skip-review` mode.** When the arguments say `skip-review`, a calling skill, such as `vibe`, has already run `review-changes` and the checks on the code as it stands. Skip steps 3, 4 and 5, so they don't run twice, and take their results from the caller's work in this conversation. If this run changes code after all, such as when step 1's merge resolves a conflict, run step 5's checks again.
+- **`security-check` calls it that way too.** That skill reads the packages' code instead of running `review-changes`, and tests it in a closed-off copy. Never run step 5's checks for it, because they'd run code from updated packages next to the session's keys. If step 1 finds conflicts with `main`, stop and go back to `security-check`.
 - **Ask everything in step 1.** After step 1, the run doesn't stop for the user until the report. If a later step seems to need an answer, take the default step 1 gives, and say so in the report.
 
 ## 1. Ask everything, then get the branch ready

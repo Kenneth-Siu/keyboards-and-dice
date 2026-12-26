@@ -8,7 +8,7 @@ The two packages with known security faults move to fixed versions, and npm stop
 - Where the packages that use a faulty one don't allow a fixed version, an `overrides` entry in `package.json` forces it. This is called a pin. Each pin replaces only the faulty versions.
 - The built site is the same as before, file for file.
 - `.npmrc` sets npm's `min-release-age` to 7 days, so npm doesn't pick a version newer than that. A hijacked release is most likely to be found in its first days.
-- **By hand**, at any time: in the repo's settings on GitHub, under Advanced Security, turn on **Dependabot alerts**. Leave **Dependabot security updates** off, because [the security check](03-security-check.md) makes the updates itself. The alerts are for the owner: they're a sign if the weekly check stops working. The check doesn't read them.
+- **By hand**, at any time: in the repo's settings on GitHub, under Advanced Security, turn on **Dependabot alerts**. Leave **Dependabot security updates** off, because [the security check](x-03-security-check.md) makes the updates itself. The alerts are for the owner: they're a sign if the weekly check stops working. The check doesn't read them.
 
 ## Additional information
 

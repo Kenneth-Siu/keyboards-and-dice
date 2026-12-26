@@ -1,6 +1,6 @@
 # Let the security check merge by itself
 
-[The security check](03-security-check.md) merges its own pull request, which publishes the site, when every check passes and the update leaves the built site exactly the same.
+[The security check](x-03-security-check.md) merges its own pull request, which publishes the site, when every check passes and the update leaves the built site exactly the same.
 
 ## Acceptance criteria
 

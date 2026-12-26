@@ -32,3 +32,4 @@ A skill for a Claude cloud session finds the packages with known security faults
 
 - The check makes its own update rather than using Dependabot's pull requests. This repo is public, so anyone can open a pull request, and it's safer not to depend on telling them apart.
 - **`npm update` can hang because of the 7-day limit** from [step 02](x-02-fix-faulty-packages.md). While `package.json` asks for a version of `vite` that's too new, `npm update` and `npm update vite` never finish. When `globals` is too new, npm stops with an error instead. On 26 December 2026 both were too new, until 28 December. Updating other packages by name and `npm audit fix` both worked. It can only come back if someone puts a too-new version in `package.json` by hand or with the limit off, because npm won't pick one itself.
+- Commenting on an earlier pull request and closing it haven't been tried on GitHub. Finding it and comparing its files were tried against local copies.
