@@ -64,7 +64,7 @@ Scope: uncommitted
 - The rule's two checks, and its example of a short unit label — `.claude/skills/code-clarity/SKILL.md:96-97`, `:110`
 - npm's own help text — to install a fix the limit blocks, it suggests exempting the package or relaxing `min-release-age`
 - Trial in a scratch copy, 2026-12-26 — asking for a version that's too new stops with "No matching version found"
-- Step 02 — sets the limit at 7 days, for the reason the comment gives — `docs/roadmap/m04-secure-packages/02-fix-faulty-packages.md:10`
+- Step 02 — sets the limit at 7 days, for the reason the comment gives — `docs/roadmap/m04-secure-packages/x-02-fix-faulty-packages.md:10`
 - Step 03 — a version that's too new waits for a later week — `docs/roadmap/m04-secure-packages/03-security-check.md:12`
 - Past call to reword a comment so it named the edit and the damage. Accepted without the user looking, so it's weak evidence — `.claude/decision-maker/archive/2026-12-23-claude-m02-lighter-images.md`, entry 12
 - Checked with nothing relevant: `principles.md`, `context.md`, the milestone's changelog entry, git history
