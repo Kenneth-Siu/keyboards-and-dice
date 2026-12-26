@@ -1,6 +1,6 @@
 # How the user works
 
-This is a solo project. The user works in two different ways, and the Claude setup in `.claude/` is shaped around both. Read this before adding or changing a skill, agent, hook or rule, so the change fits how the work actually happens.
+This is a solo project. There are three ways of working, and the Claude setup in `.claude/` is shaped around all three. Read this before adding or changing a skill, agent, hook or rule, so the change fits how the work actually happens.
 
 ## In a local session: hands-on
 
@@ -15,8 +15,14 @@ This is a solo project. The user works in two different ways, and the Claude set
 - The work is usually a small roadmap step that was planned beforehand, so Claude can pick it up alone.
 - Work goes on the session's branch and ends as a pull request into `main`, ready for review. The session watches it, so the user can steer it with PR comments.
 - These sessions run in a saved environment on claude.ai. [cloud-environments/keyboards-and-dice-cloud.md](cloud-environments/keyboards-and-dice-cloud.md) is a copy of its settings, kept in step by hand, so change both together.
-- The user starts it one of three ways:
+- The user starts it one of two ways:
   - `/vibe simple` or `/vibe tricky` on a roadmap step. Simple plans, builds and settles review calls without stopping. Tricky stops for the user to approve the plan and decide the review's calls. A coordinating session can also start child sessions that run `vibe` themselves. It may merge their pull requests, as "Who merges" in the root [CLAUDE.md](../CLAUDE.md) says.
-  - `/security-check`, which updates packages with known security faults and never stops to ask. It ends with a pull request for the owner to merge, or a report that says why there isn't one.
   - Chatting through the work by hand, making a plan, then running `/open-pr`.
-- `vibe`, `open-pr` and `security-check` run only in cloud sessions, because local work never has a pull request. They run the checks under "Checks" in the root [CLAUDE.md](../CLAUDE.md) before they push. `security-check` runs them in a closed-off copy, because it tests packages that may be harmful.
+- `vibe`, `open-pr` and `security-check` run only in cloud sessions, because local work never has a pull request. They run the checks under "Checks" in the root [CLAUDE.md](../CLAUDE.md) before they push.
+
+## By itself: the security check
+
+- `/security-check` runs in a cloud session and updates packages with known security faults. It never stops to ask.
+- It runs the checks in a closed-off copy, because it tests packages that may be harmful.
+- When every check passes and the built site stays the same, it merges its own pull request, which publishes the site, and says whether the deploy worked. "Who merges" in the root [CLAUDE.md](../CLAUDE.md) has the limits.
+- Otherwise it leaves the pull request open for the owner, or reports why there isn't one.

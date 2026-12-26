@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from "node:child_process";
-import { closeSync, cpSync, mkdirSync, openSync, readFileSync, rmSync } from "node:fs";
+import { closeSync, cpSync, lstatSync, mkdirSync, openSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import path from "node:path";
 
 export const SITE = "site";
@@ -11,7 +11,7 @@ const COMMAND_TIMEOUT_MS = 600_000;
 const RUN_SEALED_SCRIPT = path.join(import.meta.dirname, "runSealed.py");
 const BREAK_OUT_SCRIPT = path.join(import.meta.dirname, "tryToBreakOut.js");
 
-export function makeInstalledCopy(workFolder, copyName) {
+export function makeSealedCopy(workFolder, copyName) {
     const copyFolder = path.join(workFolder, "copies", copyName);
     rmSync(copyFolder, { recursive: true, force: true });
     mkdirSync(path.dirname(copyFolder), { recursive: true });
@@ -20,10 +20,11 @@ export function makeInstalledCopy(workFolder, copyName) {
         cpSync(path.join(workFolder, copyName, file), path.join(copyFolder, file));
     }
     execFileSync("npm", ["ci", "--ignore-scripts"], { cwd: copyFolder, stdio: "pipe", timeout: COMMAND_TIMEOUT_MS });
+    checkCopyIsSealed(copyFolder);
     return copyFolder;
 }
 
-export function checkCopyIsSealed(copyFolder) {
+function checkCopyIsSealed(copyFolder) {
     const { status, output } = runSealed(copyFolder, [
         "node",
         "--input-type=module",
@@ -45,4 +46,30 @@ export function runSealed(copyFolder, command) {
     });
     closeSync(log);
     return { status, output: readFileSync(logFile, "utf8") };
+}
+
+export function listFilesInCopy(copyFolder, folder) {
+    const folderNames = folder.split("/");
+    for (const depth of folderNames.keys()) {
+        const folderOnTheWay = path.join(copyFolder, ...folderNames.slice(0, depth + 1));
+        if (!lstatSync(folderOnTheWay).isDirectory()) {
+            throw new Error(`${folderOnTheWay} isn't an ordinary folder, so it can't be read safely.`);
+        }
+    }
+    return listFilesBelow(path.join(copyFolder, folder)).map((file) =>
+        path.relative(path.join(copyFolder, folder), file),
+    );
+}
+
+function listFilesBelow(folder) {
+    return readdirSync(folder, { withFileTypes: true }).flatMap((entry) => {
+        const entryPath = path.join(folder, entry.name);
+        if (entry.isDirectory()) {
+            return listFilesBelow(entryPath);
+        }
+        if (!entry.isFile()) {
+            throw new Error(`${entryPath} isn't an ordinary file, so it can't be read safely.`);
+        }
+        return [entryPath];
+    });
 }
