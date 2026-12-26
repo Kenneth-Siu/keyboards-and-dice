@@ -15,6 +15,7 @@ import {
 } from "./npm.js";
 import { choosePins, getPinnedPackageName, removePinsOf, replacePins } from "./pins.js";
 import { MAIN, PACKAGE_FILES, SITE, UPDATE } from "./siteCopy.js";
+import { saveMainCommit } from "./testRecord.js";
 import { findProblems, summarizeChanges } from "./updateRules.js";
 
 const {
@@ -52,6 +53,7 @@ function copyNewestMain() {
             cpSync(path.join(siteFolder, file), path.join(folder, file));
         }
     }
+    saveMainCommit(workFolder, commit);
     return commit;
 }
 

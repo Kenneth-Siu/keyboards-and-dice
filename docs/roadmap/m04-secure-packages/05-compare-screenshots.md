@@ -1,6 +1,6 @@
 # Compare screenshots when the built site changes
 
-When an update changes the site's built files, [the security check](04-merge-by-itself.md) compares how every page looks with the update and without it. It merges when nothing a visitor gets is different apart from the code behind the pages, and otherwise asks the owner.
+When an update changes the site's built files, [the security check](x-04-merge-by-itself.md) compares how every page looks with the update and without it. It merges when nothing a visitor gets is different apart from the code behind the pages, and otherwise asks the owner.
 
 ## Acceptance criteria
 

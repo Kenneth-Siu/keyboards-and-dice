@@ -1,6 +1,6 @@
 # Run the security check every week
 
-A scheduled task starts a Claude cloud session each week, which runs [the security check](04-merge-by-itself.md) and reports to the owner.
+A scheduled task starts a Claude cloud session each week, which runs [the security check](x-04-merge-by-itself.md) and reports to the owner.
 
 ## Acceptance criteria
 

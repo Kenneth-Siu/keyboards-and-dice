@@ -1,17 +1,16 @@
-import { MAIN, UPDATE, checkCopyIsSealed, makeInstalledCopy, runSealed } from "./siteCopy.js";
+import { MAIN, UPDATE, makeSealedCopy, runSealed } from "./siteCopy.js";
 
 export const CHECKS = ["npm run format:check", "npm run lint", "npm test", "npm run test:browser"];
 
 const LAST_LINES_COUNT = 60;
 
 export function runChecksAndListFailures(workFolder) {
-    const updateCopy = makeInstalledCopy(workFolder, UPDATE);
-    checkCopyIsSealed(updateCopy);
+    const updateCopy = makeSealedCopy(workFolder, UPDATE);
     const failedChecks = CHECKS.filter((check) => !runCheck(updateCopy, UPDATE, check));
     if (failedChecks.length === 0) {
         return [];
     }
-    const mainCopy = makeInstalledCopy(workFolder, MAIN);
+    const mainCopy = makeSealedCopy(workFolder, MAIN);
     return failedChecks.map((check) => ({ check, isUpdateToBlame: runCheck(mainCopy, MAIN, check) }));
 }
 
