@@ -31,7 +31,7 @@ beforeEach(() => {
         pullRequests: [makePullRequest({})],
         mainCommit: MAIN_COMMIT,
         comparison: { status: "ahead", files: [{ filename: "package-lock.json", sha: "lock-hash" }] },
-        checksRuns: [{ status: "completed", conclusion: "success" }],
+        mergeable: true,
         deployRuns: [{ status: "completed", conclusion: "success" }],
         mainCommitWhenMerged: MAIN_COMMIT,
         mergeRequests: [],
@@ -107,15 +107,13 @@ function answerGitHub([, ...apiArguments]) {
     const address = apiArguments[0].replace("repos/{owner}/{repo}/", "");
     const answers = {
         "pulls?state=open&base=main&head={owner}:claude%2Fsecurity-check": () => gitHub.pullRequests,
+        "pulls/7": () => ({ mergeable: gitHub.mergeable }),
         "git/ref/heads/main": () => ({ object: { sha: gitHub.mainCommit } }),
         [`compare/${MAIN_COMMIT}...${TESTED_COMMIT}`]: () => gitHub.comparison,
         [`commits/${MERGE_COMMIT}`]: () => ({
             parents: [{ sha: gitHub.mainCommitWhenMerged }, { sha: TESTED_COMMIT }],
         }),
-        [`actions/workflows/check-and-deploy.yml/runs?head_sha=${TESTED_COMMIT}&event=pull_request`]: () => ({
-            workflow_runs: gitHub.checksRuns,
-        }),
-        [`actions/workflows/check-and-deploy.yml/runs?head_sha=${MERGE_COMMIT}&event=push`]: () => ({
+        [`actions/workflows/deploy.yml/runs?head_sha=${MERGE_COMMIT}&event=push`]: () => ({
             workflow_runs: gitHub.deployRuns,
         }),
     };
@@ -233,13 +231,8 @@ describe("mergeTestedUpdate", () => {
             { comparison: { status: "diverged", files: [testedLockFile] } },
             "diverged",
         ],
-        [
-            "GitHub's checks failed",
-            { checksRuns: [{ status: "completed", conclusion: "failure" }] },
-            'GitHub\'s checks ended as "failure"',
-        ],
-        ["GitHub's checks never finish", { checksRuns: [{ status: "in_progress" }] }, "didn't finish"],
-        ["GitHub never starts its checks", { checksRuns: [] }, "didn't finish"],
+        ["GitHub finds a conflict", { mergeable: false }, "can't be merged"],
+        ["GitHub never says whether it can merge", { mergeable: null }, "didn't say"],
     ])("refuses when %s", async (_problem, gitHubChanges, reason) => {
         Object.assign(gitHub, gitHubChanges);
 
@@ -247,10 +240,22 @@ describe("mergeTestedUpdate", () => {
         expect(gitHub.mergeRequests).toEqual([]);
     });
 
-    it("refuses when main moves while GitHub's checks are running", async () => {
-        gitHub.checksRuns = [{ status: "in_progress" }];
+    it("waits until GitHub has worked out whether it can merge", async () => {
+        gitHub.mergeable = null;
         wait.mockImplementation(async () => {
-            gitHub.checksRuns = [{ status: "completed", conclusion: "success" }];
+            expect(gitHub.mergeRequests).toEqual([]);
+            gitHub.mergeable = true;
+        });
+
+        await mergeTestedUpdate(workFolder);
+
+        expect(gitHub.mergeRequests).toHaveLength(1);
+    });
+
+    it("refuses when main moves while GitHub works out whether it can merge", async () => {
+        gitHub.mergeable = null;
+        wait.mockImplementation(async () => {
+            gitHub.mergeable = true;
             gitHub.mainCommit = "newer-main";
         });
 
@@ -269,6 +274,16 @@ describe("mergeTestedUpdate", () => {
         gitHub.deployRuns = [{ status: "completed", conclusion: "failure" }];
 
         await expect(mergeTestedUpdate(workFolder)).rejects.toThrow("Merged, but the deploy didn't work");
+    });
+
+    it.each([
+        ["never finishes", [{ status: "in_progress" }]],
+        ["never starts", []],
+    ])("says when the update was merged but the deploy %s", async (_problem, deployRuns) => {
+        gitHub.deployRuns = deployRuns;
+
+        await expect(mergeTestedUpdate(workFolder)).rejects.toThrow("didn't finish");
+        expect(gitHub.mergeRequests).toHaveLength(1);
     });
 
     it("says when main moved just before the merge", async () => {

@@ -1,6 +1,6 @@
 # Test the site in a real browser
 
-Tests open the built site in a real browser and use it as a visitor would, so a change that breaks a page is caught before it's published.
+Tests open the built site in a real browser and use it as a visitor would, so they catch a change that breaks a page.
 
 ## Acceptance criteria
 
@@ -16,11 +16,11 @@ Tests open the built site in a real browser and use it as a visitor would, so a 
 - The menus, filters and archetypes are also used with the keyboard alone.
 - A test fails if a page doesn't show its own title and content, if the browser's console reports an error, or if one of the site's own pictures doesn't load. The 404 for the Page Not Found page is expected.
 - The tests need no other website. Pictures from other addresses get a stand-in, because `npm run check-links` already checks those addresses.
-- `.github/workflows/check-and-deploy.yml` runs the tests on every pull request and before every deploy. It tests the files that are about to be published, rather than building them again. A failure stops the site being published.
+- They run only when the owner asks, and in [the security check](x-03-security-check.md). GitHub doesn't run them. The owner chose this after the step was built.
 - The root `CLAUDE.md` lists the command under "Checks", and the `test-writing` skill says when to add or change a browser test.
 
 ## Additional information
 
 - The tests in `src/` use jsdom, which imitates a browser. It doesn't lay out pages, load pictures or run the built scripts, so these tests cover what it can't.
-- Playwright and Chromium already come with Claude's cloud sessions. GitHub's machines have to download Playwright's own Chromium. Each Playwright version looks for one exact browser, so in a cloud session the tests have to be told to use the one that's there.
+- Playwright and Chromium already come with Claude's cloud sessions. Other computers have to download Playwright's own Chromium. Each Playwright version looks for one exact browser, so in a cloud session the tests have to be told to use the one that's there.
 - **What was tried on 26 December 2026:** a rough script opened the built site at 390 px and 1280 px wide, on every page but the three print pages. There were no errors, except the 404 the browser reports for the Page Not Found page. The print pages haven't been tried.

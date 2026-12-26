@@ -8,7 +8,7 @@ The website for three fan-made card game projects:
 
 There's also a home page and an About page. `src/routes.js` lists every page.
 
-It's built with React and React Router, which writes each page to its own HTML file. The site's address is `https://www.keyboardsanddice.com/`. A push to `main` publishes it, once the checks pass: see `.github/workflows/check-and-deploy.yml`. The plan for the site is in [docs/roadmap/](docs/roadmap/README.md): one folder per milestone, one file per step. When asked to work on a step, find it there.
+It's built with React and React Router, which writes each page to its own HTML file. The site's address is `https://www.keyboardsanddice.com/`. A push to `main` publishes it: see `.github/workflows/deploy.yml`. The plan for the site is in [docs/roadmap/](docs/roadmap/README.md): one folder per milestone, one file per step. When asked to work on a step, find it there.
 
 ## This repo is public
 
@@ -49,13 +49,13 @@ npm ci
 npm run format:check
 npm run lint
 npm test
-npm run test:browser
 ```
 
-- `npm run test:browser` builds the site, then opens it in Chromium and uses it as a visitor would. Outside a cloud session, run `npx playwright install chromium` before the first run and after each Playwright update.
-- `.github/workflows/check-and-deploy.yml` runs the same checks on every pull request and before every deploy. It builds the site once and runs the browser tests on those files, because they're the ones it publishes. When you change the commands here, change them there and in `securityCheck/siteChecks.js` too.
+- **Run `npm run test:browser` only when the user asks for it.** It builds the site, then opens it in Chromium and uses it as a visitor would. The security check runs these tests on every update. Outside a cloud session, run `npx playwright install chromium` before the first run and after each Playwright update.
+- **GitHub runs no checks. The owner chose this.** It only builds and publishes the site, so nothing there stops a broken page. Run the checks above yourself, and don't add them to `.github/workflows/deploy.yml`.
+- When you change the commands here, change them in `securityCheck/siteChecks.js` too.
 - `npm run format` fixes what the format check finds.
-- `npm run dev` shows the site while you work on it. To look at the built site, run `npx serve build/client`. It shows `404.html` for an address that doesn't exist, as GitHub Pages does.
+- `npm run dev` shows the site while you work on it. To look at the built site, run `npm run build`, then `npx serve build/client`. It shows `404.html` for an address that doesn't exist, as GitHub Pages does.
 - `npm run test:looks` compares how every page looks on `main` and with your changes, and says what else on the pages differs. It uses `main` as it was when your branch last took it in. Run it by hand, to see that nothing moved that shouldn't have. It isn't one of the checks above, because most changes are meant to look different. It takes about two minutes, and puts pictures of each page that looks different, before and after, in `build/looks/pictures`. It doesn't show widths between phone and desktop, or how links and buttons look when they're pointed at.
 - `npm run check-links` builds the site, then checks every address it and the Cockatrice file point to on other sites. Run it by hand after changing one of those addresses. It isn't one of the checks above, so another site being down never stops a release.
 

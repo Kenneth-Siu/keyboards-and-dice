@@ -6,22 +6,19 @@ import { readTestRecord } from "./testRecord.js";
 
 const GITHUB_TIMEOUT_MS = 60_000;
 const MAX_GITHUB_ANSWER_BYTES = 100_000_000;
-const WORKFLOW_FILE = "check-and-deploy.yml";
-const WORKFLOW_POLL_INTERVAL_MS = 15_000;
-const WORKFLOW_TIMEOUT_MS = 1_800_000;
+const WORKFLOW_FILE = "deploy.yml";
+const MERGEABLE_POLL_INTERVAL_MS = 5_000;
+const MERGEABLE_TIMEOUT_MS = 300_000;
+const DEPLOY_POLL_INTERVAL_MS = 15_000;
+const DEPLOY_TIMEOUT_MS = 1_800_000;
 
 export async function mergeTestedUpdate(workFolder, ownerApprovalCode) {
     const testRecord = readTestRecord(workFolder);
     checkTestsPassed(testRecord);
     checkMayPublish(workFolder, testRecord, ownerApprovalCode);
     const commit = runGit(["rev-parse", "HEAD"]);
-    const { html_url } = getMergeablePullRequest(commit, testRecord);
-    console.log(`Waiting for GitHub's checks on ${html_url}.`);
-    const checksRun = await waitForWorkflow(commit, "pull_request");
-    if (checksRun.conclusion !== "success") {
-        throw new Error(`Not merged: GitHub's checks ended as "${checksRun.conclusion}". See ${checksRun.html_url}`);
-    }
-    const pullRequest = getMergeablePullRequest(commit, testRecord);
+    await waitUntilGitHubCanMerge(getTestedPullRequest(commit, testRecord));
+    const pullRequest = getTestedPullRequest(commit, testRecord);
     const mergeCommit = merge(pullRequest, commit);
     console.log(`Merged ${pullRequest.html_url} as ${mergeCommit}. Waiting for the deploy.`);
     warnIfMainMoved(mergeCommit, testRecord);
@@ -62,7 +59,7 @@ function joinFileNames(differences) {
     return differences.map(({ file }) => file).join(", ");
 }
 
-function getMergeablePullRequest(commit, testRecord) {
+function getTestedPullRequest(commit, testRecord) {
     const pullRequest = getPullRequestOfThisBranch(commit);
     checkMainHasNotMoved(testRecord);
     checkHoldsTestedUpdate(pullRequest, commit, testRecord);
@@ -103,6 +100,24 @@ function checkHoldsTestedUpdate({ html_url }, commit, { mainCommit, hashesByChan
     }
 }
 
+async function waitUntilGitHubCanMerge({ number, html_url }) {
+    const deadline = Date.now() + MERGEABLE_TIMEOUT_MS;
+    while (Date.now() < deadline) {
+        // GitHub works this out after a push, answers null until it has, and can refuse to merge before then.
+        const { mergeable } = callGitHub([`repos/{owner}/{repo}/pulls/${number}`]);
+        if (mergeable === false) {
+            throw new Error(`Not merged: GitHub says ${html_url} can't be merged, such as because of a conflict.`);
+        }
+        if (mergeable) {
+            return;
+        }
+        await wait(MERGEABLE_POLL_INTERVAL_MS);
+    }
+    throw new Error(
+        `Not merged: GitHub didn't say whether ${html_url} can be merged in ${MERGEABLE_TIMEOUT_MS / 60_000} minutes.`,
+    );
+}
+
 function merge({ number, html_url }, commit) {
     try {
         return callGitHub([
@@ -126,7 +141,7 @@ function warnIfMainMoved(mergeCommit, { mainCommit }) {
 }
 
 async function checkDeployWorked(mergeCommit) {
-    const deployRun = await waitForWorkflow(mergeCommit, "push");
+    const deployRun = await waitForDeploy(mergeCommit);
     if (deployRun.conclusion !== "success") {
         throw new Error(
             `Merged, but the deploy didn't work. It ended as "${deployRun.conclusion}". See ${deployRun.html_url}`,
@@ -135,19 +150,19 @@ async function checkDeployWorked(mergeCommit) {
     console.log(`The deploy worked: ${deployRun.html_url}`);
 }
 
-async function waitForWorkflow(commit, event) {
-    const deadline = Date.now() + WORKFLOW_TIMEOUT_MS;
+async function waitForDeploy(mergeCommit) {
+    const deadline = Date.now() + DEPLOY_TIMEOUT_MS;
     while (Date.now() < deadline) {
         const [run] = callGitHub([
-            `repos/{owner}/{repo}/actions/workflows/${WORKFLOW_FILE}/runs?head_sha=${commit}&event=${event}`,
+            `repos/{owner}/{repo}/actions/workflows/${WORKFLOW_FILE}/runs?head_sha=${mergeCommit}&event=push`,
         ]).workflow_runs;
         if (run?.status === "completed") {
             return run;
         }
-        await wait(WORKFLOW_POLL_INTERVAL_MS);
+        await wait(DEPLOY_POLL_INTERVAL_MS);
     }
     throw new Error(
-        `The ${event} run of ${WORKFLOW_FILE} for ${commit} didn't finish in ${WORKFLOW_TIMEOUT_MS / 60_000} minutes.`,
+        `Merged, but the run of ${WORKFLOW_FILE} for ${mergeCommit} didn't finish in ${DEPLOY_TIMEOUT_MS / 60_000} minutes.`,
     );
 }
 

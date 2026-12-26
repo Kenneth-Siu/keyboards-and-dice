@@ -22,7 +22,7 @@ A skill for a Claude cloud session finds the packages with known security faults
 
 ### Testing and reporting
 
-- It runs every check under "Checks" in the root `CLAUDE.md`, the browser tests included. When one fails, it runs that check on `main` too, to see whether the update is to blame. It never changes a test, the site's code or a setting to make an update pass.
+- It runs every check under "Checks" in the root `CLAUDE.md`, and the browser tests. When one fails, it runs that check on `main` too, to see whether the update is to blame. It never changes a test, the site's code or a setting to make an update pass.
 - If one fix breaks something, it leaves that one out, tests the rest again, and says why in its report.
 - If a check can't run at all, such as when there's no browser, it reports that as its own problem, not as a faulty update.
 - The privacy and secrets check in the `open-pr` skill runs before each push.

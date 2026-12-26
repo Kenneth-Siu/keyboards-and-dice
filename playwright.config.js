@@ -8,7 +8,7 @@ export default defineConfig({
     testMatch: "*.browser.js",
     outputDir: "build/browserTests",
     fullyParallel: true,
-    forbidOnly: Boolean(process.env.CI),
+    forbidOnly: true,
     use: {
         launchOptions: {
             executablePath: existsSync(CLOUD_SESSION_CHROMIUM_PATH) ? CLOUD_SESSION_CHROMIUM_PATH : undefined,

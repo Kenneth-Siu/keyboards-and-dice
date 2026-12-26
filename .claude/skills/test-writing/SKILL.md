@@ -108,4 +108,4 @@ Every test you write must clear these checks. When reviewing someone else's test
 - **Naming is descriptive.** Follow the repo's convention. A reader should understand the test's purpose from its description alone.
 - **Structure matches the repo.** Tests go where the repo puts them.
 - **Repo helpers are used.** Use existing test helpers, builders, and fixtures — not hand-rolled equivalents.
-- **Tests pass.** Run them as "Checks" in the root `CLAUDE.md` says, and fix any failures.
+- **Tests pass.** Run them as "Checks" in the root `CLAUDE.md` says, and fix any failures. It says to run the browser tests only when the user asks. So when you add or change one without running it, tell the user it hasn't been run.
