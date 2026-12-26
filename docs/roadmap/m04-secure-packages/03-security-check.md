@@ -7,7 +7,7 @@ A skill for a Claude cloud session finds the packages with known security faults
 ### Making the update
 
 - The skill starts from the newest `main`, uses `npm audit` to find the faults, and makes one update with every fix it can apply. With nothing to fix or unpin, it ends in a few minutes.
-- It tries an ordinary update first, which changes only the lock file. It pins a package, as in [step 02](02-fix-faulty-packages.md), only when an ordinary update can't fix it.
+- It tries an ordinary update first, which changes only the lock file. It pins a package, as in [step 02](x-02-fix-faulty-packages.md), only when an ordinary update can't fix it.
 - It takes out a pin once `npm audit` reports no fault without it, and tests that the same way.
 - It uses only versions published at least 7 days ago. It leaves a newer one, or one whose age it can't read, for a later week.
 - In `package.json` it changes only the pins. It reports a fix that needs a new major version of a package the site asks for itself, and leaves it to the owner.
@@ -31,4 +31,4 @@ A skill for a Claude cloud session finds the packages with known security faults
 ## Additional information
 
 - The check makes its own update rather than using Dependabot's pull requests. This repo is public, so anyone can open a pull request, and it's safer not to depend on telling them apart.
-- **`npm update` can hang because of the 7-day limit** from [step 02](02-fix-faulty-packages.md). While `package.json` asks for a version of `vite` that's too new, `npm update` and `npm update vite` never finish. When `globals` is too new, npm stops with an error instead. On 26 December 2026 both were too new, until 28 December. Updating other packages by name and `npm audit fix` both worked. It can only come back if someone puts a too-new version in `package.json` by hand or with the limit off, because npm won't pick one itself.
+- **`npm update` can hang because of the 7-day limit** from [step 02](x-02-fix-faulty-packages.md). While `package.json` asks for a version of `vite` that's too new, `npm update` and `npm update vite` never finish. When `globals` is too new, npm stops with an error instead. On 26 December 2026 both were too new, until 28 December. Updating other packages by name and `npm audit fix` both worked. It can only come back if someone puts a too-new version in `package.json` by hand or with the limit off, because npm won't pick one itself.
