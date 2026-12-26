@@ -1,7 +1,7 @@
 import { test as playwrightTest, expect } from "@playwright/test";
 import { startGitHubPagesServer } from "./siteServer.js";
 
-const PUBLISHED_FOLDER = "build/client";
+export const PUBLISHED_FOLDER = process.env.PUBLISHED_FOLDER ?? "build/client";
 const SCRIPTS_TIMEOUT_MS = 20_000;
 const OUTSIDE_PICTURE_STAND_IN = '<svg xmlns="http://www.w3.org/2000/svg" width="750" height="1050"></svg>';
 
@@ -50,6 +50,28 @@ export async function expectPicturesToLoadWhileScrolling(page) {
         await expectNoMissingPictures(page, { onlyInView: true });
     } while (await scrollDownOneScreen(page));
     await expectNoMissingPictures(page, { onlyInView: false });
+}
+
+export async function showOnlyBlueRareCards(page, press) {
+    const cards = page.locator("img.card-image");
+    const totalCardCount = await cards.count();
+    await press(page.getByRole("button", { name: "Blue cards", exact: true }));
+    await expect.poll(() => cards.count()).toBeLessThan(totalCardCount);
+    const blueCardCount = await cards.count();
+    await press(page.getByRole("button", { name: "Rare cards", exact: true }));
+    await expect.poll(() => cards.count()).toBeLessThan(blueCardCount);
+}
+
+export function findBlinkArchetype(page) {
+    return {
+        button: page.getByRole("button", { name: "Blink" }),
+        description: page.getByText("Reuse over and over the enter-the-battlefield triggers"),
+    };
+}
+
+export async function expectSuppliesForTwoPlayers(page) {
+    await expect(page.getByAltText("Food", { exact: true })).toHaveCount(2);
+    await expect(page.getByAltText("Bandage", { exact: true })).toHaveCount(4);
 }
 
 function answerWithoutOtherSites(route) {

@@ -22,7 +22,8 @@ This is a solo project. There are three ways of working, and the Claude setup in
 
 ## By itself: the security check
 
-- `/security-check` runs in a cloud session and updates packages with known security faults. It never stops to ask.
+- `/security-check` runs in a cloud session and updates packages with known security faults. It never waits for an answer partway.
 - It runs the checks in a closed-off copy, because it tests packages that may be harmful.
-- When every check passes and the built site stays the same, it merges its own pull request, which publishes the site, and says whether the deploy worked. "Who merges" in the root [CLAUDE.md](../CLAUDE.md) has the limits.
+- When every check passes and nothing a visitor gets is different, apart from the code behind the pages, it merges its own pull request, which publishes the site, and says whether the deploy worked. "Who merges" in the root [CLAUDE.md](../CLAUDE.md) has the limits.
+- When only screenshots differ, it shows them to the owner, and merges if the owner says yes in that session.
 - Otherwise it leaves the pull request open for the owner, or reports why there isn't one.

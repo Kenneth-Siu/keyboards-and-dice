@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { setTimeout as wait } from "node:timers/promises";
 import { isDeepStrictEqual } from "node:util";
+import { canMergeWithoutOwner, compareSavedSites, getApprovalCode } from "./siteComparison.js";
 import { readTestRecord } from "./testRecord.js";
 
 const GITHUB_TIMEOUT_MS = 60_000;
@@ -9,9 +10,10 @@ const WORKFLOW_FILE = "check-and-deploy.yml";
 const WORKFLOW_POLL_INTERVAL_MS = 15_000;
 const WORKFLOW_TIMEOUT_MS = 1_800_000;
 
-export async function mergeTestedUpdate(workFolder) {
+export async function mergeTestedUpdate(workFolder, ownerApprovalCode) {
     const testRecord = readTestRecord(workFolder);
-    checkTestPassed(testRecord);
+    checkTestsPassed(testRecord);
+    checkMayPublish(workFolder, testRecord, ownerApprovalCode);
     const commit = runGit(["rev-parse", "HEAD"]);
     const { html_url } = getMergeablePullRequest(commit, testRecord);
     console.log(`Waiting for GitHub's checks on ${html_url}.`);
@@ -26,14 +28,38 @@ export async function mergeTestedUpdate(workFolder) {
     await checkDeployWorked(mergeCommit);
 }
 
-function checkTestPassed({ failures, builtFileDifferences }) {
+function checkTestsPassed({ failures }) {
     if (failures.length > 0) {
         throw new Error(`Not merged: these checks failed: ${failures.map(({ check }) => check).join(", ")}`);
     }
-    if (builtFileDifferences.length > 0) {
-        const files = builtFileDifferences.map(({ file, change }) => `${file} (${change})`);
-        throw new Error(`Not merged: the update changes the built site: ${files.join(", ")}`);
+}
+
+function checkMayPublish(workFolder, { hashesByChangedFile }, ownerApprovalCode) {
+    const comparison = compareSavedSites(workFolder);
+    if (canMergeWithoutOwner(comparison)) {
+        return;
     }
+    const { differencesInMain, contentDifferences, lookDifferences } = comparison;
+    if (differencesInMain.length > 0) {
+        throw new Error(
+            `Not merged: main doesn't match itself, so the comparison can't be trusted: ${joinFileNames(differencesInMain)}`,
+        );
+    }
+    if (contentDifferences.length > 0) {
+        throw new Error(
+            `Not merged: the update changes what's on the site, which only the owner can merge: ${joinFileNames(contentDifferences)}`,
+        );
+    }
+    const approvalCode = getApprovalCode(workFolder, lookDifferences, hashesByChangedFile);
+    if (ownerApprovalCode !== approvalCode) {
+        throw new Error(
+            `Not merged: the owner hasn't said yes to these differences, whose code is ${approvalCode}: ${joinFileNames(lookDifferences)}`,
+        );
+    }
+}
+
+function joinFileNames(differences) {
+    return differences.map(({ file }) => file).join(", ");
 }
 
 function getMergeablePullRequest(commit, testRecord) {
