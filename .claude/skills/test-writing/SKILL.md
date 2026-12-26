@@ -1,6 +1,6 @@
 ---
 name: test-writing
-description: "Quality bar and process for tests: map the change onto existing tests, list the cases, choose the test level, and check each test would fail if the code broke. Use before writing, updating or reviewing any test, or judging test coverage — 'add tests', 'is this tested', 'check the tests', 'update the tests'."
+description: "Quality bar and process for tests: map the change onto existing tests, list the cases, choose the test level, check each test would fail if the code broke, and keep a browser test for every user journey. Use before writing, updating or reviewing any test, or judging test coverage — 'add tests', 'is this tested', 'check the tests', 'update the tests'."
 ---
 
 How to write, update and review tests so that each one would fail if the code it covers broke.
@@ -59,12 +59,21 @@ Place each case at the cheapest level that would actually catch the bug:
 
 - **Unit** — plain functions, such as the ones that filter cards or pick a group's images. Most cases live here: unit tests are fast, precise, and cheap to maintain, so cover every branch and edge at this level. Pass values in, check the value that comes back. When a change touches logic that sits inside a page component, move that logic into an exported plain function and test it there. The `no-split-for-tests` rule in [code-design](../code-design/SKILL.md) allows this, because the function does real work.
 - **Page** — render a page and check what's on it. Use it for a break a unit test can't see: a page that fails to render, or a control that isn't connected to its logic. Keep these few, and don't cover every branch again here.
-- **Browser** — open the built site in Chromium and use it as a visitor would. Use it for a break jsdom can't see: a control a visitor can't click, scrolling, loading pictures, moving between pages, reaching a control with the keyboard, or the built scripts not running. Add or change one when a page is added, or when what a visitor can do on the site changes. Try each thing once, and leave exact results, such as which cards a filter leaves, to the levels above. The `test` in `browserTests/siteTest.js` fails a test when the browser reports an error, and stands in for other sites' pictures.
+- **Browser** — open the built site in Chromium and use it as a visitor would. Use it for a break jsdom can't see: a control a visitor can't click, scrolling, loading pictures, moving between pages, reaching a control with the keyboard, or the built scripts not running. "Every user journey has a browser test" below says which tests there should be. Try each thing once, and leave exact results, such as which cards a filter leaves, to the levels above. The `test` in `browserTests/siteTest.js` fails a test when the browser reports an error, and stands in for other sites' pictures.
 - **By eye** — how a page looks, on a phone-sized and a desktop-sized screen, and how the print pages print. Never test how something looks, such as its styles, sizes or colours. That test only repeats the code. Change the look on purpose and it fails, but break the look and it still passes. `npm run test:looks` isn't one of these tests: it only shows what changed between two builds, and a person says whether that's right.
 
 Tests never fetch from another website, because they'd fail when that site is down. Checking that links and images on other sites still work is a separate job, run by hand.
 
 A case about how something looks is checked by eye, not reported as a gap.
+
+#### Every user journey has a browser test
+
+A journey is something a visitor sets out to do, such as finding a card or getting a print page, from the first click to what's shown.
+
+- **When planning browser tests,** map out all of the site's user journeys from what's there: the pages, their controls and the [roadmap](../../../docs/roadmap/README.md). Check that each has a test, and add one where it's missing.
+- **When a change adds a journey, or changes what a visitor clicks, types or sees in one,** add or change its test in the same pull request, or before the same push in a local session. Otherwise the tests fall behind the site.
+- **When a change removes something,** remove its steps from the tests.
+- **When a change only moves or restyles something,** it needs no browser test.
 
 ### 2d. While writing
 
@@ -108,4 +117,4 @@ Every test you write must clear these checks. When reviewing someone else's test
 - **Naming is descriptive.** Follow the repo's convention. A reader should understand the test's purpose from its description alone.
 - **Structure matches the repo.** Tests go where the repo puts them.
 - **Repo helpers are used.** Use existing test helpers, builders, and fixtures — not hand-rolled equivalents.
-- **Tests pass.** Run them as "Checks" in the root `CLAUDE.md` says, and fix any failures. It says to run the browser tests only when the user asks. So when you add or change one without running it, tell the user it hasn't been run.
+- **Tests pass.** Run them as "Checks" in the root `CLAUDE.md` says, and fix any failures. It also says which browser tests to run, and when.

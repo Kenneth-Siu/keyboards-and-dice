@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, 
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { CHECKS, runChecksAndListFailures } from "./siteChecks.js";
+import { CHECKS, runBrowserTestsOnMain, runChecksAndListFailures } from "./siteChecks.js";
 import { MAIN, PACKAGE_FILES, SITE, UPDATE } from "./siteCopy.js";
 import { canMergeWithoutOwner, compareSavedSites, getApprovalCode, getPicturesFolder } from "./siteComparison.js";
 import { buildSiteAndFindPackagesOnIt } from "./siteSources.js";
@@ -75,6 +75,19 @@ describe("runChecksAndListFailures", () => {
 
         expect(() => runChecksAndListFailures(workFolder)).toThrow("can't be run safely");
         expect(spawnSync).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe("runBrowserTestsOnMain", () => {
+    it.each([
+        ["passes when only the update would fail", UPDATE, true],
+        ["fails when main does", MAIN, false],
+    ])("%s", (_result, failingCopyName, hasPassed) => {
+        answerSealedCommands((command, copyName) =>
+            command === "npm run test:browser" && copyName === failingCopyName ? 1 : 0,
+        );
+
+        expect(runBrowserTestsOnMain(workFolder)).toBe(hasPassed);
     });
 });
 

@@ -72,7 +72,7 @@ If the review came back with unclear findings but no proposals, don't settle the
 
 ## Step 6: Run the checks
 
-Run the checks "Checks" in the root `CLAUDE.md` gives. Fix what they find, and run them again until they all pass: a fix for one can break another. If a check can't run at all, say so in the report and never call it passed.
+Run the checks "Checks" in the root `CLAUDE.md` gives, and the browser tests it says to run. Fix what they find, and run them again until they all pass: a fix for one can break another. If a check can't run at all, say so in the report and never call it passed. If a browser test the step added or changed still fails, stop before Step 7 and tell the user why.
 
 ## Step 7: Open the PR
 

@@ -75,10 +75,11 @@ Skip this in `skip-review` mode: the final push comes straight after.
 
 The review takes a while, so push now and open the PR, so the user can read the diff while it runs.
 
-1. Push the branch with `git push -u origin <branch>`.
-2. Find the branch's open PR with `gh api "repos/{owner}/{repo}/pulls?head={owner}:<branch>&state=open"`. If it has one and it's a draft, mark it ready for review with `gh api -X POST repos/{owner}/{repo}/pulls/<number>/ccr/ready_for_review`. Leave it as it is otherwise, and go to 4.
-3. Otherwise, open the PR. Write a body of a one-line summary, then "Claude is still reviewing this, and will replace this description when it's done." Save it in a temporary file outside the repo, such as `"$(mktemp -d)/body.md"`, and run `gh api repos/{owner}/{repo}/pulls -f title='<title>' -f head='<branch>' -f base=main -F body=@<file>`. The title follows the root `CLAUDE.md`'s "Git" section.
-4. Watch the PR with `subscribe_pr_activity`, so the user's comments on it reach this session while the run goes on. For each comment, act on it, then reply on its thread with what you did, or why you did nothing. Resolve each thread you addressed with `gh api -X POST repos/{owner}/{repo}/pulls/<number>/ccr/comments/<comment id>/resolve`.
+1. If the branch added or changed any browser tests, run them as "Checks" in the root `CLAUDE.md` says, and fix and commit until they pass. If you can't get one to pass, end the run there and tell the user why.
+2. Push the branch with `git push -u origin <branch>`.
+3. Find the branch's open PR with `gh api "repos/{owner}/{repo}/pulls?head={owner}:<branch>&state=open"`. If it has one and it's a draft, mark it ready for review with `gh api -X POST repos/{owner}/{repo}/pulls/<number>/ccr/ready_for_review`. Leave it as it is otherwise, and go to 5.
+4. Otherwise, open the PR. Write a body of a one-line summary, then "Claude is still reviewing this, and will replace this description when it's done." Save it in a temporary file outside the repo, such as `"$(mktemp -d)/body.md"`, and run `gh api repos/{owner}/{repo}/pulls -f title='<title>' -f head='<branch>' -f base=main -F body=@<file>`. The title follows the root `CLAUDE.md`'s "Git" section.
+5. Watch the PR with `subscribe_pr_activity`, so the user's comments on it reach this session while the run goes on. For each comment, act on it, then reply on its thread with what you did, or why you did nothing. Resolve each thread you addressed with `gh api -X POST repos/{owner}/{repo}/pulls/<number>/ccr/comments/<comment id>/resolve`.
 
 Tell the user the PR's link in one line. If the push or opening the PR fails, say so and go on: step 7 tries again.
 
@@ -97,9 +98,9 @@ Don't ask about its ❓ calls or show its report yet: they go in step 8's report
 
 Skip this in `skip-review` mode, unless this run has changed code since the caller's checks.
 
-Run the checks "Checks" in the root `CLAUDE.md` gives, from the repo root. Run them even if the review changed nothing: it only checks its own fixes.
+Run the checks "Checks" in the root `CLAUDE.md` gives, from the repo root, and the browser tests it says to run. Run them even if the review changed nothing: it only checks its own fixes.
 
-Fix each failure, and run the checks again until they all pass: a fix for one can break another. Commit the fixes, and anything else the checks changed. If a check can't run at all, say so in the description and the report, and never call it passed.
+Fix each failure, and run the checks again until they all pass: a fix for one can break another. Commit the fixes, and anything else the checks changed. If a check can't run at all, say so in the description and the report, and never call it passed. If a browser test the branch added or changed still fails, end the run there without steps 6 to 8, and tell the user why. The PR's description then still says that Claude isn't done.
 
 ## 6. Write the description
 

@@ -1,6 +1,7 @@
 import { MAIN, UPDATE, makeSealedCopy, runSealed } from "./siteCopy.js";
 
-export const CHECKS = ["npm run format:check", "npm run lint", "npm test", "npm run test:browser"];
+const BROWSER_TESTS = "npm run test:browser";
+export const CHECKS = ["npm run format:check", "npm run lint", "npm test", BROWSER_TESTS];
 
 const LAST_LINES_COUNT = 60;
 
@@ -12,6 +13,10 @@ export function runChecksAndListFailures(workFolder) {
     }
     const mainCopy = makeSealedCopy(workFolder, MAIN);
     return failedChecks.map((check) => ({ check, isUpdateToBlame: runCheck(mainCopy, MAIN, check) }));
+}
+
+export function runBrowserTestsOnMain(workFolder) {
+    return runCheck(makeSealedCopy(workFolder, MAIN), MAIN, BROWSER_TESTS);
 }
 
 function runCheck(copyFolder, copyName, check) {

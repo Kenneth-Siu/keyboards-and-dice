@@ -45,11 +45,12 @@ Flag every break of the Step 3 quality bar. Judge each expected value against th
 Also flag:
 
 - **A test that asserts a result it knows is wrong** — the rulebook's Step 2b says what to do instead.
+- **A user journey that was added or changed without its browser test** — "Every user journey has a browser test" in the rulebook's Step 2c says when a change needs one. A page or unit test of the same thing doesn't replace it.
 - **A test whose expected value can change between runs** — it depends on `Math.random`, the real clock, or another website being up.
 
 ## Severity
 
-- **HIGH** — a test that would pass with broken production code; a test that expects the wrong cards, or wrong behaviour in anything else a visitor is shown; a changed behaviour with no test. These are the failures that let bugs through.
+- **HIGH** — a test that would pass with broken production code; a test that expects the wrong cards, or wrong behaviour in anything else a visitor is shown; a changed behaviour with no test; a journey added or changed without its browser test. These are the failures that let bugs through.
 - **MEDIUM** — the default for everything else: an uncovered case elsewhere, wrong-level placement, a change in the wrong test, mocks of the site's own code, flaky patterns, copy-paste duplication, ignored helpers.
 - **LOW** — a nitpick: a real break whose cost is small, worth fixing but too small to argue about.
 
