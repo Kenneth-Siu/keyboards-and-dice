@@ -5,21 +5,22 @@ Tests open the built site in a real browser and use it as a visitor would, so a 
 ## Acceptance criteria
 
 - `npm run test:browser` builds the site, serves the built files the way GitHub Pages does, and tests them in Chromium with Playwright.
-- The tests cover everything a visitor can do:
+- The tests try each thing a visitor can do once, in the built site. Exact results, such as which cards a filter leaves, stay in the tests in `src/`:
   - open every page, the two with no links to them included, at phone and desktop widths;
   - move between pages with the menus and the browser's back button, and start each new page at the top;
-  - filter the Space the Convergence cards by color and rarity;
+  - scroll to the bottom of each page, with every one of the site's own pictures loaded by then;
+  - filter the Space the Convergence cards by colour and rarity, and see the pictures of the cards that are left;
   - open and close an archetype's description;
   - open the three print pages, and get the right supply cards for `?players=2`;
   - see the Page Not Found page at an address that doesn't exist.
 - The menus, filters and archetypes are also used with the keyboard alone.
-- A test fails if a page has an error nobody caught, or if one of the site's own pictures doesn't load.
+- A test fails if a page doesn't show its own title and content, if the browser's console reports an error, or if one of the site's own pictures doesn't load. The 404 for the Page Not Found page is expected.
 - The tests need no other website. Pictures from other addresses get a stand-in, because `npm run check-links` already checks those addresses.
-- `.github/workflows/check-and-deploy.yml` runs the tests on every pull request and before every deploy. A failure stops the site being published.
+- `.github/workflows/check-and-deploy.yml` runs the tests on every pull request and before every deploy. It tests the files that are about to be published, rather than building them again. A failure stops the site being published.
 - The root `CLAUDE.md` lists the command under "Checks", and the `test-writing` skill says when to add or change a browser test.
 
 ## Additional information
 
-- The tests in `src/` use jsdom, which imitates a browser. It doesn't lay out pages, load pictures or run the built scripts, so these tests cover what it can't. They don't repeat the details it already checks.
-- Playwright and Chromium already come with Claude's cloud sessions. GitHub's machines have to download Playwright's own Chromium.
-- **What was tried on 26 December 2026:** a rough script opened the built site at 390 px and 1280 px wide, on every page but the three print pages. There were no errors, except the 404 the browser reports for the Page Not Found page.
+- The tests in `src/` use jsdom, which imitates a browser. It doesn't lay out pages, load pictures or run the built scripts, so these tests cover what it can't.
+- Playwright and Chromium already come with Claude's cloud sessions. GitHub's machines have to download Playwright's own Chromium. Each Playwright version looks for one exact browser, so in a cloud session the tests have to be told to use the one that's there.
+- **What was tried on 26 December 2026:** a rough script opened the built site at 390 px and 1280 px wide, on every page but the three print pages. There were no errors, except the 404 the browser reports for the Page Not Found page. The print pages haven't been tried.
