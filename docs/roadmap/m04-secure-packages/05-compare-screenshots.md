@@ -20,6 +20,6 @@ When an update changes the site's built files, [the security check](04-merge-by-
 
 - The command also helps with ordinary changes, to see that nothing else on the site moved.
 - **What was tried on 26 December 2026:** a rough script took every page but the three print pages twice, at 390 px and 1280 px wide. Each pair was the same, and it all took about 20 seconds. The script made `/stc` show the same quote each time. The site itself still picks one at random. The print pages haven't been tried.
-- **Known risk:** changed scripts can do something no screenshot shows. The 7-day wait and reading the packages' code make a harmful one less likely, but don't rule it out.
+- **Known risk:** changed scripts can do something no screenshot shows. The 7-day wait and reading the packages' code make a harmful one less likely, but don't rule it out. The owner knows this, and chose to let the check merge in that case.
 - The screenshots leave out widths between phone and desktop, and how links and buttons look when they're pointed at.
 - Some pages are very long: `/stc/rankings` is about 38,700 px tall at 390 px wide. Chromium may not draw a picture that tall correctly, so check this first. Taking the page in parts would avoid it.
