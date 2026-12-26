@@ -31,6 +31,7 @@ beforeEach(() => {
         pullRequests: [makePullRequest({})],
         mainCommit: MAIN_COMMIT,
         comparison: { status: "ahead", files: [{ filename: "package-lock.json", sha: "lock-hash" }] },
+        mergeable: true,
         deployRuns: [{ status: "completed", conclusion: "success" }],
         mainCommitWhenMerged: MAIN_COMMIT,
         mergeRequests: [],
@@ -106,6 +107,7 @@ function answerGitHub([, ...apiArguments]) {
     const address = apiArguments[0].replace("repos/{owner}/{repo}/", "");
     const answers = {
         "pulls?state=open&base=main&head={owner}:claude%2Fsecurity-check": () => gitHub.pullRequests,
+        "pulls/7": () => ({ mergeable: gitHub.mergeable }),
         "git/ref/heads/main": () => ({ object: { sha: gitHub.mainCommit } }),
         [`compare/${MAIN_COMMIT}...${TESTED_COMMIT}`]: () => gitHub.comparison,
         [`commits/${MERGE_COMMIT}`]: () => ({
@@ -229,10 +231,35 @@ describe("mergeTestedUpdate", () => {
             { comparison: { status: "diverged", files: [testedLockFile] } },
             "diverged",
         ],
+        ["GitHub finds a conflict", { mergeable: false }, "can't be merged"],
+        ["GitHub never says whether it can merge", { mergeable: null }, "didn't say"],
     ])("refuses when %s", async (_problem, gitHubChanges, reason) => {
         Object.assign(gitHub, gitHubChanges);
 
         await expect(mergeTestedUpdate(workFolder)).rejects.toThrow(reason);
+        expect(gitHub.mergeRequests).toEqual([]);
+    });
+
+    it("waits until GitHub has worked out whether it can merge", async () => {
+        gitHub.mergeable = null;
+        wait.mockImplementation(async () => {
+            expect(gitHub.mergeRequests).toEqual([]);
+            gitHub.mergeable = true;
+        });
+
+        await mergeTestedUpdate(workFolder);
+
+        expect(gitHub.mergeRequests).toHaveLength(1);
+    });
+
+    it("refuses when main moves while GitHub works out whether it can merge", async () => {
+        gitHub.mergeable = null;
+        wait.mockImplementation(async () => {
+            gitHub.mergeable = true;
+            gitHub.mainCommit = "newer-main";
+        });
+
+        await expect(mergeTestedUpdate(workFolder)).rejects.toThrow("main is now at newer-main");
         expect(gitHub.mergeRequests).toEqual([]);
     });
 

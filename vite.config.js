@@ -24,7 +24,7 @@ export default defineConfig({
         }),
         !isTestRun && reactRouter(),
     ],
-    test: { environment: "jsdom", restoreMocks: true },
+    test: { environment: "jsdom", restoreMocks: true, allowOnly: false },
 });
 
 function getImageDirectives({ searchParams }) {

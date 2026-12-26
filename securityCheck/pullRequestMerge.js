@@ -7,6 +7,8 @@ import { readTestRecord } from "./testRecord.js";
 const GITHUB_TIMEOUT_MS = 60_000;
 const MAX_GITHUB_ANSWER_BYTES = 100_000_000;
 const WORKFLOW_FILE = "deploy.yml";
+const MERGEABLE_POLL_INTERVAL_MS = 5_000;
+const MERGEABLE_TIMEOUT_MS = 300_000;
 const DEPLOY_POLL_INTERVAL_MS = 15_000;
 const DEPLOY_TIMEOUT_MS = 1_800_000;
 
@@ -15,7 +17,8 @@ export async function mergeTestedUpdate(workFolder, ownerApprovalCode) {
     checkTestsPassed(testRecord);
     checkMayPublish(workFolder, testRecord, ownerApprovalCode);
     const commit = runGit(["rev-parse", "HEAD"]);
-    const pullRequest = getMergeablePullRequest(commit, testRecord);
+    await waitUntilGitHubCanMerge(getTestedPullRequest(commit, testRecord));
+    const pullRequest = getTestedPullRequest(commit, testRecord);
     const mergeCommit = merge(pullRequest, commit);
     console.log(`Merged ${pullRequest.html_url} as ${mergeCommit}. Waiting for the deploy.`);
     warnIfMainMoved(mergeCommit, testRecord);
@@ -56,7 +59,7 @@ function joinFileNames(differences) {
     return differences.map(({ file }) => file).join(", ");
 }
 
-function getMergeablePullRequest(commit, testRecord) {
+function getTestedPullRequest(commit, testRecord) {
     const pullRequest = getPullRequestOfThisBranch(commit);
     checkMainHasNotMoved(testRecord);
     checkHoldsTestedUpdate(pullRequest, commit, testRecord);
@@ -95,6 +98,24 @@ function checkHoldsTestedUpdate({ html_url }, commit, { mainCommit, hashesByChan
             `Not merged: ${html_url} isn't the tested update. It's "${status}" compared with the tested main, and changes ${Object.keys(hashesInPullRequest).join(", ")}.`,
         );
     }
+}
+
+async function waitUntilGitHubCanMerge({ number, html_url }) {
+    const deadline = Date.now() + MERGEABLE_TIMEOUT_MS;
+    while (Date.now() < deadline) {
+        // GitHub works this out after a push, answers null until it has, and can refuse to merge before then.
+        const { mergeable } = callGitHub([`repos/{owner}/{repo}/pulls/${number}`]);
+        if (mergeable === false) {
+            throw new Error(`Not merged: GitHub says ${html_url} can't be merged, such as because of a conflict.`);
+        }
+        if (mergeable) {
+            return;
+        }
+        await wait(MERGEABLE_POLL_INTERVAL_MS);
+    }
+    throw new Error(
+        `Not merged: GitHub didn't say whether ${html_url} can be merged in ${MERGEABLE_TIMEOUT_MS / 60_000} minutes.`,
+    );
 }
 
 function merge({ number, html_url }, commit) {

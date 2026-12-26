@@ -4,8 +4,8 @@ Put the site online at `https://kenneth-siu.github.io/keyboards-and-dice/`, and 
 
 ## Acceptance criteria
 
-- **After merging:** a push to `main` runs every check in "Checks" in the root `CLAUDE.md`, then builds the site and publishes it. If a check fails, nothing is published and the old version stays up.
-- A pull request into `main` runs the same checks and builds the site, but publishes nothing. The result shows on the pull request, and these runs don't hold up a deploy.
+- **After merging:** a push to `main` builds the site and publishes it. If the build fails, nothing is published and the old version stays up.
+- GitHub runs no checks, and nothing on a pull request. It did when this step was built, but [the owner later chose this](../changelog/2026-12-26-no-checks-on-github.md).
 - One deploy runs at a time. A newer push waits for it, rather than stopping it partway through.
 - **After merging:** the workflow can also be started by hand.
 - The workflow has only the permissions that publishing to Pages needs, and uses no stored keys.

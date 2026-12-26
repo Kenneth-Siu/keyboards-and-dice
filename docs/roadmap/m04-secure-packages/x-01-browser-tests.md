@@ -1,6 +1,6 @@
 # Test the site in a real browser
 
-Tests open the built site in a real browser and use it as a visitor would, so a change that breaks a page is caught before it's published.
+Tests open the built site in a real browser and use it as a visitor would, so they catch a change that breaks a page.
 
 ## Acceptance criteria
 
@@ -22,5 +22,5 @@ Tests open the built site in a real browser and use it as a visitor would, so a 
 ## Additional information
 
 - The tests in `src/` use jsdom, which imitates a browser. It doesn't lay out pages, load pictures or run the built scripts, so these tests cover what it can't.
-- Playwright and Chromium already come with Claude's cloud sessions. GitHub's machines have to download Playwright's own Chromium. Each Playwright version looks for one exact browser, so in a cloud session the tests have to be told to use the one that's there.
+- Playwright and Chromium already come with Claude's cloud sessions. Other computers have to download Playwright's own Chromium. Each Playwright version looks for one exact browser, so in a cloud session the tests have to be told to use the one that's there.
 - **What was tried on 26 December 2026:** a rough script opened the built site at 390 px and 1280 px wide, on every page but the three print pages. There were no errors, except the 404 the browser reports for the Page Not Found page. The print pages haven't been tried.
