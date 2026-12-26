@@ -36,7 +36,7 @@ The two causes are easy to tell apart. In a copy, I removed the site's main scri
 
 **Found while deciding:**
 - The wait, and its use in every test — `browserTests/siteTest.js:38-42`, `:59-64`
-- Step 03 — a check that fails is run on `main` too, to see whether the update is to blame. The session never changes a test to make an update pass — `docs/roadmap/m04-secure-packages/03-security-check.md:25`
+- Step 03 — a check that fails is run on `main` too, to see whether the update is to blame. The session never changes a test to make an update pass — `docs/roadmap/m04-secure-packages/x-03-security-check.md:25`
 - React's published code — the older name in 16.14.0, the current one in 17.0.2, 18.3.1 and 19.3.1 — https://registry.npmjs.org/react-dom/-/react-dom-16.14.0.tgz, https://registry.npmjs.org/react-dom/-/react-dom-17.0.2.tgz, `node_modules/react-dom/cjs/react-dom-client.production.js:1011`
 - Playwright docs — a click before React has started does nothing, and the suggested fix is in the site — https://playwright.dev/docs/navigations
 - `code-clarity` skill, "Error and log messages" and "No tool already stops the bug" — `.claude/skills/code-clarity/SKILL.md:97`

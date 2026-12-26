@@ -8,7 +8,7 @@ A scheduled task starts a Claude cloud session each week, which runs [the securi
 - When something needs the owner, the report says so in its first line, and the owner gets one notification. Otherwise there's no notification.
 - `.claude/workflow.md` says how the weekly check works, how to start it by hand, and how to pause it.
 - **By hand**, before the schedule is turned on: the owner says when to start it.
-- **After merging:** the owner reads the first scheduled run's report. It says whether each part worked: testing, merging, the deploy and the notification. It says "not tried" for a part that wasn't needed.
+- **After merging:** the owner reads the first scheduled run's report. It says whether each part worked: testing, opening and replacing a pull request, merging, the deploy and the notification. It says "not tried" for a part that wasn't needed.
 
 ## Additional information
 

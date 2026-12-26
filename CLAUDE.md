@@ -53,7 +53,7 @@ npm run test:browser
 ```
 
 - `npm run test:browser` builds the site, then opens it in Chromium and uses it as a visitor would. Outside a cloud session, run `npx playwright install chromium` before the first run and after each Playwright update.
-- `.github/workflows/check-and-deploy.yml` runs the same checks on every pull request and before every deploy. It builds the site once and runs the browser tests on those files, because they're the ones it publishes. When you change the commands here, change them there too.
+- `.github/workflows/check-and-deploy.yml` runs the same checks on every pull request and before every deploy. It builds the site once and runs the browser tests on those files, because they're the ones it publishes. When you change the commands here, change them there and in `securityCheck/siteChecks.js` too.
 - `npm run format` fixes what the format check finds.
 - `npm run dev` shows the site while you work on it. To look at the built site, run `npx serve build/client`. It shows `404.html` for an address that doesn't exist, as GitHub Pages does.
 - `npm run check-links` builds the site, then checks every address it and the Cockatrice file point to on other sites. Run it by hand after changing one of those addresses. It isn't one of the checks above, so another site being down never stops a release.
