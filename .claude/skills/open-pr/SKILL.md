@@ -75,7 +75,7 @@ Skip this in `skip-review` mode: the final push comes straight after.
 
 The review takes a while, so push now and open the PR, so the user can read the diff while it runs.
 
-1. If the branch added or changed any browser tests, run them as "Checks" in the root `CLAUDE.md` says, and fix and commit until they pass. If you can't get one to pass, end the run there and tell the user why.
+1. If the branch added or changed any browser tests, run them as "Checks" in the root `CLAUDE.md` says, and fix and commit until they pass. If that made any commits, run step 2 again before you push. If you can't get one to pass, go to "If a browser test keeps failing" below.
 2. Push the branch with `git push -u origin <branch>`.
 3. Find the branch's open PR with `gh api "repos/{owner}/{repo}/pulls?head={owner}:<branch>&state=open"`. If it has one and it's a draft, mark it ready for review with `gh api -X POST repos/{owner}/{repo}/pulls/<number>/ccr/ready_for_review`. Leave it as it is otherwise, and go to 5.
 4. Otherwise, open the PR. Write a body of a one-line summary, then "Claude is still reviewing this, and will replace this description when it's done." Save it in a temporary file outside the repo, such as `"$(mktemp -d)/body.md"`, and run `gh api repos/{owner}/{repo}/pulls -f title='<title>' -f head='<branch>' -f base=main -F body=@<file>`. The title follows the root `CLAUDE.md`'s "Git" section.
@@ -100,7 +100,7 @@ Skip this in `skip-review` mode, unless this run has changed code since the call
 
 Run the checks "Checks" in the root `CLAUDE.md` gives, from the repo root, and the browser tests it says to run. Run them even if the review changed nothing: it only checks its own fixes.
 
-Fix each failure, and run the checks again until they all pass: a fix for one can break another. Commit the fixes, and anything else the checks changed. If a check can't run at all, say so in the description and the report, and never call it passed. If a browser test the branch added or changed still fails, end the run there without steps 6 to 8, and tell the user why. The PR's description then still says that Claude isn't done.
+Fix each failure, and run the checks again until they all pass: a fix for one can break another. Commit the fixes, and anything else the checks changed. If a check can't run at all, say so in the description and the report, and never call it passed. If you can't get a browser test the branch added or changed to pass, go to "If a browser test keeps failing" below, instead of steps 6 to 8.
 
 ## 6. Write the description
 
@@ -146,3 +146,12 @@ When the user replies about the review's calls and findings:
 2. Run step 5's checks on what changed, commit, and push again as step 7 says.
 3. Update the description's "Left for you" so it lists only the calls still open.
 4. Say in one line which calls and disputed findings are still open, by number and title, or that none are.
+
+## If a browser test keeps failing
+
+Steps 3 and 5 lead here when a browser test that the branch added or changed can't be made to pass. Save the work, and make sure it can't be taken for finished:
+
+1. Commit the work so far. Run step 2 on it, then push the branch, so the work isn't lost with the session's machine. If step 2 finds something you can't take out, don't push.
+2. If the branch has an open PR, turn it into a draft with `gh api -X POST repos/{owner}/{repo}/pulls/<number>/ccr/convert_to_draft`. Put "Not finished: the browser test '<name>' still fails. Claude stopped here." at the top of its description, in place of any line that says Claude is still reviewing. If either fails, tell the user the PR still looks finished. If there's no PR, don't open one.
+3. Put back step 1's stash, as step 8 says.
+4. End the run by telling the user which test fails, what it says, what you tried and whether the work was pushed. If step 4 ran, give the review's report last. In `skip-review` mode, go back to the calling skill instead, and let it report.

@@ -265,7 +265,7 @@ Once the other fixes are in, and the first batch's accepted calls are fixed, gro
 
 ### Check the fixes
 
-When every fix is in, run the checks "Checks" in the root `CLAUDE.md` gives, from the repo root. If one can't run, say so, and never call it passed. If no test covers the code you changed, report "no related tests", not a pass.
+When every fix is in, run the checks "Checks" in the root `CLAUDE.md` gives, from the repo root. Also run any browser test a fix added or changed, as "Checks" says how. If one can't run, say so, and never call it passed. If no test covers the code you changed, report "no related tests", not a pass.
 
 If a check fails because of a fix, fix it, or undo that fix and mark it "Not fixed". List in the report only the results out of the ordinary, as the template's "Checks after fixing" says.
 

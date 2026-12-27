@@ -6,7 +6,8 @@ if (!workFolder) {
     throw new Error("Usage: node securityCheck/testMain.js <new work folder>");
 }
 
-console.log(`Testing main at ${copyNewestMain(workFolder)}`);
+const mainCommit = copyNewestMain(workFolder);
+console.log(`Testing main at ${mainCommit}`);
 if (!runBrowserTestsOnMain(workFolder)) {
     process.exitCode = 1;
 }

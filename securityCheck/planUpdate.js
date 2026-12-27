@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { cpSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { findChangedPackages, findRefusals, listPackages } from "./lockFile.js";
@@ -30,6 +30,8 @@ const publishDatesByPackage = new Map();
 
 const mainCommit = copyNewestMain(workFolder);
 saveMainCommit(workFolder, mainCommit);
+rmSync(updateFolder, { recursive: true, force: true });
+cpSync(mainFolder, updateFolder, { recursive: true });
 const minAgeDays = readMinAgeDays(mainFolder);
 const mainState = readState(mainFolder);
 const reasonsByPackage = await updatePackagesAndCollectReasons();

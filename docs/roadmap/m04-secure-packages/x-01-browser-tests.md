@@ -16,7 +16,7 @@ Tests open the built site in a real browser and use it as a visitor would, so th
 - The menus, filters and archetypes are also used with the keyboard alone.
 - A test fails if a page doesn't show its own title and content, if the browser's console reports an error, or if one of the site's own pictures doesn't load. The 404 for the Page Not Found page is expected.
 - The tests need no other website. Pictures from other addresses get a stand-in, because `npm run check-links` already checks those addresses.
-- The full set runs when the owner asks, and every week in [the security check](06-weekly-schedule.md). Claude also runs the tests a change adds or changes, before it's pushed or its pull request is ready. GitHub doesn't run them. The owner chose this after the step was built.
+- The full set runs when the owner asks, and in every run of the security check, as [the weekly schedule](06-weekly-schedule.md) says. Claude also runs the tests a change adds or changes, before it's pushed or its pull request is ready. GitHub doesn't run them. The owner chose this after the step was built.
 - The root `CLAUDE.md` lists the command under "Checks", and the `test-writing` skill says when to add or change a browser test.
 
 ## Additional information

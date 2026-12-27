@@ -6,7 +6,7 @@ A skill for a Claude cloud session finds the packages with known security faults
 
 ### Making the update
 
-- The skill starts from the newest `main`, uses `npm audit` to find the faults, and makes one update with every fix it can apply. With nothing to fix or unpin, it ends in a few minutes.
+- The skill starts from the newest `main`, uses `npm audit` to find the faults, and makes one update with every fix it can apply. With nothing to fix or unpin, it makes no update, and only runs the browser tests that [the weekly schedule](06-weekly-schedule.md) asks for.
 - It tries an ordinary update first, which changes only the lock file. It pins a package, as in [step 02](x-02-fix-faulty-packages.md), only when an ordinary update can't fix it.
 - It takes out a pin once `npm audit` reports no fault without it, and tests that the same way.
 - It uses only versions published at least 7 days ago. It leaves a newer one, or one whose age it can't read, for a later week.

@@ -1,9 +1,7 @@
 import { MAIN, UPDATE, makeSealedCopy, runSealed } from "./siteCopy.js";
 
-const BROWSER_TESTS = "npm run test:browser";
-export const CHECKS = ["npm run format:check", "npm run lint", "npm test", BROWSER_TESTS];
-
-const LAST_LINES_COUNT = 60;
+const BROWSER_TEST_COMMAND = "npm run test:browser";
+export const CHECKS = ["npm run format:check", "npm run lint", "npm test", BROWSER_TEST_COMMAND];
 
 export function runChecksAndListFailures(workFolder) {
     const updateCopy = makeSealedCopy(workFolder, UPDATE);
@@ -16,14 +14,21 @@ export function runChecksAndListFailures(workFolder) {
 }
 
 export function runBrowserTestsOnMain(workFolder) {
-    return runCheck(makeSealedCopy(workFolder, MAIN), MAIN, BROWSER_TESTS);
+    return runCheck(makeSealedCopy(workFolder, MAIN), MAIN, BROWSER_TEST_COMMAND);
 }
 
 function runCheck(copyFolder, copyName, check) {
     const { status, output } = runSealed(copyFolder, check.split(" "));
-    console.log(`${check} on ${copyName}: ${status === 0 ? "passed" : "failed"}`);
+    console.log(`${check} on ${copyName}: ${describeResult(status)}`);
     if (status !== 0) {
-        console.log(output.split("\n").slice(-LAST_LINES_COUNT).join("\n"));
+        console.log(output);
     }
     return status === 0;
+}
+
+function describeResult(status) {
+    if (status === null) {
+        return "stopped before it finished, such as for taking too long";
+    }
+    return status === 0 ? "passed" : "failed";
 }

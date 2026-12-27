@@ -156,15 +156,15 @@ Never change anything to get past a refusal, and never merge a second time to fi
 
 ### Run the browser tests on main
 
-The full browser tests must run every week, so that a broken page is found even when there's nothing to update. Skip this if step 4 printed `npm run test:browser on update: passed`, or a result for `npm run test:browser on main`, at any point in this run. Otherwise, whatever the reason, run:
+The full browser tests must run every week, so that a broken page is found even when there's nothing to update. Skip this if step 4 printed `npm run test:browser on update: passed`, or `passed` or `failed` for `npm run test:browser on main`, at any point in this run. Otherwise, whatever the reason, run:
 
 ```bash
 node securityCheck/testMain.js "$(mktemp -d)"
 ```
 
-It copies the newest `main` and runs the full browser tests on it in a closed-off copy, as step 4 does. Run it in the background, with the longest time limit allowed. If it stops before it says whether they passed, report that as the check's own problem.
+It copies the newest `main` and runs the full browser tests on it in a closed-off copy, as step 4 does. Run it in the background, with the longest time limit allowed. If it says they failed, read the output before you call it a broken page. Only a failure that names a browser test is one. If it stops before it gives a result, or the site didn't build, the browser didn't start or the tests took too long, report that as the check's own problem.
 
-A failure on `main`, here or in step 4, is for the owner. Don't fix it, and don't change a test.
+A browser test that fails on `main`, here or in step 4, is for the owner. Don't fix it, and don't change a test.
 
 ### Write the report
 

@@ -79,6 +79,13 @@ describe("runChecksAndListFailures", () => {
 });
 
 describe("runBrowserTestsOnMain", () => {
+    it("says that tests which took too long were stopped, not that they failed", () => {
+        answerSealedCommands((command) => (command === "npm run test:browser" ? null : 0));
+
+        expect(runBrowserTestsOnMain(workFolder)).toBe(false);
+        expect(console.log).toHaveBeenCalledWith(expect.stringMatching(/on main: stopped/));
+    });
+
     it.each([
         ["passes when only the update would fail", UPDATE, true],
         ["fails when main does", MAIN, false],
