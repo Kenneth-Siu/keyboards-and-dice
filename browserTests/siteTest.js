@@ -3,6 +3,7 @@ import { startGitHubPagesServer } from "./siteServer.js";
 
 export const PUBLISHED_FOLDER = process.env.PUBLISHED_FOLDER ?? "build/client";
 const SCRIPTS_TIMEOUT_MS = 20_000;
+const OUTSIDE_PAGE_STAND_IN = "<!doctype html><title>Another website</title>";
 const OUTSIDE_PICTURE_STAND_IN = '<svg xmlns="http://www.w3.org/2000/svg" width="750" height="1050"></svg>';
 
 export const MISSING_ADDRESS = "/stc/nope";
@@ -20,19 +21,19 @@ export const test = playwrightTest.extend({
         { scope: "worker" },
     ],
     baseURL: ({ siteOrigin }, runTest) => runTest(siteOrigin),
-    page: async ({ page, siteOrigin }, runTest) => {
+    context: async ({ context, siteOrigin }, runTest) => {
         const expectedError = `Failed to load resource: the server responded with a status of 404 (Not Found) (${siteOrigin}${MISSING_ADDRESS})`;
         const errors = [];
-        page.on("pageerror", (error) => errors.push(String(error)));
-        page.on("console", (message) => {
+        context.on("weberror", (webError) => errors.push(String(webError.error())));
+        context.on("console", (message) => {
             const error = `${message.text()} (${message.location().url})`;
             if (message.type() === "error" && error !== expectedError) {
                 errors.push(error);
             }
         });
-        await page.route((url) => url.origin !== siteOrigin, answerWithoutOtherSites);
+        await context.route((url) => url.origin !== siteOrigin, answerWithoutOtherSites);
 
-        await runTest(page);
+        await runTest(context);
 
         expect(errors, "errors the browser reported").toEqual([]);
     },
@@ -53,13 +54,25 @@ export async function expectPicturesToLoadWhileScrolling(page) {
 }
 
 export async function showOnlyBlueRareCards(page, press) {
-    const cards = page.locator("img.card-image");
+    const cards = findShownCards(page);
+    const { blueFilter, rareFilter } = findBlueAndRareFilters(page);
     const totalCardCount = await cards.count();
-    await press(page.getByRole("button", { name: "Blue cards", exact: true }));
+    await press(blueFilter);
     await expect.poll(() => cards.count()).toBeLessThan(totalCardCount);
     const blueCardCount = await cards.count();
-    await press(page.getByRole("button", { name: "Rare cards", exact: true }));
+    await press(rareFilter);
     await expect.poll(() => cards.count()).toBeLessThan(blueCardCount);
+}
+
+export function findShownCards(page) {
+    return page.locator("img.card-image");
+}
+
+export function findBlueAndRareFilters(page) {
+    return {
+        blueFilter: page.getByRole("button", { name: "Blue cards", exact: true }),
+        rareFilter: page.getByRole("button", { name: "Rare cards", exact: true }),
+    };
 }
 
 export function findBlinkArchetype(page) {
@@ -75,10 +88,14 @@ export async function expectSuppliesForTwoPlayers(page) {
 }
 
 function answerWithoutOtherSites(route) {
-    if (route.request().resourceType() !== "image") {
-        return route.abort();
+    switch (route.request().resourceType()) {
+        case "image":
+            return route.fulfill({ contentType: "image/svg+xml", body: OUTSIDE_PICTURE_STAND_IN });
+        case "document":
+            return route.fulfill({ contentType: "text/html", body: OUTSIDE_PAGE_STAND_IN });
+        default:
+            return route.abort();
     }
-    return route.fulfill({ contentType: "image/svg+xml", body: OUTSIDE_PICTURE_STAND_IN });
 }
 
 // Without this wait, a click on a button can come before the button does anything.
