@@ -55,16 +55,24 @@ export async function expectPicturesToLoadWhileScrolling(page) {
 
 export async function showOnlyBlueRareCards(page, press) {
     const cards = findShownCards(page);
+    const { blueFilter, rareFilter } = findBlueAndRareFilters(page);
     const totalCardCount = await cards.count();
-    await press(page.getByRole("button", { name: "Blue cards", exact: true }));
+    await press(blueFilter);
     await expect.poll(() => cards.count()).toBeLessThan(totalCardCount);
     const blueCardCount = await cards.count();
-    await press(page.getByRole("button", { name: "Rare cards", exact: true }));
+    await press(rareFilter);
     await expect.poll(() => cards.count()).toBeLessThan(blueCardCount);
 }
 
 export function findShownCards(page) {
     return page.locator("img.card-image");
+}
+
+export function findBlueAndRareFilters(page) {
+    return {
+        blueFilter: page.getByRole("button", { name: "Blue cards", exact: true }),
+        rareFilter: page.getByRole("button", { name: "Rare cards", exact: true }),
+    };
 }
 
 export function findBlinkArchetype(page) {

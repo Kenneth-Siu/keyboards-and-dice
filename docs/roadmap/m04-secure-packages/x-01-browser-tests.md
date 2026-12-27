@@ -8,7 +8,7 @@ Tests open the built site in a real browser and use it as a visitor would, so th
 - The tests try each thing a visitor can do once, in the built site. Exact results, such as which cards a filter leaves, stay in the tests in `src/`:
   - open every page, the two with no links to them included, at phone and desktop widths;
   - move between pages with the menus and the browser's back button, and start each new page at the top;
-  - get from the home page to each project's cards, rules and downloads with the links on the pages;
+  - get from the home page to each project's cards and downloads, the rules FAQ and the About page, with the links on the pages;
   - scroll to the bottom of each page, with every one of the site's own pictures loaded by then;
   - filter the Space the Convergence cards by colour and rarity, see the pictures of the cards that are left, and turn the filters off again;
   - open and close an archetype's description;

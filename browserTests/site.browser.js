@@ -1,9 +1,11 @@
+import { readFile } from "node:fs/promises";
 import { EXPECTED_PAGES, NOT_FOUND_TITLE } from "../src/expectedPages.js";
 import {
     expect,
     expectPicturesToLoadWhileScrolling,
     expectSuppliesForTwoPlayers,
     findBlinkArchetype,
+    findBlueAndRareFilters,
     findShownCards,
     MISSING_ADDRESS,
     openPage,
@@ -57,21 +59,48 @@ const JOURNEYS_FROM_THE_HOME_PAGE = [
     [{ linkName: "About me", address: "/about" }],
 ];
 const PRINT_PAGE_LINKS = [
-    { address: "/stc/downloads", linkName: "Click here", printAddress: "/stc/print-and-play" },
+    { startAddress: "/stc/downloads", linkName: "Click here", printAddress: "/stc/print-and-play" },
     {
-        address: "/darkham/downloads",
+        startAddress: "/darkham/downloads",
         linkName: "the investigator cards",
         printAddress: "/darkham/print-and-play-player",
     },
-    { address: "/darkham/downloads", linkName: "campaign cards", printAddress: "/darkham/print-and-play-scenario" },
+    {
+        startAddress: "/darkham/downloads",
+        linkName: "campaign cards",
+        printAddress: "/darkham/print-and-play-scenario",
+    },
 ];
 const OUTSIDE_LINKS = [
-    { address: "/twoa/downloads", linkName: "from here", opens: /^https:\/\/steamcommunity\.com\/.*id=3444571431$/ },
-    { address: "/twoa/downloads", linkName: "part 1", opens: /\/campaign_guide_0\.pdf$/ },
-    { address: "/twoa/downloads", linkName: "with bleed for A4", opens: /\/print-and-play-a4-bleed$/ },
-    { address: "/darkham/downloads", linkName: "from here", opens: /^https:\/\/steamcommunity\.com\/.*id=2560750339$/ },
-    { address: "/darkham/downloads", linkName: "campaign guide", opens: /Campaign%20Guide\.pdf$/ },
-    { address: "/about", linkName: "ᐳ LinkedIn", opens: /^https:\/\/www\.linkedin\.com\// },
+    {
+        startAddress: "/twoa/downloads",
+        linkName: "from here",
+        openedAddressPattern: /^https:\/\/steamcommunity\.com\/.*id=3444571431$/,
+    },
+    { startAddress: "/twoa/downloads", linkName: "part 1", openedAddressPattern: /\/campaign_guide_0\.pdf$/ },
+    {
+        startAddress: "/twoa/downloads",
+        linkName: "with bleed for A4",
+        openedAddressPattern: /\/print-and-play-a4-bleed$/,
+    },
+    { startAddress: "/twoa/downloads", linkName: "with bleed", openedAddressPattern: /\/minis-bleed\.pdf$/ },
+    {
+        startAddress: "/darkham/downloads",
+        linkName: "from here",
+        openedAddressPattern: /^https:\/\/steamcommunity\.com\/.*id=2560750339$/,
+    },
+    { startAddress: "/darkham/downloads", linkName: "campaign guide", openedAddressPattern: /Campaign%20Guide\.pdf$/ },
+    {
+        startAddress: "/darkham/downloads",
+        linkName: "investigator cards",
+        openedAddressPattern: /\/DarkhamHorrorPlayerCards\.pdf$/,
+    },
+    {
+        startAddress: "/darkham/downloads",
+        linkName: "campaign cards",
+        openedAddressPattern: /\/DarkhamHorrorCampaignCards\.pdf$/,
+    },
+    { startAddress: "/about", linkName: /LinkedIn/, openedAddressPattern: /^https:\/\/www\.linkedin\.com\// },
 ];
 const MAX_TAB_PRESSES = 60;
 const WAYS_TO_PRESS = [
@@ -112,6 +141,7 @@ for (const { way, press } of WAYS_TO_PRESS) {
             await openPage(page, address);
 
             const cards = findShownCards(page);
+            const { blueFilter, rareFilter } = findBlueAndRareFilters(page);
             const totalCardCount = await cards.count();
 
             await showOnlyBlueRareCards(page, press);
@@ -119,9 +149,8 @@ for (const { way, press } of WAYS_TO_PRESS) {
             await expect(cards).not.toHaveCount(0);
             await expectPicturesToLoadWhileScrolling(page);
 
-            for (const filterName of ["Blue cards", "Rare cards"]) {
-                await press(page.getByRole("button", { name: filterName, exact: true }));
-            }
+            await press(blueFilter);
+            await press(rareFilter);
             await expect(cards).toHaveCount(totalCardCount);
         });
     }
@@ -150,38 +179,41 @@ for (const steps of JOURNEYS_FROM_THE_HOME_PAGE) {
     });
 }
 
-for (const { address, linkName, printAddress } of PRINT_PAGE_LINKS) {
-    test(`opens ${printAddress} in a new tab from ${address}, with every card loaded`, async ({ page }) => {
-        await openPage(page, address);
+for (const { startAddress, linkName, printAddress } of PRINT_PAGE_LINKS) {
+    test(`opens ${printAddress} in a new tab from ${startAddress}`, async ({ page }) => {
+        await openPage(page, startAddress);
 
         const linkOnThisSite = page.getByRole("link", { name: linkName, exact: true }).and(page.locator('[href^="/"]'));
 
-        const printPage = await openInNewTab(page, linkOnThisSite);
+        const printPage = await clickAndWaitForNewTab(page, linkOnThisSite);
 
         await expectPage(printPage, printAddress);
-        await expectPicturesToLoadWhileScrolling(printPage);
     });
 }
 
-for (const { address, linkName, opens } of OUTSIDE_LINKS) {
-    test(`opens another website in a new tab from "${linkName}" at ${address}`, async ({ page }) => {
-        await openPage(page, address);
+for (const { startAddress, linkName, openedAddressPattern } of OUTSIDE_LINKS) {
+    test(`opens another website in a new tab from "${linkName}" at ${startAddress}`, async ({ page }) => {
+        await openPage(page, startAddress);
 
-        const otherSite = await openInNewTab(page, page.getByRole("link", { name: linkName, exact: true }));
+        const linkToAnotherSite = page
+            .getByRole("link", { name: linkName, exact: true })
+            .and(page.locator('[href^="https://"]'));
 
-        await expect(otherSite).toHaveURL(opens);
+        const otherSitePage = await clickAndWaitForNewTab(page, linkToAnotherSite);
+
+        await expect(otherSitePage).toHaveURL(openedAddressPattern);
     });
 }
 
-test("gets the file of cards for Cockatrice from the downloads page", async ({ page }) => {
+test("saves the file of cards for Cockatrice from the downloads page", async ({ page }) => {
     await openPage(page, "/stc/downloads");
-    const fileArrives = page.waitForResponse((response) => response.url().endsWith(".xml"));
+    const downloadPromise = page.waitForEvent("download");
 
-    await page.getByRole("link", { name: "this link" }).click();
+    await page.getByRole("link", { name: "this link" }).click({ modifiers: ["Alt"] });
 
-    const file = await fileArrives;
-    expect(file.status()).toBe(200);
-    expect(await file.text()).toContain("<name>Karn the Penitent</name>");
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toBe("spaceTheConvergence.xml");
+    expect(await readFile(await download.path(), "utf8")).toContain("<name>Karn the Penitent</name>");
 });
 
 test("starts a new page at the top when a visitor follows a link from further down", async ({ page }) => {
@@ -236,10 +268,10 @@ async function pressWithKeyboard(control) {
     throw new Error(`Pressed Tab ${MAX_TAB_PRESSES} times without reaching ${control}`);
 }
 
-async function openInNewTab(page, link) {
-    const newTabOpens = page.context().waitForEvent("page");
+async function clickAndWaitForNewTab(page, link) {
+    const newTabPromise = page.context().waitForEvent("page");
     await link.click();
-    return newTabOpens;
+    return newTabPromise;
 }
 
 function readScrollPositionPx(page) {
