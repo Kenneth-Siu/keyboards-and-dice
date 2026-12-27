@@ -4,6 +4,7 @@ import {
     expectPicturesToLoadWhileScrolling,
     expectSuppliesForTwoPlayers,
     findBlinkArchetype,
+    findShownCards,
     MISSING_ADDRESS,
     openPage,
     showOnlyBlueRareCards,
@@ -23,6 +24,54 @@ const MENU_LINKS = [
     { menuName: "Darkham Horror", linkName: "Player Cards", address: "/darkham/player-cards" },
     { menuName: "Main", linkName: "About", address: "/about" },
     { menuName: "Main", linkName: "Keyboards & Dice", address: "/" },
+];
+const JOURNEYS_FROM_THE_HOME_PAGE = [
+    [
+        { linkName: "Space the Convergence", address: "/stc" },
+        { linkName: "View the cards", address: "/stc/card-image-gallery" },
+    ],
+    [
+        { linkName: "Space the Convergence", address: "/stc" },
+        { linkName: "Find out more", address: "/stc/faq" },
+    ],
+    [
+        { linkName: "Space the Convergence", address: "/stc" },
+        { linkName: "Go to downloads", address: "/stc/downloads" },
+    ],
+    [
+        { linkName: "The Worlds of Android", address: "/twoa" },
+        { linkName: "View the investigators", address: "/twoa/investigators" },
+    ],
+    [
+        { linkName: "The Worlds of Android", address: "/twoa" },
+        { linkName: "Go to download", address: "/twoa/downloads" },
+    ],
+    [
+        { linkName: "Darkham Horror", address: "/darkham" },
+        { linkName: "View the player cards", address: "/darkham/player-cards" },
+    ],
+    [
+        { linkName: "Darkham Horror", address: "/darkham" },
+        { linkName: "Go to download", address: "/darkham/downloads" },
+    ],
+    [{ linkName: "About me", address: "/about" }],
+];
+const PRINT_PAGE_LINKS = [
+    { address: "/stc/downloads", linkName: "Click here", printAddress: "/stc/print-and-play" },
+    {
+        address: "/darkham/downloads",
+        linkName: "the investigator cards",
+        printAddress: "/darkham/print-and-play-player",
+    },
+    { address: "/darkham/downloads", linkName: "campaign cards", printAddress: "/darkham/print-and-play-scenario" },
+];
+const OUTSIDE_LINKS = [
+    { address: "/twoa/downloads", linkName: "from here", opens: /^https:\/\/steamcommunity\.com\/.*id=3444571431$/ },
+    { address: "/twoa/downloads", linkName: "part 1", opens: /\/campaign_guide_0\.pdf$/ },
+    { address: "/twoa/downloads", linkName: "with bleed for A4", opens: /\/print-and-play-a4-bleed$/ },
+    { address: "/darkham/downloads", linkName: "from here", opens: /^https:\/\/steamcommunity\.com\/.*id=2560750339$/ },
+    { address: "/darkham/downloads", linkName: "campaign guide", opens: /Campaign%20Guide\.pdf$/ },
+    { address: "/about", linkName: "ᐳ LinkedIn", opens: /^https:\/\/www\.linkedin\.com\// },
 ];
 const MAX_TAB_PRESSES = 60;
 const WAYS_TO_PRESS = [
@@ -57,13 +106,23 @@ for (const { way, press } of WAYS_TO_PRESS) {
     });
 
     for (const address of ["/stc/card-image-gallery", "/stc/rankings"]) {
-        test(`filters the cards at ${address} with ${way}, and loads the pictures that are left`, async ({ page }) => {
+        test(`filters the cards at ${address} with ${way}, loads the pictures that are left, and shows every card again`, async ({
+            page,
+        }) => {
             await openPage(page, address);
+
+            const cards = findShownCards(page);
+            const totalCardCount = await cards.count();
 
             await showOnlyBlueRareCards(page, press);
 
-            await expect(page.locator("img.card-image")).not.toHaveCount(0);
+            await expect(cards).not.toHaveCount(0);
             await expectPicturesToLoadWhileScrolling(page);
+
+            for (const filterName of ["Blue cards", "Rare cards"]) {
+                await press(page.getByRole("button", { name: filterName, exact: true }));
+            }
+            await expect(cards).toHaveCount(totalCardCount);
         });
     }
 
@@ -79,6 +138,51 @@ for (const { way, press } of WAYS_TO_PRESS) {
         await expect(description).toBeHidden();
     });
 }
+
+for (const steps of JOURNEYS_FROM_THE_HOME_PAGE) {
+    test(`gets from the home page to ${steps.at(-1).address} with the links on the pages`, async ({ page }) => {
+        await openPage(page, "/");
+
+        for (const { linkName, address } of steps) {
+            await page.getByRole("main").getByRole("link", { name: linkName }).click();
+            await expectPage(page, address);
+        }
+    });
+}
+
+for (const { address, linkName, printAddress } of PRINT_PAGE_LINKS) {
+    test(`opens ${printAddress} in a new tab from ${address}, with every card loaded`, async ({ page }) => {
+        await openPage(page, address);
+
+        const linkOnThisSite = page.getByRole("link", { name: linkName, exact: true }).and(page.locator('[href^="/"]'));
+
+        const printPage = await openInNewTab(page, linkOnThisSite);
+
+        await expectPage(printPage, printAddress);
+        await expectPicturesToLoadWhileScrolling(printPage);
+    });
+}
+
+for (const { address, linkName, opens } of OUTSIDE_LINKS) {
+    test(`opens another website in a new tab from "${linkName}" at ${address}`, async ({ page }) => {
+        await openPage(page, address);
+
+        const otherSite = await openInNewTab(page, page.getByRole("link", { name: linkName, exact: true }));
+
+        await expect(otherSite).toHaveURL(opens);
+    });
+}
+
+test("gets the file of cards for Cockatrice from the downloads page", async ({ page }) => {
+    await openPage(page, "/stc/downloads");
+    const fileArrives = page.waitForResponse((response) => response.url().endsWith(".xml"));
+
+    await page.getByRole("link", { name: "this link" }).click();
+
+    const file = await fileArrives;
+    expect(file.status()).toBe(200);
+    expect(await file.text()).toContain("<name>Karn the Penitent</name>");
+});
 
 test("starts a new page at the top when a visitor follows a link from further down", async ({ page }) => {
     await openPage(page, "/");
@@ -130,6 +234,12 @@ async function pressWithKeyboard(control) {
         await control.page().keyboard.press("Tab");
     }
     throw new Error(`Pressed Tab ${MAX_TAB_PRESSES} times without reaching ${control}`);
+}
+
+async function openInNewTab(page, link) {
+    const newTabOpens = page.context().waitForEvent("page");
+    await link.click();
+    return newTabOpens;
 }
 
 function readScrollPositionPx(page) {
