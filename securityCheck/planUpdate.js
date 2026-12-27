@@ -1,5 +1,4 @@
-import { execFileSync } from "node:child_process";
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { findChangedPackages, findRefusals, listPackages } from "./lockFile.js";
@@ -14,7 +13,7 @@ import {
     readPublishDatesByVersion,
 } from "./npm.js";
 import { choosePins, getPinnedPackageName, removePinsOf, replacePins } from "./pins.js";
-import { MAIN, PACKAGE_FILES, SITE, UPDATE } from "./siteCopy.js";
+import { MAIN, PACKAGE_FILES, UPDATE, copyNewestMain } from "./siteCopy.js";
 import { saveMainCommit } from "./testRecord.js";
 import { findProblems, summarizeChanges } from "./updateRules.js";
 
@@ -25,37 +24,18 @@ const {
 if (!workFolder) {
     throw new Error("Usage: node securityCheck/planUpdate.js <work folder> [--leave-out <package>]...");
 }
-const siteFolder = path.join(workFolder, SITE);
 const mainFolder = path.join(workFolder, MAIN);
 const updateFolder = path.join(workFolder, UPDATE);
 const publishDatesByPackage = new Map();
 
-const mainCommit = copyNewestMain();
+const mainCommit = copyNewestMain(workFolder);
+saveMainCommit(workFolder, mainCommit);
+rmSync(updateFolder, { recursive: true, force: true });
+cpSync(mainFolder, updateFolder, { recursive: true });
 const minAgeDays = readMinAgeDays(mainFolder);
 const mainState = readState(mainFolder);
 const reasonsByPackage = await updatePackagesAndCollectReasons();
 printPlan();
-
-function copyNewestMain() {
-    for (const folder of [SITE, MAIN, UPDATE]) {
-        rmSync(path.join(workFolder, folder), { recursive: true, force: true });
-    }
-    execFileSync("git", ["fetch", "--quiet", "origin", "main"]);
-    const commit = execFileSync("git", ["rev-parse", "FETCH_HEAD"], { encoding: "utf8" }).trim();
-    mkdirSync(siteFolder, { recursive: true });
-    const archiveFile = path.join(workFolder, "site.tar");
-    execFileSync("git", ["archive", "--output", archiveFile, commit]);
-    execFileSync("tar", ["-xf", archiveFile, "-C", siteFolder]);
-    rmSync(archiveFile);
-    for (const folder of [mainFolder, updateFolder]) {
-        mkdirSync(folder);
-        for (const file of PACKAGE_FILES) {
-            cpSync(path.join(siteFolder, file), path.join(folder, file));
-        }
-    }
-    saveMainCommit(workFolder, commit);
-    return commit;
-}
 
 function readState(folder) {
     return { packageJson: readJson(folder, "package.json"), faults: readAudit(folder).faults };

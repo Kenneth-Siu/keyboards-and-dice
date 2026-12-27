@@ -51,7 +51,10 @@ npm run lint
 npm test
 ```
 
-- **Run `npm run test:browser` only when the user asks for it.** It builds the site, then opens it in Chromium and uses it as a visitor would. The security check runs these tests on every update. Outside a cloud session, run `npx playwright install chromium` before the first run and after each Playwright update.
+- **Run the browser tests you added or changed, and only those,** before opening the pull request in a cloud session, and before a push in a local session. While one of them fails, don't push in a local session, and don't open the pull request or leave it looking finished in a cloud session. The [test-writing skill](.claude/skills/test-writing/SKILL.md) says when a change needs one.
+  - `npm run test:browser -- -g "<part of the test's name>"` builds the site, then runs the tests with that name, which open it in Chromium and use it as a visitor would. For more than one, put `|` between the names. Put `\` before a `?`, a `.` or a bracket in a name, because it's read as a regular expression.
+  - Run the full set, `npm run test:browser`, only when the user asks for it. The security check also runs it, on every run.
+  - Outside a cloud session, run `npx playwright install chromium` before the first run and after each Playwright update.
 - **GitHub runs no checks. The owner chose this.** It only builds and publishes the site, so nothing there stops a broken page. Run the checks above yourself, and don't add them to `.github/workflows/deploy.yml`.
 - When you change the commands here, change them in `securityCheck/siteChecks.js` too.
 - `npm run format` fixes what the format check finds.

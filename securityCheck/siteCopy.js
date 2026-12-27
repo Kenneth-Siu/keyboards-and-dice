@@ -11,6 +11,25 @@ const COMMAND_TIMEOUT_MS = 600_000;
 const RUN_SEALED_SCRIPT = path.join(import.meta.dirname, "runSealed.py");
 const BREAK_OUT_SCRIPT = path.join(import.meta.dirname, "tryToBreakOut.js");
 
+export function copyNewestMain(workFolder) {
+    for (const folderName of [SITE, MAIN]) {
+        rmSync(path.join(workFolder, folderName), { recursive: true, force: true });
+    }
+    execFileSync("git", ["fetch", "--quiet", "origin", "main"]);
+    const commit = execFileSync("git", ["rev-parse", "FETCH_HEAD"], { encoding: "utf8" }).trim();
+    const siteFolder = path.join(workFolder, SITE);
+    mkdirSync(siteFolder, { recursive: true });
+    const archiveFile = path.join(workFolder, "site.tar");
+    execFileSync("git", ["archive", "--output", archiveFile, commit]);
+    execFileSync("tar", ["-xf", archiveFile, "-C", siteFolder]);
+    rmSync(archiveFile);
+    mkdirSync(path.join(workFolder, MAIN));
+    for (const file of PACKAGE_FILES) {
+        cpSync(path.join(siteFolder, file), path.join(workFolder, MAIN, file));
+    }
+    return commit;
+}
+
 export function makeSealedCopy(workFolder, copyName) {
     const copyFolder = path.join(workFolder, "copies", copyName);
     rmSync(copyFolder, { recursive: true, force: true });
